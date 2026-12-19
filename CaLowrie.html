@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>CaLOWrie — Photo Calorie &amp; Macro Journal for iOS</title>
+
+  <meta
+    name="description"
+    content="A calm, photo-first calorie and macro journal for iOS with Nutrition Facts label scanning, weekly insights, and Home &amp; Lock Screen widgets."
+  />
+
+  <meta name="theme-color" content="#388a4f" />
+
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg: #f5f7f5;
+      --card: #ffffff;
+      --text: #1c241e;
+      --muted: #526057;
+      --accent: #26723d;
+      --accent-dark: #205e34;
+      --accent-soft: rgba(56, 138, 79, 0.12);
+      --border: rgba(28, 36, 30, 0.1);
+      --shadow: 0 10px 30px rgba(28, 36, 30, 0.06);
+      --button-text: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111512;
+        --card: #1a201c;
+        --text: #eef3ef;
+        --muted: #b1bfb5;
+        --accent: #7cda95;
+        --accent-dark: #92e5a9;
+        --accent-soft: rgba(82, 183, 109, 0.16);
+        --border: rgba(238, 243, 239, 0.14);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        --button-text: #111512;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-wrap: break-word;
+    }
+
+    body {
+      margin: 0;
+
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Text",
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+      background: var(--bg);
+      color: var(--text);
+
+      line-height: 1.6;
+
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+
+    nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      font-weight: 800;
+      font-size: 1.15rem;
+
+      letter-spacing: -0.02em;
+
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+
+      border-radius: 10px;
+
+      background: var(--accent);
+      color: var(--button-text);
+
+      display: grid;
+      place-items: center;
+
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+
+      font-size: 0.94rem;
+      font-weight: 600;
+
+      padding: 8px 12px;
+
+      border-radius: 999px;
+
+      transition:
+        background 0.15s ease,
+        color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Container */
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+
+      padding: 36px 20px 64px;
+    }
+
+    /* Hero */
+
+    .hero {
+      background: var(--card);
+
+      border: 1px solid var(--border);
+      border-radius: 26px;
+
+      padding: 44px 32px;
+
+      text-align: center;
+
+      box-shadow: var(--shadow);
+
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      display: inline-block;
+
+      padding: 5px 14px;
+
+      border-radius: 999px;
+
+      background: var(--accent-soft);
+      color: var(--accent);
+
+      font-size: 0.84rem;
+      font-weight: 700;
+
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 auto 14px;
+
+      max-width: 680px;
+
+      font-size: clamp(2rem, 4.6vw, 2.9rem);
+
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0 auto 28px;
+
+      max-width: 600px;
+
+      color: var(--muted);
+
+      font-size: 1.06rem;
+    }
+
+    /* Buttons */
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      gap: 12px;
+
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      gap: 8px;
+
+      padding: 13px 22px;
+
+      border-radius: 999px;
+
+      font-size: 0.96rem;
+      font-weight: 700;
+
+      text-decoration: none;
+      text-align: center;
+
+      transition:
+        transform 0.12s ease,
+        background 0.15s ease,
+        border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--button-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+
+      border: 1px solid transparent;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Feature Section */
+
+    .section-title {
+      font-size: 1.35rem;
+
+      letter-spacing: -0.02em;
+
+      margin: 34px 0 16px;
+    }
+
+    .grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+
+      border: 1px solid var(--border);
+      border-radius: 20px;
+
+      padding: 22px;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+
+      border-radius: 12px;
+
+      background: var(--accent-soft);
+      color: var(--accent);
+
+      display: grid;
+      place-items: center;
+
+      font-size: 1.2rem;
+
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+
+      color: var(--muted);
+
+      font-size: 0.94rem;
+    }
+
+    /* Support */
+
+    .support-card {
+      margin-top: 28px;
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+      border-radius: 22px;
+
+      padding: 26px 28px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 20px;
+
+      flex-wrap: wrap;
+    }
+
+    .support-card h2 {
+      margin: 0 0 6px;
+
+      font-size: 1.2rem;
+    }
+
+    .support-card p {
+      margin: 0;
+
+      color: var(--muted);
+
+      font-size: 0.95rem;
+
+      max-width: 540px;
+    }
+
+    /* Footer */
+
+    footer {
+      margin-top: 36px;
+
+      padding-top: 20px;
+
+      border-top: 1px solid var(--border);
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      gap: 10px;
+
+      text-align: center;
+
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+
+      text-decoration: underline;
+      text-underline-offset: 2px;
+
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    /* Accessibility */
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* Mobile Layout */
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: center;
+
+        text-align: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      .container {
+        padding: 24px 16px 48px;
+      }
+
+      .hero {
+        padding: 32px 20px;
+
+        border-radius: 20px;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .support-card {
+        padding: 24px 20px;
+      }
+
+      .actions {
+        width: 100%;
+      }
+
+      .btn {
+        max-width: 100%;
+      }
+    }
+
+    /* Reduced Motion */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+
+  <nav aria-label="Main navigation">
+
+    <a class="brand" href="index.html">
+
+      <span class="brand-mark" aria-hidden="true">
+        C
+      </span>
+
+      <span>CaLOWrie</span>
+
+    </a>
+
+    <div class="nav-links">
+
+      <a class="nav-link" href="#features">
+        Features
+      </a>
+
+      <a class="nav-link" href="#support">
+        Support
+      </a>
+
+      <a class="nav-link" href="privacy-policy.html">
+        Privacy Policy
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- Main Content -->
+
+  <main class="container">
+
+    <!-- Hero -->
+
+    <section class="hero">
+
+      <span class="pill">
+        Available for iPhone &amp; iPad
+      </span>
+
+      <h1>
+        A calm, photo-first calorie &amp; macro journal.
+      </h1>
+
+      <p>
+        Track home-cooked meals, Filipino ulam, and packaged
+        snacks in seconds.
+
+        Snap a photo, scan a Nutrition Facts label, and stay
+        in tune with your daily and weekly allowance,
+        with no account required.
+      </p>
+
+      <div class="actions">
+
+        <a
+          class="btn btn-primary"
+          href="https://apps.apple.com/us/app/id6849104994"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View on the App Store
+        </a>
+
+        <a
+          class="btn btn-secondary"
+          href="privacy-policy.html"
+        >
+          Privacy Policy
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- Features -->
+
+    <h2 id="features" class="section-title">
+      Designed for real everyday eating
+    </h2>
+
+    <section class="grid" aria-label="CaLOWrie features">
+
+      <article class="card">
+
+        <div class="card-icon" aria-hidden="true">
+          &#128247;
+        </div>
+
+        <h3>Photo-First Meal Logging</h3>
+
+        <p>
+          Snap your plate or pick from your photo library.
+
+          Library photos automatically match the time
+          you ate so logging later takes seconds.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-icon" aria-hidden="true">
+          &#128269;
+        </div>
+
+        <h3>Label Scanner &amp; Smart Drafts</h3>
+
+        <p>
+          Scan US and Philippine Nutrition Facts labels
+          offline with lossless serving multipliers
+          (0.5&times; to 2&times;+).
+
+          On supported devices, Apple Intelligence
+          helps generate meal drafts on-device.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-icon" aria-hidden="true">
+          &#127858;
+        </div>
+
+        <h3>Home Cooking &amp; Filipino Presets</h3>
+
+        <p>
+          Quickly add common Filipino dishes and hidden
+          calories like ginisa cooking oil, rice portions,
+          and eggs.
+
+          Optional itemised breakdowns help you stay accurate.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-icon" aria-hidden="true">
+          &#127919;
+        </div>
+
+        <h3>Daily Allowance &amp; Weekly Bank</h3>
+
+        <p>
+          Set a realistic daily calorie budget with optional
+          protein and fibre targets.
+
+          A flexible weekly bank helps you manage your
+          allowance without letting one large meal derail
+          your week.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-icon" aria-hidden="true">
+          &#128202;
+        </div>
+
+        <h3>7-Day Trend Insights</h3>
+
+        <p>
+          Switch between Calories, Protein, and Fibre charts
+          to track rolling averages against your weekly goal.
+
+          Review your progress with supportive weekly insights.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-icon" aria-hidden="true">
+          &#128274;
+        </div>
+
+        <h3>Widgets &amp; Local Privacy</h3>
+
+        <p>
+          Glance at your remaining daily calories on your
+          Home Screen and Lock Screen.
+
+          Meals, photos, and goals stay on your device,
+          with convenient CSV export.
+        </p>
+
+      </article>
+
+    </section>
+
+    <!-- Support -->
+
+    <section
+      id="support"
+      class="support-card"
+      aria-labelledby="support-heading"
+    >
+
+      <div>
+
+        <h2 id="support-heading">
+          Need help or have feedback?
+        </h2>
+
+        <p>
+          For app support, feature suggestions, or privacy
+          questions, email us anytime or review our full
+          Privacy Policy.
+        </p>
+
+      </div>
+
+      <div class="actions">
+
+        <a
+          class="btn btn-primary"
+          href="mailto:victormichaelpatiag@yahoo.com"
+        >
+          Contact Support
+        </a>
+
+        <a
+          class="btn btn-secondary"
+          href="privacy-policy.html"
+        >
+          Privacy Policy
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+      <div>
+
+        <a href="privacy-policy.html">
+          Privacy Policy
+        </a>
+
+        &nbsp;&middot;&nbsp;
+
+        <a href="mailto:victormichaelpatiag@yahoo.com">
+          Support
+        </a>
+
+      </div>
+
+      <div>
+        CaLOWrie is a personal tracking tool
+        and does not provide medical advice.
+      </div>
+
+      <div>
+        &copy; 2026 CaLOWrie. All rights reserved.
+      </div>
+
+    </footer>
+
+  </main>
+
+</body>
+</html>
