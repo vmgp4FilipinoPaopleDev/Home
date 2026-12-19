@@ -1,1926 +1,2812 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#0b1020">
-
-    <meta name="description"
-          content="KaraOkeGO Song Compiler for iPhone and iPad. Decompile, edit, organise and compile karaoke databases. Import MIDI, KAR and MP3 songs.">
-
-    <meta name="keywords"
-          content="KaraOkeGO, Karaoke Song Compiler, Karaoke Database, MIDI, KAR, MP3, iPhone, iPad">
-
-    <meta name="author" content="KaraOkeGO">
-
-    <meta property="og:type" content="website">
-
-    <meta property="og:title"
-          content="KaraOkeGO Song Compiler">
-
-    <meta property="og:description"
-          content="The professional karaoke database compiler, decompiler and organiser for iPhone and iPad.">
-
-    <meta name="apple-mobile-web-app-title"
-          content="KaraOkeGO">
-
-    <title>
-        KaraOkeGO Song Compiler | Karaoke Database Studio
-    </title>
-
-    <style>
-
-        /* =========================================
-           GLOBAL STYLES
-        ========================================= */
-
-        :root {
-            color-scheme: dark;
-
-            --background: #0b1020;
-            --surface: #141b34;
-            --surface-light: #1c2547;
-
-            --primary: #00e5ff;
-            --secondary: #8c7cff;
-
-            --text: #ffffff;
-            --muted: #bfc9df;
-
-            --border: rgba(191, 211, 255, 0.15);
-
-            --radius: 20px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family:
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                Arial,
-                sans-serif;
-
-            background: var(--background);
-            color: var(--text);
-
-            line-height: 1.7;
-            overflow-wrap: break-word;
-        }
-
-        a {
-            color: inherit;
-        }
-
-        a:focus-visible {
-            outline: 3px solid var(--primary);
-            outline-offset: 4px;
-        }
-
-        .container {
-            width: 92%;
-            max-width: 1150px;
-            margin: auto;
-        }
-
-        h1,
-        h2,
-        h3 {
-            line-height: 1.2;
-        }
-
-        .highlight {
-            color: var(--primary);
-        }
-
-        .section {
-            padding: 85px 0;
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 4vw, 3rem);
-            margin-bottom: 20px;
-        }
-
-        .section-description {
-            color: var(--muted);
-            max-width: 750px;
-            margin-bottom: 35px;
-        }
-
-        .section-label {
-            display: inline-block;
-
-            color: var(--primary);
-
-            font-size: 13px;
-            font-weight: 800;
-
-            letter-spacing: 2px;
-            text-transform: uppercase;
-
-            margin-bottom: 15px;
-        }
-
-        /* =========================================
-           ACCESSIBILITY
-        ========================================= */
-
-        .skip-link {
-            position: absolute;
-            top: -100px;
-            left: 20px;
-
-            background: var(--primary);
-            color: #000;
-
-            padding: 12px 20px;
-
-            border-radius: 8px;
-            z-index: 1000;
-        }
-
-        .skip-link:focus {
-            top: 10px;
-        }
-
-        /* =========================================
-           NAVIGATION
-        ========================================= */
-
-        .navbar {
-            background: rgba(11, 16, 32, 0.96);
-
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-container {
-            max-width: 1150px;
-            width: 92%;
-
-            margin: auto;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            gap: 20px;
-            padding: 18px 0;
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: 800;
-
-            text-decoration: none;
-            letter-spacing: -1px;
-        }
-
-        .logo small {
-            display: block;
-
-            font-size: 11px;
-            color: var(--muted);
-
-            letter-spacing: 1px;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-
-            flex-wrap: wrap;
-            gap: 25px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-
-            color: #dce7fa;
-
-            font-size: 14px;
-            font-weight: 600;
-
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .nav-links .nav-download {
-            background: var(--primary);
-            color: #000;
-
-            padding: 10px 20px;
-            border-radius: 30px;
-        }
-
-        .nav-links .nav-download:hover {
-            color: #000;
-            background: #65f0ff;
-        }
-
-        /* =========================================
-           BUTTONS
-        ========================================= */
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-
-            gap: 10px;
-
-            padding: 14px 25px;
-
-            border-radius: 12px;
-
-            font-size: 15px;
-            font-weight: 800;
-
-            text-decoration: none;
-
-            transition:
-                transform 0.2s,
-                background 0.2s;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: #07131b;
-        }
-
-        .btn-primary:hover {
-            background: #69f0ff;
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.04);
-
-            border: 1px solid #5b6989;
-
-            color: white;
-        }
-
-        /* =========================================
-           HERO SECTION
-        ========================================= */
-
-        .hero {
-            position: relative;
-
-            padding: 100px 0;
-
-            overflow: hidden;
-            isolation: isolate;
-        }
-
-        .hero::before {
-            content: "";
-
-            position: absolute;
-
-            top: -150px;
-            right: -150px;
-
-            width: 750px;
-            height: 750px;
-
-            background: radial-gradient(
-                circle,
-                rgba(0, 229, 255, 0.15),
-                rgba(140, 124, 255, 0.08) 45%,
-                transparent 70%
-            );
-
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .hero-grid {
-            display: grid;
-
-            grid-template-columns: 1.1fr 0.9fr;
-
-            gap: 60px;
-            align-items: center;
-        }
-
-        .hero-badge {
-            display: inline-block;
-
-            padding: 8px 16px;
-
-            border: 1px solid rgba(0, 229, 255, 0.3);
-
-            background: rgba(0, 229, 255, 0.07);
-
-            border-radius: 30px;
-
-            color: #aef6ff;
-
-            font-size: 12px;
-            font-weight: bold;
-
-            letter-spacing: 1px;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.7rem, 5vw, 5rem);
-
-            letter-spacing: -2px;
-
-            margin: 25px 0;
-        }
-
-        .hero p {
-            color: #c7d3e7;
-
-            font-size: 18px;
-            max-width: 600px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .hero-note {
-            margin-top: 20px;
-
-            font-size: 13px !important;
-
-            color: #9eaccb !important;
-        }
-
-        /* =========================================
-           IPHONE CONCEPT PREVIEW
-        ========================================= */
-
-        .phone-wrapper {
-            background: linear-gradient(
-                145deg,
-                rgba(46, 64, 106, 0.8),
-                rgba(18, 27, 52, 0.9)
-            );
-
-            border: 1px solid rgba(172, 198, 255, 0.2);
-
-            border-radius: 35px;
-
-            padding: 25px;
-
-            box-shadow:
-                0 30px 90px rgba(0, 0, 0, 0.35);
-        }
-
-        .phone {
-            max-width: 350px;
-
-            margin: auto;
-
-            padding: 25px 20px;
-
-            background: #10182d;
-
-            border: 7px solid #050914;
-            border-radius: 35px;
-        }
-
-        .phone-notch {
-            width: 90px;
-            height: 12px;
-
-            background: #050914;
-
-            border-radius: 20px;
-
-            margin: -24px auto 30px;
-        }
-
-        .phone-label {
-            color: #9fb0cd;
-
-            font-size: 11px;
-            letter-spacing: 2px;
-
-            text-transform: uppercase;
-        }
-
-        .phone-title {
-            font-size: 26px;
-            font-weight: 800;
-
-            margin: 10px 0 20px;
-        }
-
-        .phone-search {
-            background: #1b2848;
-
-            border: 1px solid #35466d;
-            border-radius: 12px;
-
-            padding: 12px;
-
-            color: #c3d0e7;
-
-            font-size: 13px;
-            margin-bottom: 15px;
-        }
-
-        .phone-stats {
-            display: grid;
-
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-
-            margin-bottom: 20px;
-        }
-
-        .stat {
-            background: #202e53;
-
-            border: 1px solid #31456e;
-            border-radius: 14px;
-
-            padding: 15px;
-        }
-
-        .stat strong {
-            display: block;
-
-            color: var(--primary);
-            font-size: 23px;
-        }
-
-        .stat small {
-            color: #b9c8e0;
-            font-size: 11px;
-        }
-
-        .song-row {
-            display: grid;
-
-            grid-template-columns: 40px 1fr auto;
-
-            align-items: center;
-            gap: 10px;
-
-            padding: 12px 0;
-
-            border-bottom: 1px solid #2b3a5c;
-        }
-
-        .song-icon {
-            width: 40px;
-            height: 40px;
-
-            display: grid;
-            place-items: center;
-
-            background: #233c5e;
-
-            border-radius: 10px;
-
-            color: var(--primary);
-        }
-
-        .song-info strong {
-            display: block;
-            font-size: 13px;
-        }
-
-        .song-info small {
-            display: block;
-
-            color: #abbcda;
-
-            font-size: 11px;
-        }
-
-        .song-code {
-            color: #9aafff;
-            font-size: 11px;
-        }
-
-        .compile-preview {
-            background: linear-gradient(
-                90deg,
-                #00d0e8,
-                #7c8bff
-            );
-
-            color: #071520;
-
-            text-align: center;
-
-            border-radius: 12px;
-
-            padding: 13px;
-
-            margin-top: 20px;
-
-            font-size: 13px;
-            font-weight: 800;
-        }
-
-        /* =========================================
-           ABOUT SECTION
-        ========================================= */
-
-        .about-section {
-            background: #10172b;
-
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .about-content {
-            max-width: 850px;
-        }
-
-        .about-content p {
-            color: var(--muted);
-            font-size: 18px;
-        }
-
-        /* =========================================
-           FEATURES
-        ========================================= */
-
-        .features-grid {
-            display: grid;
-
-            grid-template-columns: repeat(3, 1fr);
-
-            gap: 20px;
-        }
-
-        .feature-card {
-            background: linear-gradient(
-                160deg,
-                #1c2547,
-                #141b34
-            );
-
-            border: 1px solid var(--border);
-
-            border-radius: 20px;
-
-            padding: 28px;
-
-            transition:
-                transform 0.25s,
-                border-color 0.25s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-
-            border-color: rgba(0, 229, 255, 0.45);
-        }
-
-        .feature-icon {
-            display: inline-grid;
-            place-items: center;
-
-            width: 50px;
-            height: 50px;
-
-            background: rgba(0, 229, 255, 0.1);
-
-            border: 1px solid rgba(0, 229, 255, 0.15);
-
-            border-radius: 14px;
-
-            font-size: 25px;
-
-            margin-bottom: 20px;
-        }
-
-        .feature-card h3 {
-            font-size: 18px;
-
-            margin-bottom: 12px;
-        }
-
-        .feature-card p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        /* =========================================
-           HOW IT WORKS
-        ========================================= */
-
-        .workflow-section {
-            background: #10172b;
-
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .workflow-grid {
-            display: grid;
-
-            grid-template-columns: repeat(4, 1fr);
-
-            gap: 20px;
-
-            list-style: none;
-            counter-reset: workflow;
-        }
-
-        .workflow-card {
-            background: var(--surface);
-
-            border: 1px solid var(--border);
-            border-radius: 20px;
-
-            padding: 25px;
-
-            counter-increment: workflow;
-        }
-
-        .workflow-card::before {
-            content: counter(workflow, decimal-leading-zero);
-
-            display: block;
-
-            font-size: 25px;
-            font-weight: 800;
-
-            color: var(--primary);
-
-            margin-bottom: 20px;
-        }
-
-        .workflow-card h3 {
-            font-size: 18px;
-            margin-bottom: 12px;
-        }
-
-        .workflow-card p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        /* =========================================
-           PRIVACY SECTION
-        ========================================= */
-
-        .privacy-box {
-            display: grid;
-
-            grid-template-columns: 1fr auto;
-
-            align-items: center;
-            gap: 30px;
-
-            background: linear-gradient(
-                110deg,
-                #172a44,
-                #151c36
-            );
-
-            border: 1px solid rgba(0, 229, 255, 0.2);
-
-            border-radius: 25px;
-
-            padding: 40px;
-        }
-
-        .privacy-box h2 {
-            font-size: 30px;
-            margin-bottom: 15px;
-        }
-
-        .privacy-box p {
-            color: var(--muted);
-            max-width: 700px;
-        }
-
-        /* =========================================
-           FINAL DOWNLOAD SECTION
-        ========================================= */
-
-        .download-section {
-            text-align: center;
-
-            background:
-                radial-gradient(
-                    ellipse at center top,
-                    rgba(0, 229, 255, 0.16),
-                    transparent 65%
-                ),
-                var(--surface);
-
-            border: 1px solid var(--border);
-
-            border-radius: 30px;
-
-            padding: 75px 25px;
-
-            margin-bottom: 70px;
-        }
-
-        .download-section h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
-
-            margin-bottom: 20px;
-        }
-
-        .download-section p {
-            color: var(--muted);
-
-            max-width: 600px;
-
-            margin: 0 auto 30px;
-        }
-
-        /* =========================================
-           FOOTER
-        ========================================= */
-
-        footer {
-            border-top: 1px solid var(--border);
-
-            padding: 35px 20px;
-        }
-
-        .footer-container {
-            max-width: 1150px;
-
-            margin: auto;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        footer p {
-            color: #aab8d1;
-            font-size: 13px;
-        }
-
-        footer a {
-            color: var(--primary);
-
-            font-size: 13px;
-            font-weight: bold;
-
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* =========================================
-           TABLET RESPONSIVE DESIGN
-        ========================================= */
-
-        @media (max-width: 900px) {
-
-            .hero-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                text-align: center;
-                padding: 70px 0;
-            }
-
-            .hero p {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .phone-wrapper {
-                max-width: 450px;
-                margin: auto;
-            }
-
-            .features-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .workflow-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-        }
-
-        /* =========================================
-           MOBILE RESPONSIVE DESIGN
-        ========================================= */
-
-        @media (max-width: 600px) {
-
-            .nav-container {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .nav-links {
-                justify-content: center;
-                gap: 15px;
-            }
-
-            .nav-links a {
-                font-size: 12px;
-            }
-
-            .hero {
-                padding: 60px 0;
-            }
-
-            .hero h1 {
-                font-size: 2.6rem;
-                letter-spacing: -1px;
-            }
-
-            .hero p {
-                font-size: 16px;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-            }
-
-            .hero-buttons .btn {
-                width: 100%;
-            }
-
-            .section {
-                padding: 60px 0;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .workflow-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .privacy-box {
-                grid-template-columns: 1fr;
-                padding: 25px;
-            }
-
-            .privacy-box h2 {
-                font-size: 25px;
-            }
-
-            .phone-wrapper {
-                padding: 12px;
-            }
-
-            .footer-container {
-                flex-direction: column;
-                text-align: center;
-            }
-
-        }
-
-        /* =========================================
-           REDUCED MOTION ACCESSIBILITY
-        ========================================= */
-
-        @media (prefers-reduced-motion: reduce) {
-
-            html {
-                scroll-behavior: auto;
-            }
-
-            .btn,
-            .feature-card {
-                transition: none;
-            }
-
-            .btn:hover,
-            .feature-card:hover {
-                transform: none;
-            }
-
-        }
-
-    </style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D1226">
+
+  <title>KaraOkeGO Song Compiler | Karaoke Database &amp; PDF Songbook Studio</title>
+  <meta name="description" content="Turn MIDI, KAR, MP3, M4A, M4U, and lossless FLAC collections—with synced .lrc lyrics and cover posters—into KaraGOSongs/KaraGOList databases and 3-column PDF songbooks. 100% offline on iPhone, iPad, and Apple Silicon Mac.">
+  <meta name="keywords" content="KaraOkeGO, KaraOkeGO Song Compiler, MusikHa, Karaoke Database, MIDI, KAR, MP3, M4A, M4U, FLAC, LRC Lyrics, PDF Songbook, iPhone, iPad, Apple Silicon Mac">
+  <meta name="author" content="KaraOkeGO">
+  <meta name="apple-mobile-web-app-title" content="KaraOkeGO Compiler">
+
+  <!-- Open Graph & Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KaraOkeGO Song Compiler — Karaoke Database &amp; PDF Songbook Studio">
+  <meta property="og:description" content="Decompile 48,000+ song databases, embed .lrc lyrics &amp; cover art into MIDI/MP3/M4A/M4U/FLAC, and print 3-column PDF songbooks—100% offline.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KaraOkeGO Song Compiler">
+  <meta name="twitter:description" content="Compile, organize, and print karaoke libraries on iPhone, iPad, and Apple Silicon Mac—100% locally on-device.">
+
+  <!-- Typography: Rounded Geometric Headings, Clean Body, Monospace Codes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KaraOkeGO Song Compiler",
+    "alternateName": "KaraOkeGO Compiler",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "iOS 15.0+, iPadOS 15.0+, macOS (Apple Silicon)",
+    "softwareVersion": "1.0.6",
+    "url": "https://apps.apple.com/sg/app/karaokego-song-compiler/id6832281813",
+    "downloadUrl": "https://apps.apple.com/sg/app/karaokego-song-compiler/id6832281813",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "100% offline karaoke database compiler, decompiler, lyrics/cover embedder, and 3-column vector PDF songbook studio for MIDI, KAR, MP3, M4A, M4U, and lossless FLAC libraries."
+  }
+  </script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS — DEEP SPACE LIQUID GLASS
+    ========================================================================= */
+    :root {
+      color-scheme: dark;
+
+      --canvas-1: #0D1226;
+      --canvas-2: #1F143D;
+      --canvas-3: #0A1F38;
+
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-bg-strong: rgba(17, 22, 46, 0.78);
+      --glass-border-top: rgba(255, 255, 255, 0.42);
+      --glass-border-bottom: rgba(0, 230, 255, 0.30);
+      --glass-shadow: 0 24px 60px rgba(4, 7, 20, 0.55);
+
+      --brand-cyan: #00D4FF;
+      --brand-blue: #1A80F2;
+      --brand-violet: #8C33F2;
+      --brand-pink: #F233A6;
+      --brand-gradient: linear-gradient(135deg, #00D4FF 0%, #1A80F2 34%, #8C33F2 68%, #F233A6 100%);
+      --cta-gradient: linear-gradient(135deg, #0B6BC8 0%, #5B2AD8 52%, #C41E7E 100%);
+
+      /* Format Badge Accents (WCAG AA contrast pairs on dark glass) */
+      --badge-midi: #3B82F6;
+      --badge-midi-text: #93C5FD;
+      --badge-new: #22C55E;
+      --badge-new-text: #6EE7B7;
+      --badge-mp3: #A855F7;
+      --badge-mp3-text: #D8B4FE;
+      --badge-m4a: #F97316;
+      --badge-m4a-text: #FDBA74;
+      --badge-m4u: #14B8A6;
+      --badge-m4u-text: #5EEAD4;
+      --badge-flac: #EC4899;
+      --badge-flac-text: #F9A8D4;
+      --badge-lrc: #34D399;
+      --badge-lrc-text: #6EE7B7;
+      --badge-cover: #FFE633;
+      --badge-cover-text: #FEF08A;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --radius-card: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+
+      --font-display: "Plus Jakarta Sans", "SF Pro Rounded", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, monospace;
+
+      --container-max: 1180px;
+    }
+
+    /* =========================================================================
+       RESET & BASE
+    ========================================================================= */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--canvas-1);
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0, 212, 255, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(140, 51, 242, 0.22), transparent 40%),
+        radial-gradient(circle at 52% 62%, rgba(242, 51, 166, 0.12), transparent 42%),
+        linear-gradient(155deg, var(--canvas-1) 0%, var(--canvas-2) 52%, var(--canvas-3) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+
+    :is(a, button, input, select, summary, [tabindex]):focus-visible {
+      outline: 3px solid var(--brand-cyan);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -120px;
+      left: 16px;
+      background: var(--brand-cyan);
+      color: #061021;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      z-index: 2000;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container {
+      width: min(92%, var(--container-max));
+      margin-inline: auto;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .brand-gradient-text {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* =========================================================================
+       LIQUID GLASS SURFACE UTILITY
+    ========================================================================= */
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: var(--radius-card);
+      box-shadow: var(--glass-shadow);
+      isolation: isolate;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      background: linear-gradient(145deg, var(--glass-border-top), rgba(255, 255, 255, 0.08) 45%, var(--glass-border-bottom));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       BADGES & BUTTONS
+    ========================================================================= */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .pill-midi  { background: rgba(59, 130, 246, 0.18);  color: var(--badge-midi-text);  border-color: rgba(59, 130, 246, 0.45); }
+    .pill-new   { background: rgba(34, 197, 94, 0.20);   color: var(--badge-new-text);   border-color: rgba(52, 211, 153, 0.50); }
+    .pill-mp3   { background: rgba(168, 85, 247, 0.18);  color: var(--badge-mp3-text);   border-color: rgba(168, 85, 247, 0.45); }
+    .pill-m4a   { background: rgba(249, 115, 22, 0.18);  color: var(--badge-m4a-text);   border-color: rgba(249, 115, 22, 0.45); }
+    .pill-m4u   { background: rgba(20, 184, 166, 0.18);  color: var(--badge-m4u-text);   border-color: rgba(20, 184, 166, 0.45); }
+    .pill-flac  { background: rgba(236, 72, 153, 0.18);  color: var(--badge-flac-text);  border-color: rgba(236, 72, 153, 0.45); }
+    .pill-lrc   { background: rgba(52, 211, 153, 0.16);  color: var(--badge-lrc-text);   border-color: rgba(52, 211, 153, 0.40); }
+    .pill-cover { background: rgba(255, 230, 51, 0.14);  color: var(--badge-cover-text); border-color: rgba(255, 230, 51, 0.42); }
+    .pill-pdf   { background: rgba(0, 212, 255, 0.16);   color: #BAE6FD;                 border-color: rgba(0, 212, 255, 0.45); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--cta-gradient);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 30px rgba(26, 128, 242, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 36px rgba(140, 51, 242, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(0, 212, 255, 0.55);
+    }
+
+    .btn-compact {
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .section {
+      padding-block: clamp(64px, 8vw, 108px);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.95rem);
+      margin-bottom: 16px;
+      max-width: 24ch;
+    }
+
+    .section-lead {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 66ch;
+      margin-bottom: 36px;
+    }
+
+    /* =========================================================================
+       NAVIGATION
+    ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 18, 38, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 14px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(0, 212, 255, 0.25), rgba(140, 51, 242, 0.35));
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 20px rgba(0, 212, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-menu a:not(.btn) {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu a:not(.btn):hover {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       HERO SECTION
+    ========================================================================= */
+    .hero {
+      padding-block: clamp(56px, 7vw, 96px) clamp(40px, 5vw, 64px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: clamp(32px, 5vw, 56px);
+      align-items: center;
+    }
+
+    .platform-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 212, 255, 0.10);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      color: #BAE6FD;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--badge-lrc);
+      box-shadow: 0 0 10px var(--badge-lrc);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.7vw, 4rem);
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      color: var(--text-secondary);
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      max-width: 58ch;
+      margin-bottom: 24px;
+    }
+
+    .format-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Liquid Glass Device Showcase */
+    .device-stage {
+      padding: 22px;
+    }
+
+    .device-frame {
+      background: linear-gradient(165deg, rgba(13, 18, 38, 0.94), rgba(24, 18, 52, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .device-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .dynamic-island {
+      width: 78px;
+      height: 18px;
+      border-radius: var(--radius-pill);
+      background: #050814;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mock-header-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .mock-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mock-metric {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .mock-metric strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: #BAE6FD;
+    }
+
+    .mock-metric span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .mock-track-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mock-track {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+    }
+
+    .mock-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #7DD3FC;
+    }
+
+    .mock-track-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .mock-track-artist {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .mock-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .mock-export-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.18), rgba(140, 51, 242, 0.25), rgba(242, 51, 166, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       PROOF STRIP
+    ========================================================================= */
+    .proof-strip {
+      padding: 20px 24px;
+      margin-top: 12px;
+    }
+
+    .proof-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .proof-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-inline: 8px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .proof-item:last-child {
+      border-right: 0;
+    }
+
+    .proof-value {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #BAE6FD;
+    }
+
+    .proof-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       BENTO FEATURE SHOWCASE
+    ========================================================================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .bento-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-7  { grid-column: span 7; }
+    .span-6  { grid-column: span 6; }
+    .span-5  { grid-column: span 5; }
+
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #7DD3FC;
+    }
+
+    .bento-card h3 {
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+    }
+
+    .bento-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Tag Embedding Merge Diagram */
+    .merge-diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(8, 12, 28, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .merge-inputs {
+      display: grid;
+      gap: 8px;
+    }
+
+    .file-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .merge-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--cta-gradient);
+      color: #FFFFFF;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .merge-output {
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(236, 72, 153, 0.16), rgba(52, 211, 153, 0.12));
+      border: 1px solid rgba(249, 168, 212, 0.4);
+    }
+
+    .merge-output strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+
+    .merge-output ul {
+      list-style: none;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: grid;
+      gap: 4px;
+    }
+
+    .spec-bullets {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .spec-bullets li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .spec-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-cyan);
+    }
+
+    /* Duplicate Code Guard Demo */
+    .conflict-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      display: grid;
+      gap: 12px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .conflict-box[data-resolved="true"] {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(52, 211, 153, 0.5);
+    }
+
+    .conflict-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .conflict-status {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #FCA5A5;
+    }
+
+    .conflict-box[data-resolved="true"] .conflict-status {
+      color: #6EE7B7;
+    }
+
+    .conflict-rows {
+      display: grid;
+      gap: 6px;
+      font-size: 0.84rem;
+    }
+
+    .conflict-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(13, 18, 38, 0.6);
+    }
+
+    .suggestion-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .code-chip-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(0, 212, 255, 0.45);
+      background: rgba(0, 212, 255, 0.12);
+      color: #BAE6FD;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .code-chip-btn:hover {
+      background: rgba(0, 212, 255, 0.24);
+    }
+
+    /* Interactive Database Organizer */
+    .organizer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .search-field {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 380px;
+    }
+
+    .search-field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(8, 12, 28, 0.65);
+      font-size: 0.9rem;
+    }
+
+    .search-field input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--cta-gradient);
+      border-color: rgba(255, 255, 255, 0.38);
+      color: #FFFFFF;
+    }
+
+    .filter-count {
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 0.7rem;
+    }
+
+    .organizer-status {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(8, 12, 28, 0.55);
+    }
+
+    .song-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.88rem;
+    }
+
+    .song-table th,
+    .song-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .song-table th {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .song-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .song-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* =========================================================================
+       INTERACTIVE 3-COLUMN PDF SONGBOOK DESIGNER
+    ========================================================================= */
+    .pdf-studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .studio-controls {
+      padding: 26px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .control-group {
+      display: grid;
+      gap: 8px;
+      border: 0;
+    }
+
+    .control-group label,
+    .control-group legend {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .text-input,
+    .select-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(8, 12, 28, 0.72);
+      font-size: 0.92rem;
+    }
+
+    .radio-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .radio-pill {
+      position: relative;
+    }
+
+    .radio-pill input {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      cursor: pointer;
+    }
+
+    .radio-pill span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .radio-pill input:checked + span {
+      background: var(--cta-gradient);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+    }
+
+    .radio-pill input:focus-visible + span {
+      outline: 3px solid var(--brand-cyan);
+      outline-offset: 2px;
+    }
+
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--brand-cyan);
+    }
+
+    /* Live Printable PDF Sheet */
+    .pdf-preview-wrap {
+      padding: 22px;
+    }
+
+    .pdf-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .pdf-sheet {
+      --pdf-title-size: 1.45rem;
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      transition: max-width 0.25s ease, min-height 0.25s ease;
+      margin-inline: auto;
+    }
+
+    .pdf-sheet[data-paper="short"] { max-width: 100%; min-height: 440px; }
+    .pdf-sheet[data-paper="a4"]    { max-width: 96%;  min-height: 470px; }
+    .pdf-sheet[data-paper="long"]  { max-width: 94%;  min-height: 515px; }
+
+    .pdf-banner {
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      text-align: center;
+      min-height: 92px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0D1226, #1F143D, #0A1F38);
+      border: 1px solid #CBD5E1;
+    }
+
+    .pdf-sheet[data-template="pure-text"] .pdf-banner {
+      background: #F8FAFC;
+      border: 2px solid #0F172A;
+    }
+
+    .pdf-sheet[data-template="neon-wave"] .pdf-banner {
+      background: radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.45), transparent 55%),
+                  radial-gradient(circle at 80% 80%, rgba(242, 51, 166, 0.45), transparent 55%),
+                  #0F172A;
+    }
+
+    .pdf-sheet[data-template="midnight-stage"] .pdf-banner {
+      background: linear-gradient(120deg, #090E1E 0%, #1E293B 50%, #312E81 100%);
+    }
+
+    .pdf-sheet[data-template="golden-ktv"] .pdf-banner {
+      background: linear-gradient(135deg, #1C1917 0%, #451A03 55%, #78350F 100%);
+    }
+
+    .pdf-banner-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--pdf-title-size);
+      line-height: 1.15;
+      word-break: break-word;
+    }
+
+    .pdf-banner-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+      margin-top: 4px;
+    }
+
+    .pdf-sheet[data-template="pure-text"] .pdf-banner-sub {
+      color: #475569;
+    }
+
+    /* 5 PDF Text Colors */
+    .pdf-sheet[data-color="gradient"] .pdf-banner-title {
+      background: linear-gradient(90deg, #8C33F2, #1A80F2, #F233A6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .pdf-sheet[data-color="white"] .pdf-banner-title  { color: #FFFFFF; }
+    .pdf-sheet[data-color="yellow"] .pdf-banner-title { color: #FACC15; }
+    .pdf-sheet[data-color="blue"] .pdf-banner-title   { color: #38BDF8; }
+    .pdf-sheet[data-color="red"] .pdf-banner-title    { color: #F87171; }
+
+    /* Ensure legibility when Pure Text template has White or Yellow text */
+    .pdf-sheet[data-template="pure-text"][data-color="white"] .pdf-banner {
+      background: #0F172A;
+    }
+    .pdf-sheet[data-template="pure-text"][data-color="yellow"] .pdf-banner {
+      background: #1E293B;
+    }
+
+    .pdf-section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #334155;
+      border-bottom: 1.5px solid #0F172A;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .pdf-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pdf-col {
+      border-right: 1px solid #E2E8F0;
+      padding-right: 8px;
+      display: grid;
+      align-content: start;
+      gap: 5px;
+    }
+
+    .pdf-col:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .pdf-col-head {
+      display: grid;
+      grid-template-columns: 34px 30px 1fr;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 700;
+      color: #64748B;
+      border-bottom: 1px solid #CBD5E1;
+      padding-bottom: 3px;
+    }
+
+    .pdf-entry {
+      display: grid;
+      grid-template-columns: 34px 30px 1fr;
+      gap: 4px;
+      align-items: start;
+      font-size: 0.62rem;
+      line-height: 1.25;
+      padding-bottom: 4px;
+      border-bottom: 1px dotted #E2E8F0;
+    }
+
+    .pdf-no {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .pdf-type {
+      font-family: var(--font-mono);
+      font-size: 0.52rem;
+      font-weight: 700;
+      padding: 1px 3px;
+      border-radius: 3px;
+      text-align: center;
+      color: #FFFFFF;
+    }
+
+    .pdf-type-midi { background: #2563EB; }
+    .pdf-type-mp3  { background: #7E22CE; }
+    .pdf-type-m4a  { background: #C2410C; }
+    .pdf-type-m4u  { background: #0F766E; }
+    .pdf-type-flac { background: #BE185D; }
+
+    .pdf-title-wrap strong {
+      display: block;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .pdf-title-wrap span {
+      display: block;
+      color: #475569;
+      font-size: 0.58rem;
+    }
+
+    .pdf-footer-strip {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: #475569;
+    }
+
+    /* =========================================================================
+       TWO-TAB HOW IT WORKS
+    ========================================================================= */
+    .workflow-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--cta-gradient);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(26, 128, 242, 0.3);
+    }
+
+    .steps-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      counter-reset: step;
+    }
+
+    .step-card {
+      padding: 24px;
+      counter-increment: step;
+    }
+
+    .step-card::before {
+      content: counter(step, decimal-leading-zero);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(0, 212, 255, 0.14);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      color: #7DD3FC;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .step-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       TECHNICAL COMPATIBILITY MATRIX
+    ========================================================================= */
+    .matrix-card {
+      padding: 24px;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.9rem;
+    }
+
+    .matrix-table caption {
+      text-align: left;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      padding: 0 0 14px;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .matrix-table thead th {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7DD3FC;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .matrix-table tbody th {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .matrix-table td {
+      color: var(--text-secondary);
+    }
+
+    .matrix-table code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+    }
+
+    /* =========================================================================
+       PRIVACY, BILINGUAL GUIDE & FINAL CTA
+    ========================================================================= */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .trust-card {
+      padding: 32px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border-radius: 14px;
+      background: rgba(8, 12, 28, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 14px 16px;
+    }
+
+    .faq-item summary {
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--brand-cyan);
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .cta-banner {
+      padding: clamp(40px, 6vw, 68px) clamp(24px, 4vw, 48px);
+      text-align: center;
+      margin-top: 28px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.22), transparent 60%),
+        radial-gradient(circle at 80% 100%, rgba(242, 51, 166, 0.18), transparent 55%),
+        var(--glass-bg);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      margin-bottom: 14px;
+    }
+
+    .cta-banner p {
+      color: var(--text-secondary);
+      max-width: 58ch;
+      margin: 0 auto 28px;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* =========================================================================
+       FOOTER
+    ========================================================================= */
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-block: 42px;
+      margin-top: 40px;
+      background: rgba(8, 12, 28, 0.55);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      max-width: 52ch;
+      margin-top: 8px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .footer-links a {
+      color: #BAE6FD;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+    ========================================================================= */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .pdf-studio-grid,
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proof-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .proof-item {
+        border-right: 0;
+        padding-inline: 0;
+      }
+
+      .span-7,
+      .span-6,
+      .span-5 {
+        grid-column: span 12;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        gap: 12px;
+      }
+
+      .nav-menu.is-open {
+        display: flex;
+      }
+
+      .nav-bar {
+        flex-wrap: wrap;
+      }
+
+      .proof-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .merge-diagram {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+
+      .merge-inputs,
+      .merge-output {
+        width: 100%;
+      }
+
+      .merge-arrow {
+        transform: rotate(90deg);
+      }
+
+      .pdf-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .pdf-col {
+        border-right: 0;
+        padding-right: 0;
+        border-bottom: 1px solid #CBD5E1;
+        padding-bottom: 8px;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================================
+       ACCESSIBILITY PREFERENCES
+    ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .btn:hover { transform: none; }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .glass-card,
+      .site-header {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: #141A36;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- ACCESSIBILITY -->
+  <!-- =========================================================================
+       NAVIGATION
+  ========================================================================= -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M9 18V6l11-2v12" stroke="#00D4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="18" r="3" stroke="#F233A6" stroke-width="2"/>
+            <circle cx="17" cy="16" r="3" stroke="#8C33F2" stroke-width="2"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">KaraOke<span class="brand-gradient-text">GO</span></span>
+          <span class="brand-sub">Song Compiler · v1.0.6</span>
+        </span>
+      </a>
 
-    <a href="#main" class="skip-link">
-        Skip to content
-    </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav-list"
+      >
+        Menu
+      </button>
 
-
-    <!-- ==============================
-         NAVIGATION
-    =============================== -->
-
-    <header class="navbar">
-
-        <div class="nav-container">
-
-            <a href="#home" class="logo">
-
-                KaraOke<span class="highlight">GO</span>
-
-                <small>
-                    SONG COMPILER
-                </small>
-
+      <nav aria-label="Primary navigation">
+        <ul id="primary-nav-list" class="nav-menu">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#organizer">Organizer</a></li>
+          <li><a href="#pdf-studio">PDF Studio</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#specs">Specs</a></li>
+          <li><a href="KaraOkeGO_Song_Compiler_privacypolicy.html">Privacy</a></li>
+          <li>
+            <a
+              href="https://apps.apple.com/sg/app/karaokego-song-compiler/id6832281813"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-compact"
+            >
+              Get the App
+              <span aria-hidden="true">↗</span>
+              <span class="sr-only">(opens App Store in a new tab)</span>
             </a>
-
-            <nav class="nav-links" aria-label="Main navigation">
-
-                <a href="#features">
-                    Features
-                </a>
-
-                <a href="#how-it-works">
-                    How It Works
-                </a>
-
-                <a href="KaraOkeGO_Song_Compiler_privacypolicy.html">
-                    Privacy
-                </a>
-
-                <a
-                    href="https://apps.apple.com/sg/app/karaokego-song-compiler/id6832281813"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="nav-download"
-                >
-                    Get the App ↗
-                </a>
-
-            </nav>
-
-        </div>
-
-    </header>
-
-
-    <main id="main">
-
-
-        <!-- ==============================
-             HERO SECTION
-        =============================== -->
-
-        <section class="hero" id="home">
-
-            <div class="container hero-grid">
-
-                <div class="hero-content">
-
-                    <span class="hero-badge">
-                        BUILT FOR IPHONE &amp; IPAD
-                    </span>
-
-                    <h1>
-
-                        Your Karaoke Library.
-
-                        <br>
-
-                        <span class="highlight">
-                            In Perfect Harmony.
-                        </span>
-
-                    </h1>
-
-                    <p>
-
-                        Meet <strong>KaraOkeGO Song Compiler</strong>.
-
-                        Your professional karaoke database
-                        compiler, decompiler and organiser.
-
-                        Create databases, import MIDI, KAR
-                        and MP3 songs, edit metadata, detect
-                        duplicate song codes and export
-                        compiled karaoke databases.
-
-                        All from your iPhone or iPad.
-
-                    </p>
-
-                    <div class="hero-buttons">
-
-                        <a
-                            href="https://apps.apple.com/sg/app/karaokego-song-compiler/id6832281813"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn btn-primary"
-                        >
-                            ↓ Download on the App Store ↗
-                        </a>
-
-                        <a
-                            href="#features"
-                            class="btn btn-secondary"
-                        >
-                            Explore Features ↓
-                        </a>
-
-                    </div>
-
-                    <p class="hero-note">
-
-                        Available on the App Store
-
-                        &bull;
-
-                        iPhone &amp; iPad
-
-                        &bull;
-
-                        iOS / iPadOS 15+
-
-                    </p>
-
-                </div>
-
-
-                <!-- IPHONE CONCEPT PREVIEW -->
-
-                <div
-                    class="phone-wrapper"
-                    role="img"
-                    aria-label="Illustrative iPhone concept showing a karaoke song library, song search and database compilation. Not an actual app screenshot."
-                >
-
-                    <div class="phone" aria-hidden="true">
-
-                        <div class="phone-notch"></div>
-
-                        <div class="phone-label">
-                            KaraOkeGO / Workspace
-                        </div>
-
-                        <div class="phone-title">
-
-                            My Song Library
-
-                            <span class="highlight">
-                                ♪
-                            </span>
-
-                        </div>
-
-                        <div class="phone-search">
-
-                            ⌕ Search songs, artists or codes
-
-                        </div>
-
-
-                        <div class="phone-stats">
-
-                            <div class="stat">
-
-                                <strong>♪</strong>
-
-                                <small>
-                                    Organise Tracks
-                                </small>
-
-                            </div>
-
-                            <div class="stat">
-
-                                <strong>✓</strong>
-
-                                <small>
-                                    Check Song Codes
-                                </small>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="song-row">
-
-                            <div class="song-icon">
-                                ♫
-                            </div>
-
-                            <div class="song-info">
-
-                                <strong>
-                                    Song Title
-                                </strong>
-
-                                <small>
-                                    Artist Name · MIDI
-                                </small>
-
-                            </div>
-
-                            <span class="song-code">
-                                0001
-                            </span>
-
-                        </div>
-
-
-                        <div class="song-row">
-
-                            <div class="song-icon">
-                                ♪
-                            </div>
-
-                            <div class="song-info">
-
-                                <strong>
-                                    Another Song
-                                </strong>
-
-                                <small>
-                                    Artist Name · KAR
-                                </small>
-
-                            </div>
-
-                            <span class="song-code">
-                                0002
-                            </span>
-
-                        </div>
-
-
-                        <div class="song-row">
-
-                            <div class="song-icon">
-                                ♫
-                            </div>
-
-                            <div class="song-info">
-
-                                <strong>
-                                    Favourite Track
-                                </strong>
-
-                                <small>
-                                    Artist Name · MP3
-                                </small>
-
-                            </div>
-
-                            <span class="song-code">
-                                0003
-                            </span>
-
-                        </div>
-
-
-                        <div class="compile-preview">
-
-                            Recompile &amp; Export ↗
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==============================
-             ABOUT SECTION
-        =============================== -->
-
-        <section class="section about-section" id="about">
-
-            <div class="container">
-
-                <div class="about-content">
-
-                    <span class="section-label">
-                        THE ALL-IN-ONE KARAOKE TOOLKIT
-                    </span>
-
-                    <h2 class="section-title">
-
-                        From Scattered Files to a
-
-                        <span class="highlight">
-                            Streamlined Song Library.
-                        </span>
-
-                    </h2>
-
-                    <p>
-
-                        KaraOkeGO Song Compiler is a
-                        professional karaoke database
-                        management solution built for
-                        karaoke hosts, operators,
-                        enthusiasts and collectors.
-
-                        Create brand-new databases,
-                        decompile existing karaoke
-                        databases, import songs,
-                        edit metadata, organise your
-                        collection and export fully
-                        compiled karaoke database files
-                        directly to your device.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==============================
-             PROFESSIONAL FEATURES
-        =============================== -->
-
-        <section class="section" id="features">
-
-            <div class="container">
-
-                <span class="section-label">
-                    POWERFUL KARAOKE MANAGEMENT
-                </span>
-
-                <h2 class="section-title">
-
-                    Professional Features.
-
-                    <span class="highlight">
-                        Powerful Tools.
-                    </span>
-
-                </h2>
-
-                <p class="section-description">
-
-                    Everything you need to manage,
-                    organise, edit and compile your
-                    karaoke song database.
-
-                </p>
-
-
-                <div class="features-grid">
-
-
-                    <!-- FEATURE 1 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            🔓
-                        </div>
-
-                        <h3>
-                            Database Decompiler
-                        </h3>
-
-                        <p>
-
-                            Open existing KaraGOblob and
-                            KaraGOidx databases and convert
-                            them into editable song records.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 2 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            ✨
-                        </div>
-
-                        <h3>
-                            Create New Databases
-                        </h3>
-
-                        <p>
-
-                            Build brand-new karaoke
-                            databases from scratch without
-                            relying on existing files.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 3 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            🎵
-                        </div>
-
-                        <h3>
-                            Batch Song Import
-                        </h3>
-
-                        <p>
-
-                            Import KAR, MID, MIDI and
-                            MP3 karaoke files in bulk
-                            with ease.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 4 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            📂
-                        </div>
-
-                        <h3>
-                            Smart Metadata Detection
-                        </h3>
-
-                        <p>
-
-                            Automatically identify song
-                            titles, artist information
-                            and song codes from supported
-                            files and filenames.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 5 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            🗂️
-                        </div>
-
-                        <h3>
-                            Database Organiser
-                        </h3>
-
-                        <p>
-
-                            Organise your karaoke database
-                            with advanced searching,
-                            filtering and editing tools.
-
-                            Manage large song collections
-                            efficiently.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 6 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            🔍
-                        </div>
-
-                        <h3>
-                            Instant Song Search
-                        </h3>
-
-                        <p>
-
-                            Find songs instantly using
-                            song titles, artist names
-                            or karaoke song codes.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 7 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            ✏️
-                        </div>
-
-                        <h3>
-                            Advanced Song Editor
-                        </h3>
-
-                        <p>
-
-                            Modify song titles,
-                            artist information and
-                            karaoke song codes using
-                            powerful editing tools.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 8 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            ⚠️
-                        </div>
-
-                        <h3>
-                            Duplicate Code Detection
-                        </h3>
-
-                        <p>
-
-                            Detect duplicate karaoke
-                            song codes before compilation
-                            to prevent conflicts.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 9 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            🤖
-                        </div>
-
-                        <h3>
-                            Auto-Fix Duplicate Codes
-                        </h3>
-
-                        <p>
-
-                            Automatically generate
-                            unique replacement codes
-                            when duplicate song codes
-                            are detected.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 10 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            🎹
-                        </div>
-
-                        <h3>
-                            MIDI &amp; KAR Support
-                        </h3>
-
-                        <p>
-
-                            Import and manage traditional
-                            karaoke MIDI and KAR
-                            file formats.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 11 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            🎧
-                        </div>
-
-                        <h3>
-                            MP3 Karaoke Support
-                        </h3>
-
-                        <p>
-
-                            Store and organise MP3
-                            karaoke tracks together
-                            with MIDI and KAR files.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 12 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            ⚡
-                        </div>
-
-                        <h3>
-                            Recompile &amp; Export
-                        </h3>
-
-                        <p>
-
-                            Compile your karaoke
-                            database and export
-                            KaraGOblob and KaraGOidx
-                            files ready for deployment.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 13 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            📱
-                        </div>
-
-                        <h3>
-                            Files App Integration
-                        </h3>
-
-                        <p>
-
-                            Save compiled karaoke
-                            database files directly
-                            to the iOS Files app.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 14 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            🔒
-                        </div>
-
-                        <h3>
-                            Offline File Processing
-                        </h3>
-
-                        <p>
-
-                            All karaoke database
-                            compilation, decompilation
-                            and music file processing
-                            happen locally on your device.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- FEATURE 15 -->
-
-                    <article class="feature-card">
-
-                        <div class="feature-icon" aria-hidden="true">
-                            💎
-                        </div>
-
-                        <h3>
-                            Modern SwiftUI Design
-                        </h3>
-
-                        <p>
-
-                            Clean, elegant and intuitive
-                            interface designed specifically
-                            for iPhone and iPad.
-
-                        </p>
-
-                    </article>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==============================
-             HOW IT WORKS
-        =============================== -->
-
-        <section
-            class="section workflow-section"
-            id="how-it-works"
-        >
-
-            <div class="container">
-
-                <span class="section-label">
-                    SIMPLE WORKFLOW
-                </span>
-
-                <h2 class="section-title">
-
-                    Four Steps to Your
-
-                    <span class="highlight">
-                        Perfect Library.
-                    </span>
-
-                </h2>
-
-
-                <ol class="workflow-grid">
-
-
-                    <li class="workflow-card">
-
-                        <h3>
-                            Open or Create
-                        </h3>
-
-                        <p>
-
-                            Select an existing karaoke
-                            database or create a
-                            brand-new database.
-
-                        </p>
-
-                    </li>
-
-
-                    <li class="workflow-card">
-
-                        <h3>
-                            Import Songs
-                        </h3>
-
-                        <p>
-
-                            Add MIDI, KAR and MP3
-                            karaoke tracks to your
-                            song collection.
-
-                        </p>
-
-                    </li>
-
-
-                    <li class="workflow-card">
-
-                        <h3>
-                            Edit &amp; Organise
-                        </h3>
-
-                        <p>
-
-                            Edit song metadata,
-                            search your library
-                            and resolve duplicate
-                            song codes.
-
-                        </p>
-
-                    </li>
-
-
-                    <li class="workflow-card">
-
-                        <h3>
-                            Compile &amp; Export
-                        </h3>
-
-                        <p>
-
-                            Recompile your karaoke
-                            database and save the
-                            resulting files using
-                            the Files app.
-
-                        </p>
-
-                    </li>
-
-
-                </ol>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==============================
-             PRIVACY & SECURITY
-        =============================== -->
-
-        <section class="section" id="privacy">
-
-            <div class="container">
-
-                <div class="privacy-box">
-
-                    <div>
-
-                        <span class="section-label">
-                            PRIVACY &amp; SECURITY
-                        </span>
-
-                        <h2>
-
-                            Your Karaoke Files.
-
-                            <span class="highlight">
-                                Your Device.
-                            </span>
-
-                        </h2>
-
-                        <p>
-
-                            KaraOkeGO Song Compiler
-                            processes karaoke databases
-                            and music files locally
-                            on your device.
-
-                            Your karaoke content is
-                            not uploaded to external
-                            servers for processing.
-
-                            The app may separately
-                            use advertising, analytics
-                            or diagnostic services.
-
-                            For complete information,
-                            please review our
-                            Privacy Policy.
-
-                        </p>
-
-                    </div>
-
-
-                    <a
-                        href="KaraOkeGO_Song_Compiler_privacypolicy.html"
-                        class="btn btn-secondary"
-                    >
-
-                        Read Privacy Policy ↗
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==============================
-             APP STORE DOWNLOAD
-        =============================== -->
-
-        <section
-            class="container download-section"
-            id="download"
-        >
-
-            <span class="section-label">
-                AVAILABLE ON THE APP STORE
-            </span>
-
-            <h2>
-
-                Ready to Take
-
-                <span class="highlight">
-                    Control of Your Karaoke Library?
-                </span>
-
-            </h2>
-
-            <p>
-
-                Create, decompile, organise
-                and compile karaoke databases
-                directly on your iPhone or iPad.
-
-                Download KaraOkeGO Song Compiler
-                and simplify your karaoke
-                database management.
-
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================================
+         HERO SECTION
+    ========================================================================= -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="platform-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              iPhone &bull; iPad (iOS 15+) &bull; Apple Silicon Mac &bull; Free v1.0.6
             </p>
 
+            <h1 id="hero-heading">
+              Compile, Organize &amp; Print Your Ultimate
+              <span class="brand-gradient-text">Karaoke Library.</span>
+            </h1>
 
-            <a
+            <p class="hero-lead">
+              Decompile <strong>48,000+ song</strong> databases, batch-import MIDI, KAR, MP3, M4A, binary M4U, and lossless FLAC tracks with embedded <code>.lrc</code> lyrics &amp; cover posters, and export print-ready <strong>3-column PDF songbooks</strong>—100% locally on-device with zero cloud uploads.
+            </p>
+
+            <ul class="format-strip" aria-label="Supported karaoke formats and outputs">
+              <li><span class="pill pill-midi">MIDI / KAR</span></li>
+              <li><span class="pill pill-mp3">MP3</span></li>
+              <li><span class="pill pill-m4a">M4A</span></li>
+              <li><span class="pill pill-m4u">M4U</span></li>
+              <li><span class="pill pill-flac">FLAC Hi-Res</span></li>
+              <li><span class="pill pill-lrc">.LRC Lyrics</span></li>
+              <li><span class="pill pill-cover">Cover Art</span></li>
+              <li><span class="pill pill-pdf">3-Col PDF</span></li>
+            </ul>
+
+            <div class="hero-actions">
+              <a
                 href="https://apps.apple.com/sg/app/karaokego-song-compiler/id6832281813"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-primary"
-            >
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.97.04-2.14.65-2.83 1.46-.61.71-1.15 1.87-1.01 2.98 1.08.08 2.18-.55 2.84-1.36Z"/>
+                </svg>
+                Download on the App Store
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only">(opens App Store in a new tab)</span>
+              </a>
 
-                ↓ Get KaraOkeGO on the App Store ↗
+              <a href="#how-it-works" class="btn btn-secondary">
+                See How It Works
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
 
-            </a>
-
-        </section>
-
-
-    </main>
-
-
-    <!-- ==============================
-         FOOTER
-    =============================== -->
-
-    <footer>
-
-        <div class="footer-container">
-
-            <p>
-
-                &copy; 2026 KaraOkeGO Song Compiler.
-
-                All Rights Reserved.
-
+            <p class="hero-meta">
+              Companion studio for KaraOkeGO &amp; MusikHa libraries &bull; Exports <code>KaraGOSongs</code>, <code>KaraGOList</code> &amp; <code>Songbook.pdf</code>
             </p>
+          </div>
 
+          <!-- Illustrative Liquid Glass UI Preview -->
+          <div
+            class="glass-card device-stage"
+            role="img"
+            aria-label="Illustrative Liquid Glass interface preview of KaraOkeGO Song Compiler showing 48,412 indexed tracks, MIDI, FLAC, MP3, and M4A format badges, embedded LRC lyrics and cover art indicators, and 3-file offline export."
+          >
+            <div class="device-frame" aria-hidden="true">
+              <div class="device-topbar">
+                <span class="mono">KaraOkeGO Compiler</span>
+                <span class="dynamic-island"></span>
+                <span class="mono">Offline</span>
+              </div>
 
-            <a
-                href="KaraOkeGO_Song_Compiler_privacypolicy.html"
-            >
+              <div class="mock-header">
+                <span class="mock-header-title">Studio Workspace</span>
+                <span class="pill pill-new">+14 NEW</span>
+              </div>
 
-                Privacy Policy
+              <div class="mock-metrics">
+                <div class="mock-metric">
+                  <strong>48,412</strong>
+                  <span>Indexed</span>
+                </div>
+                <div class="mock-metric">
+                  <strong>3.8 GB</strong>
+                  <span>Disk-Staged</span>
+                </div>
+                <div class="mock-metric">
+                  <strong>0</strong>
+                  <span>Duplicates</span>
+                </div>
+              </div>
 
-            </a>
+              <div class="mock-track-list">
+                <div class="mock-track">
+                  <span class="mock-code">48401</span>
+                  <span>
+                    <span class="mock-track-title">Palagi</span>
+                    <span class="mock-track-artist">TJ Monterde &amp; KZ Tandingan</span>
+                  </span>
+                  <span class="mock-badges">
+                    <span class="pill pill-flac">FLAC</span>
+                    <span class="pill pill-lrc">LRC</span>
+                    <span class="pill pill-cover">ART</span>
+                  </span>
+                </div>
 
+                <div class="mock-track">
+                  <span class="mock-code">48402</span>
+                  <span>
+                    <span class="mock-track-title">Tsaka Na Lang</span>
+                    <span class="mock-track-artist">Zack Tabudlo</span>
+                  </span>
+                  <span class="mock-badges">
+                    <span class="pill pill-m4a">M4A</span>
+                    <span class="pill pill-lrc">LRC</span>
+                  </span>
+                </div>
+
+                <div class="mock-track">
+                  <span class="mock-code">00128</span>
+                  <span>
+                    <span class="mock-track-title">My Way</span>
+                    <span class="mock-track-artist">Frank Sinatra</span>
+                  </span>
+                  <span class="mock-badges">
+                    <span class="pill pill-midi">MIDI</span>
+                  </span>
+                </div>
+
+                <div class="mock-track">
+                  <span class="mock-code">48403</span>
+                  <span>
+                    <span class="mock-track-title">Bohemian Rhapsody</span>
+                    <span class="mock-track-artist">Queen</span>
+                  </span>
+                  <span class="mock-badges">
+                    <span class="pill pill-mp3">MP3</span>
+                    <span class="pill pill-cover">ART</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="mock-export-bar">
+                <span>Export: KaraGOSongs · KaraGOList · PDF</span>
+                <span class="mono">100% Local</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-    </footer>
+        <!-- Proof Strip -->
+        <div class="glass-card proof-strip" aria-label="Key capabilities at a glance">
+          <ul class="proof-list">
+            <li class="proof-item">
+              <span class="proof-value">48,000+</span>
+              <span class="proof-label">Songs Indexed Smoothly</span>
+            </li>
+            <li class="proof-item">
+              <span class="proof-value">6+ Formats</span>
+              <span class="proof-label">MIDI, KAR, MP3, M4A, M4U, FLAC</span>
+            </li>
+            <li class="proof-item">
+              <span class="proof-value">3-Column</span>
+              <span class="proof-label">Printable Vector PDF Songbooks</span>
+            </li>
+            <li class="proof-item">
+              <span class="proof-value">100% Local</span>
+              <span class="proof-label">Offline On-Device Processing</span>
+            </li>
+            <li class="proof-item">
+              <span class="proof-value">EN / TL</span>
+              <span class="proof-label">Built-In Bilingual User Guide</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
+    <!-- =========================================================================
+         BENTO GRID FEATURE SHOWCASE + LIVE DATABASE ORGANIZER
+    ========================================================================= -->
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <span class="section-eyebrow">Core Architecture</span>
+        <h2 class="section-title" id="features-heading">
+          Engineered for Massive Libraries &amp; <span class="brand-gradient-text">Hi-Res Audio.</span>
+        </h2>
+        <p class="section-lead">
+          Built specifically for family karaoke hosts, KTV operators, and MusikHa collectors—combining clean-room binary metadata parsers, chunked disk streaming, and instant duplicate protection.
+        </p>
 
+        <div class="bento-grid">
+          <!-- Bento 1: MusikHa Hi-Res Audio & Tag Embedding -->
+          <article class="glass-card bento-card span-7">
+            <span class="card-kicker">MusikHa Hi-Res Engine</span>
+            <h3>Automatic .LRC Lyrics &amp; Cover Poster Embedding</h3>
+            <p>
+              Batch-import audio tracks alongside matching <code>.lrc</code>/<code>.txt</code> lyrics and <code>.jpg</code>/<code>.png</code>/<code>.heic</code> posters (including sibling auto-matching like <code>cover.png</code> or <code>poster.jpg</code>) and embed them straight into the audio container.
+            </p>
+
+            <div class="merge-diagram" aria-label="Diagram showing audio, lyrics, and cover art merging into one self-contained track">
+              <div class="merge-inputs">
+                <div class="file-chip">
+                  <span>Palagi.flac</span>
+                  <span class="pill pill-flac">FLAC</span>
+                </div>
+                <div class="file-chip">
+                  <span>Palagi.lrc</span>
+                  <span class="pill pill-lrc">LRC</span>
+                </div>
+                <div class="file-chip">
+                  <span>cover.jpg</span>
+                  <span class="pill pill-cover">ART</span>
+                </div>
+              </div>
+
+              <div class="merge-arrow" aria-hidden="true">→</div>
+
+              <div class="merge-output">
+                <strong>Self-Contained Track</strong>
+                <ul>
+                  <li>MP3: ID3v2.4 <code>USLT</code> + <code>APIC</code></li>
+                  <li>FLAC: <code>VORBIS_COMMENT</code> + <code>PICTURE</code></li>
+                  <li>M4A/M4U: MP4 <code>©lyr</code> + <code>covr</code> + <code>stco/co64</code></li>
+                </ul>
+              </div>
+            </div>
+
+            <ul class="spec-bullets">
+              <li>Compiles <code>.mid</code> / <code>.midi</code> / <code>.kar</code> with automatic Zlib + AES-256-CBC <code>MKMD</code> sector encoding.</li>
+              <li>Clean-room binary readers sniff magic bytes and automatically reject text-only <code>.m4u</code> playlists.</li>
+            </ul>
+          </article>
+
+          <!-- Bento 2: Smart Duplicate Code Guard (Interactive) -->
+          <article class="glass-card bento-card span-5">
+            <span class="card-kicker">Smart Code Protection</span>
+            <h3>Duplicate Song Code Guard + One-Tap Auto-Fix</h3>
+            <p>
+              Catch conflicting song codes before compilation and apply near-number available suggestions without breaking your printed songbook order.
+            </p>
+
+            <div class="conflict-box" id="conflict-demo" data-resolved="false">
+              <div class="conflict-header">
+                <span class="conflict-status" id="conflict-status" role="status" aria-live="polite">
+                  Conflict detected on code 04821
+                </span>
+                <button type="button" class="btn btn-primary btn-compact" id="autofix-btn">
+                  Auto-Fix Code
+                </button>
+              </div>
+
+              <div class="conflict-rows">
+                <div class="conflict-row">
+                  <span><strong>04821</strong> &middot; Huling El Bimbo</span>
+                  <span class="pill pill-midi">MIDI</span>
+                </div>
+                <div class="conflict-row">
+                  <span><strong id="conflict-target-code">04821</strong> &middot; Raining in Manila</span>
+                  <span class="pill pill-flac">FLAC</span>
+                </div>
+              </div>
+
+              <div class="suggestion-bar">
+                <span>Nearest free:</span>
+                <button type="button" class="code-chip-btn" data-suggest-code="04822">04822</button>
+                <button type="button" class="code-chip-btn" data-suggest-code="04824">04824</button>
+                <button type="button" class="code-chip-btn" data-suggest-code="04825">04825</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 3: Interactive Database Organizer -->
+          <article class="glass-card bento-card span-12" id="organizer">
+            <span class="card-kicker">Interactive Preview &middot; 48,000+ Song Organizer</span>
+            <h3>Filter by Format, Isolate NEW Imports &amp; Search Instantly</h3>
+            <p>
+              Test the live category tabs and search bar below. The <code>NEW</code> tab isolates every newly added MIDI or Audio track so you can rename, attach lyrics/covers, and assign codes in seconds.
+            </p>
+
+            <div class="organizer-controls">
+              <div class="search-field">
+                <label for="organizer-search" class="sr-only">Search sample library by song code, title, or artist</label>
+                <input
+                  type="search"
+                  id="organizer-search"
+                  placeholder="Search code (48401), title, or artist..."
+                  autocomplete="off"
+                >
+              </div>
+
+              <div class="filter-bar" role="group" aria-label="Filter songs by category">
+                <button type="button" class="filter-btn" data-filter="ALL" aria-pressed="true">ALL <span class="filter-count" data-count="ALL">8</span></button>
+                <button type="button" class="filter-btn" data-filter="NEW" aria-pressed="false">NEW <span class="filter-count" data-count="NEW">3</span></button>
+                <button type="button" class="filter-btn" data-filter="MIDI" aria-pressed="false">MIDI <span class="filter-count" data-count="MIDI">2</span></button>
+                <button type="button" class="filter-btn" data-filter="AUDIO" aria-pressed="false">AUDIO <span class="filter-count" data-count="AUDIO">6</span></button>
+                <button type="button" class="filter-btn" data-filter="MP3" aria-pressed="false">MP3 <span class="filter-count" data-count="MP3">2</span></button>
+                <button type="button" class="filter-btn" data-filter="M4A" aria-pressed="false">M4A <span class="filter-count" data-count="M4A">1</span></button>
+                <button type="button" class="filter-btn" data-filter="M4U" aria-pressed="false">M4U <span class="filter-count" data-count="M4U">1</span></button>
+                <button type="button" class="filter-btn" data-filter="FLAC" aria-pressed="false">FLAC <span class="filter-count" data-count="FLAC">2</span></button>
+              </div>
+            </div>
+
+            <p class="organizer-status" id="organizer-status" role="status" aria-live="polite">
+              Showing 8 of 8 sample tracks.
+            </p>
+
+            <div class="table-scroll">
+              <table class="song-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Code</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Artist</th>
+                    <th scope="col">Format &amp; Status</th>
+                    <th scope="col">Embedded Assets</th>
+                  </tr>
+                </thead>
+                <tbody id="organizer-tbody">
+                  <!-- Populated cleanly via progressive script; static fallback rows below -->
+                  <tr>
+                    <td class="mono">48401</td>
+                    <td><strong>Palagi</strong></td>
+                    <td>TJ Monterde &amp; KZ Tandingan</td>
+                    <td><span class="tag-group"><span class="pill pill-flac">FLAC</span><span class="pill pill-new">NEW</span></span></td>
+                    <td><span class="tag-group"><span class="pill pill-lrc">LRC</span><span class="pill pill-cover">COVER</span></span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono">48402</td>
+                    <td><strong>Tsaka Na Lang</strong></td>
+                    <td>Zack Tabudlo</td>
+                    <td><span class="tag-group"><span class="pill pill-m4a">M4A</span><span class="pill pill-new">NEW</span></span></td>
+                    <td><span class="tag-group"><span class="pill pill-lrc">LRC</span><span class="pill pill-cover">COVER</span></span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Bento 4: Multi-GB Disk Streaming -->
+          <article class="glass-card bento-card span-6">
+            <span class="card-kicker">Zero RAM Crashes</span>
+            <h3>Built for Multi-GB &amp; Lossless Databases</h3>
+            <p>
+              Disk-staged chunked streaming (<strong>1 MB &ndash; 4 MB chunks</strong>) paired with extended <strong>32-bit sector sizing</strong> processes multi-gigabyte <code>KaraGOSongs</code> archives and <code>&gt;128 MB</code> lossless FLAC tracks smoothly on iPhone and iPad memory budgets.
+            </p>
+            <ul class="spec-bullets">
+              <li>Compatible with <code>KaraGOSongs</code>/<code>KaraGOList</code>, <code>KarGOblob</code>/<code>KarGOidx</code>, and <code>shubblob</code>/<code>shubidx</code>.</li>
+              <li>Handles extensionless database pairs and automatic folder resolution.</li>
+            </ul>
+          </article>
+
+          <!-- Bento 5: Built-in Edit Song Modal -->
+          <article class="glass-card bento-card span-6">
+            <span class="card-kicker">In-App Metadata Studio</span>
+            <h3>Edit Titles, Paste .LRC Lyrics &amp; Swap Cover Art</h3>
+            <p>
+              Tap any song row to open the dedicated Edit Song modal—clean up titles, artists, and codes, paste or import synced <code>.lrc</code> timestamps, clear outdated lyrics, or replace cover posters straight from iOS Photos or Files.
+            </p>
+            <ul class="spec-bullets">
+              <li>Visual <code>LRC</code> (mint) and <code>COVER</code> (gold) badges show track readiness at a glance.</li>
+              <li>Reads ID3v1/ID3v2, FLAC Vorbis Comments, and MP4 <code>ilst</code> atoms automatically on import.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         INTERACTIVE 3-COLUMN PDF SONGBOOK DESIGNER
+    ========================================================================= -->
+    <section class="section" id="pdf-studio" aria-labelledby="pdf-heading">
+      <div class="container">
+        <span class="section-eyebrow">Printable Vector PDF Studio</span>
+        <h2 class="section-title" id="pdf-heading">
+          Design Your 3-Column <span class="brand-gradient-text">PDF Songbook Live.</span>
+        </h2>
+        <p class="section-lead">
+          Every export automatically generates <code>KaraOkeGO Songbook.pdf</code> alongside your database—complete with multi-line wrapped titles (never truncated), 3 paper sizes, custom 4:1 headers, and automatic Pure MIDI, Audio, and date-stamped Newly Added sections.
+        </p>
+
+        <div class="pdf-studio-grid">
+          <form class="glass-card studio-controls" id="pdf-designer-form" aria-label="PDF Songbook customization controls">
+            <div class="control-group">
+              <label for="pdf-title-input">Family or KTV Business Name</label>
+              <input
+                type="text"
+                id="pdf-title-input"
+                class="text-input"
+                value="Pamilyang Mahilig sa KaraOke"
+                maxlength="48"
+                autocomplete="off"
+              >
+            </div>
+
+            <fieldset class="control-group">
+              <legend>Print Paper Size</legend>
+              <div class="radio-pills">
+                <label class="radio-pill">
+                  <input type="radio" name="paper" value="short" checked>
+                  <span>Short (8.5 &times; 11 in)</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="paper" value="a4">
+                  <span>A4 (8.27 &times; 11.69 in)</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="paper" value="long">
+                  <span>Long / Folio (8.5 &times; 13 in)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="control-group">
+              <label for="pdf-template-select">Header Banner Template (4:1 Cropper in App)</label>
+              <select id="pdf-template-select" class="select-input">
+                <option value="default">Default KaraOkeGO Liquid Glass</option>
+                <option value="pure-text">Custom Pure Text (Ink-Saver)</option>
+                <option value="neon-wave">Built-In Banner: Neon Wave</option>
+                <option value="midnight-stage">Built-In Banner: Midnight Stage</option>
+                <option value="golden-ktv">Built-In Banner: Golden KTV</option>
+              </select>
+            </div>
+
+            <fieldset class="control-group">
+              <legend>Header Text Color</legend>
+              <div class="radio-pills">
+                <label class="radio-pill">
+                  <input type="radio" name="color" value="gradient" checked>
+                  <span>Violet-Blue-Pink</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="color" value="white">
+                  <span>White</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="color" value="yellow">
+                  <span>Yellow</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="color" value="blue">
+                  <span>Blue</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="color" value="red">
+                  <span>Red</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="control-group">
+              <div class="range-header">
+                <label for="pdf-font-size">Header Font Size</label>
+                <output id="pdf-font-output" for="pdf-font-size" class="mono">48 pt</output>
+              </div>
+              <input
+                type="range"
+                id="pdf-font-size"
+                class="range-input"
+                min="34"
+                max="64"
+                step="2"
+                value="48"
+              >
+            </div>
+          </form>
+
+          <!-- Live Vector PDF Page Preview -->
+          <div class="glass-card pdf-preview-wrap">
+            <div class="pdf-meta-bar">
+              <span>Preview: <strong>KaraOkeGO Songbook.pdf</strong></span>
+              <span id="pdf-spec-readout" aria-live="polite">Short &middot; 8.5 &times; 11 in &middot; 3-Column Vector</span>
+            </div>
+
+            <div
+              class="pdf-sheet"
+              id="pdf-sheet"
+              data-paper="short"
+              data-template="default"
+              data-color="gradient"
+              aria-label="Live preview of a 3-column printable PDF songbook page"
+            >
+              <div class="pdf-banner">
+                <div>
+                  <div class="pdf-banner-title" id="pdf-preview-title">Pamilyang Mahilig sa KaraOke</div>
+                  <div class="pdf-banner-sub">Official 3-Column Karaoke Songbook &middot; MIDI &bull; MP3 &bull; M4A &bull; M4U &bull; FLAC</div>
+                </div>
+              </div>
+
+              <div class="pdf-section-bar">
+                <span>Section 1: MIDI/KAR &bull; Section 2: Audio &bull; Section 3: Newly Added</span>
+                <span>Dec 2026</span>
+              </div>
+
+              <div class="pdf-columns">
+                <!-- Column 1: Pure MIDI / KAR -->
+                <div class="pdf-col">
+                  <div class="pdf-col-head">
+                    <span>NO.</span>
+                    <span>TYPE</span>
+                    <span>TITLE / ARTIST</span>
+                  </div>
+                  <div class="pdf-entry">
+                    <span class="pdf-no">00128</span>
+                    <span class="pdf-type pdf-type-midi">MIDI</span>
+                    <span class="pdf-title-wrap">
+                      <strong>My Way</strong>
+                      <span>Frank Sinatra</span>
+                    </span>
+                  </div>
+                  <div class="pdf-entry">
+                    <span class="pdf-no">04821</span>
+                    <span class="pdf-type pdf-type-midi">MIDI</span>
+                    <span class="pdf-title-wrap">
+                      <strong>Ang Huling El Bimbo (Full Band Arrangement)</strong>
+                      <span>Eraserheads</span>
+                    </span>
+                  </div>
+                  <div class="pdf-entry">
+                    <span class="pdf-no">10244</span>
+                    <span class="pdf-type pdf-type-midi">KAR</span>
+                    <span class="pdf-title-wrap">
+                      <strong>Total Eclipse of the Heart</strong>
+                      <span>Bonnie Tyler</span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Column 2: Audio Songs -->
+                <div class="pdf-col">
+                  <div class="pdf-col-head">
+                    <span>NO.</span>
+                    <span>TYPE</span>
+                    <span>TITLE / ARTIST</span>
+                  </div>
+                  <div class="pdf-entry">
+                    <span class="pdf-no">41012</span>
+                    <span class="pdf-type pdf-type-mp3">MP3</span>
+                    <span class="pdf-title-wrap">
+                      <strong>Bohemian Rhapsody (Studio Karaoke Master)</strong>
+                      <span>Queen</span>
+                    </span>
+                  </div>
+                  <div class="pdf-entry">
+                    <span class="pdf-no">42905</span>
+                    <span class="pdf-type pdf-type-m4u">M4U</span>
+                    <span class="pdf-title-wrap">
+                      <strong>Buwan</strong>
+                      <span>Juan Karlos</span>
+                    </span>
+                  </div>
+                  <div class="pdf-entry">
+                    <span class="pdf-no">44110</span>
+                    <span class="pdf-type pdf-type-flac">FLAC</span>
+                    <span class="pdf-title-wrap">
+                      <strong>I Will Always Love You (Hi-Res Lossless)</strong>
+                      <span>Whitney Houston</span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Column 3: Newly Added -->
+                <div class="pdf-col">
+                  <div class="pdf-col-head">
+                    <span>NO.</span>
+                    <span>TYPE</span>
+                    <span>NEWLY ADDED</span>
+                  </div>
+                  <div class="pdf-entry">
+                    <span class="pdf-no">48401</span>
+                    <span class="pdf-type pdf-type-flac">FLAC</span>
+                    <span class="pdf-title-wrap">
+                      <strong>Palagi (Duet Version with Synced Lyrics)</strong>
+                      <span>TJ Monterde &amp; KZ Tandingan</span>
+                    </span>
+                  </div>
+                  <div class="pdf-entry">
+                    <span class="pdf-no">48402</span>
+                    <span class="pdf-type pdf-type-m4a">M4A</span>
+                    <span class="pdf-title-wrap">
+                      <strong>Tsaka Na Lang</strong>
+                      <span>Zack Tabudlo</span>
+                    </span>
+                  </div>
+                  <div class="pdf-entry">
+                    <span class="pdf-no">48403</span>
+                    <span class="pdf-type pdf-type-mp3">MP3</span>
+                    <span class="pdf-title-wrap">
+                      <strong>Raining in Manila</strong>
+                      <span>Lola Amour</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pdf-footer-strip">
+                <span>Generated offline by KaraOkeGO Song Compiler v1.0.6</span>
+                <span>Page 1 &middot; Auto-Wrapped Vector Text</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TWO-TAB HOW IT WORKS
+    ========================================================================= -->
+    <section class="section" id="how-it-works" aria-labelledby="workflow-heading">
+      <div class="container">
+        <span class="section-eyebrow">Two Workflows</span>
+        <h2 class="section-title" id="workflow-heading">
+          Update an Existing Library or <span class="brand-gradient-text">Build From Scratch.</span>
+        </h2>
+        <p class="section-lead">
+          Switch between editing a 48,000+ song collection and compiling a brand-new karaoke database—every workflow runs 100% locally in your Files app or Mac folder.
+        </p>
+
+        <div class="workflow-tabs" role="tablist" aria-label="KaraOkeGO Compiler workflows">
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-existing"
+            aria-selected="true"
+            aria-controls="panel-existing"
+          >
+            Edit Existing Database
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-new"
+            aria-selected="false"
+            aria-controls="panel-new"
+            tabindex="-1"
+          >
+            Create Brand New Database
+          </button>
+        </div>
+
+        <div id="panel-existing" role="tabpanel" aria-labelledby="tab-existing">
+          <ol class="steps-grid">
+            <li class="glass-card step-card">
+              <h3>Select Database Files</h3>
+              <p>Pick your existing <code>KaraGOSongs</code> &amp; <code>KaraGOList</code> (or <code>KarGOblob</code>/<code>KarGOidx</code>, <code>shubblob</code>/<code>shubidx</code>) directly from iOS Files or macOS Finder.</p>
+            </li>
+            <li class="glass-card step-card">
+              <h3>Decompile Locally</h3>
+              <p>Stream and index massive multi-GB song archives on-device with zero uploads and low memory overhead.</p>
+            </li>
+            <li class="glass-card step-card">
+              <h3>Add &amp; Organize in NEW</h3>
+              <p>Import MIDI, KAR, MP3, M4A, M4U, or FLAC tracks with <code>.lrc</code> lyrics &amp; covers, then tidy titles and codes inside the isolated <code>NEW</code> tab.</p>
+            </li>
+            <li class="glass-card step-card">
+              <h3>Recompile &amp; Export 3 Files</h3>
+              <p>Export clean <code>KaraGOSongs</code>, <code>KaraGOList</code>, and a date-stamped <code>KaraOkeGO Songbook.pdf</code> to Files, Mac folders, or USB drives.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div id="panel-new" role="tabpanel" aria-labelledby="tab-new" hidden>
+          <ol class="steps-grid">
+            <li class="glass-card step-card">
+              <h3>Tap Create New</h3>
+              <p>Start a clean workspace from scratch—no pre-existing database files or desktop software required.</p>
+            </li>
+            <li class="glass-card step-card">
+              <h3>Batch-Import Media</h3>
+              <p>Drop folders of MIDI/KAR and hi-res audio alongside <code>.lrc</code> lyrics and <code>.jpg</code>/<code>.png</code>/<code>.heic</code> posters for automatic embedding.</p>
+            </li>
+            <li class="glass-card step-card">
+              <h3>Auto-Assign Unique Codes</h3>
+              <p>Let Duplicate Code Guard verify every song number and auto-fill unique sequential or near-number codes.</p>
+            </li>
+            <li class="glass-card step-card">
+              <h3>Export DB &amp; Printable PDF</h3>
+              <p>Customize your 3-column PDF header and paper size, then save your ready-to-play library directly to <code>On My iPhone → KaraOkeGO Compiler</code>.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TECHNICAL COMPATIBILITY MATRIX
+    ========================================================================= -->
+    <section class="section" id="specs" aria-labelledby="specs-heading">
+      <div class="container">
+        <span class="section-eyebrow">Technical Specifications</span>
+        <h2 class="section-title" id="specs-heading">
+          Format, Tagging &amp; <span class="brand-gradient-text">Database Matrix.</span>
+        </h2>
+        <p class="section-lead">
+          Clean-room binary parsers and encoders ensure full interoperability across KaraOkeGO, MusikHa hi-res audio libraries, and standard karaoke file structures.
+        </p>
+
+        <div class="glass-card matrix-card">
+          <div class="table-scroll">
+            <table class="matrix-table">
+              <caption>Supported input formats, embedded metadata standards, and export outputs in KaraOkeGO Song Compiler v1.0.6.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">Formats / Filenames</th>
+                  <th scope="col">Container &amp; Tagging Standard</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">MIDI Karaoke</th>
+                  <td><code>.mid</code> <code>.midi</code> <code>.kar</code></td>
+                  <td>Zlib + AES-256-CBC <code>MKMD</code> sector encoding</td>
+                  <td>Indexed into Pure MIDI/KAR section of the PDF Songbook.</td>
+                </tr>
+                <tr>
+                  <th scope="row">MP3 Audio</th>
+                  <td><code>.mp3</code></td>
+                  <td>ID3v1 / ID3v2.4 (<code>USLT</code> lyrics + <code>APIC</code> cover art)</td>
+                  <td>Auto-reads title/artist and embeds synced <code>.lrc</code> &amp; posters.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lossless FLAC</th>
+                  <td><code>.flac</code></td>
+                  <td><code>VORBIS_COMMENT</code> (<code>LYRICS</code>) + <code>PICTURE</code> block</td>
+                  <td>Supports <code>&gt;128 MB</code> tracks via extended 32-bit sector sizing.</td>
+                </tr>
+                <tr>
+                  <th scope="row">MP4 / M4A / M4U</th>
+                  <td><code>.m4a</code> binary <code>.m4u</code></td>
+                  <td>MP4 <code>ilst</code> atoms (<code>©lyr</code> + <code>covr</code>) + <code>stco</code>/<code>co64</code> fixup</td>
+                  <td>Magic-byte container sniffing rejects text-only <code>.m4u</code> playlists.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lyrics &amp; Covers</th>
+                  <td><code>.lrc</code> <code>.txt</code> &bull; <code>.jpg</code> <code>.png</code> <code>.heic</code></td>
+                  <td>Direct container embedding &amp; sibling auto-matching</td>
+                  <td>Matches song stems plus <code>cover.png</code> / <code>poster.jpg</code>; editable in-app.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Compatible DBs</th>
+                  <td><code>KaraGOSongs</code>/<code>KaraGOList</code>, <code>KarGOblob</code>/<code>KarGOidx</code>, <code>shubblob</code>/<code>shubidx</code></td>
+                  <td>Chunked disk-staged streaming (1 MB &ndash; 4 MB chunks)</td>
+                  <td>Supports extensionless files and automatic folder resolution.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Export Outputs</th>
+                  <td><code>KaraGOSongs</code>, <code>KaraGOList</code>, <code>KaraOkeGO Songbook.pdf</code></td>
+                  <td>3-column vector PDF (Short / A4 / Long) + compiled DB</td>
+                  <td>Saves to iOS Files (<code>KaraOkeGO Compiler</code>), Mac folder, or USB drive.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TRUST, PRIVACY, BILINGUAL GUIDE & FINAL CTA
+    ========================================================================= -->
+    <section class="section" id="privacy" aria-labelledby="privacy-heading">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="glass-card trust-card">
+            <span class="section-eyebrow">Privacy Promise</span>
+            <h2 id="privacy-heading">100% Local File Processing. Zero Cloud Uploads.</h2>
+            <p>
+              All decompiling, metadata parsing, lyrics/cover embedding, AES-256-CBC encoding, and PDF generation run strictly on your iPhone, iPad, or Apple Silicon Mac. Your music files and song databases never leave your device.
+            </p>
+            <p>
+              KaraOkeGO Song Compiler is free to download, supported by lightweight AdMob ads with a <strong>2-minute cooldown window</strong> and full Apple App Tracking Transparency (ATT) privacy compliance.
+            </p>
+            <div class="hero-actions">
+              <a href="KaraOkeGO_Song_Compiler_privacypolicy.html" class="btn btn-secondary">
+                Read Privacy Policy
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="mailto:karaokego.support@gmail.com" class="btn btn-secondary">
+                Email Support
+              </a>
+            </div>
+          </div>
+
+          <aside class="glass-card trust-card" aria-labelledby="guide-heading">
+            <span class="section-eyebrow">English &amp; Tagalog Quick-Start</span>
+            <h2 id="guide-heading">Built-In Bilingual Guide &amp; FAQ</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Where are my exported files saved?</summary>
+                <p>On iPhone and iPad, exports are saved directly to the Files app under <strong>On My iPhone &rarr; KaraOkeGO Compiler</strong>. On Apple Silicon Mac, you can export straight to any local folder or USB drive.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Paano magdagdag ng lyrics (.lrc) at cover art?</summary>
+                <p>I-batch import lang ang audio file (MP3, M4A, M4U, o FLAC) kasama ang kaparehong pangalan na <code>.lrc</code> lyrics at <code>.jpg</code>/<code>.png</code> cover (o <code>cover.png</code>), o i-tap ang kanta sa Organizer para i-edit ang lyrics at poster sa loob ng app.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Will large FLAC libraries crash my iPhone?</summary>
+                <p>No. Disk-staged 1 MB &ndash; 4 MB chunked streaming and 32-bit sector sizing handle multi-gigabyte databases and 128 MB+ lossless FLAC tracks smoothly without spiking RAM.</p>
+              </details>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Final App Store CTA -->
+        <div class="glass-card cta-banner" id="download">
+          <span class="section-eyebrow">Ready to Compile</span>
+          <h2>Take Full Control of Your Karaoke Library Today.</h2>
+          <p>
+            Free on the App Store for iPhone, iPad (iOS 15+), and Apple Silicon Mac. Pair it with KaraOkeGO and MusikHa for a complete offline karaoke setup.
+          </p>
+          <div class="cta-actions">
+            <a
+              href="https://apps.apple.com/sg/app/karaokego-song-compiler/id6832281813"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Download KaraOkeGO Song Compiler
+              <span aria-hidden="true">↗</span>
+              <span class="sr-only">(opens App Store in a new tab)</span>
+            </a>
+            <a href="#pdf-studio" class="btn btn-secondary">
+              Try the PDF Designer
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+  ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong class="brand-name">KaraOke<span class="brand-gradient-text">GO</span> Song Compiler</strong>
+        <p class="footer-note">
+          &copy; 2026 KaraOkeGO Song Compiler (v1.0.6). Companion studio for KaraOkeGO &amp; MusikHa karaoke libraries. All local file processing stays on your device.
+        </p>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="KaraOkeGO_Song_Compiler_privacypolicy.html">Privacy Policy</a></li>
+          <li><a href="mailto:karaokego.support@gmail.com">karaokego.support@gmail.com</a></li>
+          <li>
+            <a
+              href="https://apps.apple.com/sg/app/karaokego-song-compiler/id6832281813"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              App Store
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+          <li><a href="#top">Back to Top</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Unobtrusive Progressive Enhancement Script -->
+  <script>
+    (() => {
+      /* 1. Mobile Navigation Toggle */
+      const navToggle = document.querySelector(".nav-toggle");
+      const navMenu = document.getElementById("primary-nav-list");
+      if (navToggle && navMenu) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = navMenu.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      /* 2. Live Database Organizer */
+      const sampleSongs = [
+        { code: "48401", title: "Palagi", artist: "TJ Monterde & KZ Tandingan", format: "FLAC", isNew: true,  lrc: true,  cover: true },
+        { code: "48402", title: "Tsaka Na Lang", artist: "Zack Tabudlo", format: "M4A",  isNew: true,  lrc: true,  cover: true },
+        { code: "48403", title: "Raining in Manila", artist: "Lola Amour", format: "MP3",  isNew: true,  lrc: true,  cover: false },
+        { code: "00128", title: "My Way", artist: "Frank Sinatra", format: "MIDI", isNew: false, lrc: false, cover: false },
+        { code: "04821", title: "Ang Huling El Bimbo", artist: "Eraserheads", format: "MIDI", isNew: false, lrc: false, cover: false },
+        { code: "41012", title: "Bohemian Rhapsody", artist: "Queen", format: "MP3",  isNew: false, lrc: true,  cover: true },
+        { code: "42905", title: "Buwan", artist: "Juan Karlos", format: "M4U",  isNew: false, lrc: true,  cover: false },
+        { code: "44110", title: "I Will Always Love You", artist: "Whitney Houston", format: "FLAC", isNew: false, lrc: true,  cover: true }
+      ];
+
+      const formatPillClass = {
+        MIDI: "pill-midi",
+        MP3: "pill-mp3",
+        M4A: "pill-m4a",
+        M4U: "pill-m4u",
+        FLAC: "pill-flac"
+      };
+
+      let activeFilter = "ALL";
+      const searchInput = document.getElementById("organizer-search");
+      const tbody = document.getElementById("organizer-tbody");
+      const statusEl = document.getElementById("organizer-status");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+
+      function matchesCategory(song, filter) {
+        if (filter === "ALL") return true;
+        if (filter === "NEW") return song.isNew;
+        if (filter === "AUDIO") return song.format !== "MIDI";
+        return song.format === filter;
+      }
+
+      function renderSongs() {
+        const query = (searchInput?.value || "").trim().toLowerCase();
+        const filtered = sampleSongs.filter((song) => {
+          const inCategory = matchesCategory(song, activeFilter);
+          const inQuery = !query ||
+            song.code.toLowerCase().includes(query) ||
+            song.title.toLowerCase().includes(query) ||
+            song.artist.toLowerCase().includes(query);
+          return inCategory && inQuery;
+        });
+
+        if (!tbody) return;
+        tbody.textContent = "";
+
+        if (filtered.length === 0) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 5;
+          td.textContent = "No matching tracks in this filter. Try clearing your search or selecting ALL.";
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+        } else {
+          filtered.forEach((song) => {
+            const tr = document.createElement("tr");
+
+            const tdCode = document.createElement("td");
+            tdCode.className = "mono";
+            tdCode.textContent = song.code;
+
+            const tdTitle = document.createElement("td");
+            const strong = document.createElement("strong");
+            strong.textContent = song.title;
+            tdTitle.appendChild(strong);
+
+            const tdArtist = document.createElement("td");
+            tdArtist.textContent = song.artist;
+
+            const tdFormat = document.createElement("td");
+            const fmtGroup = document.createElement("span");
+            fmtGroup.className = "tag-group";
+            const fmtPill = document.createElement("span");
+            fmtPill.className = `pill ${formatPillClass[song.format]}`;
+            fmtPill.textContent = song.format;
+            fmtGroup.appendChild(fmtPill);
+            if (song.isNew) {
+              const newPill = document.createElement("span");
+              newPill.className = "pill pill-new";
+              newPill.textContent = "NEW";
+              fmtGroup.appendChild(newPill);
+            }
+            tdFormat.appendChild(fmtGroup);
+
+            const tdAssets = document.createElement("td");
+            const assetGroup = document.createElement("span");
+            assetGroup.className = "tag-group";
+            if (song.lrc) {
+              const lrcPill = document.createElement("span");
+              lrcPill.className = "pill pill-lrc";
+              lrcPill.textContent = "LRC";
+              assetGroup.appendChild(lrcPill);
+            }
+            if (song.cover) {
+              const coverPill = document.createElement("span");
+              coverPill.className = "pill pill-cover";
+              coverPill.textContent = "COVER";
+              assetGroup.appendChild(coverPill);
+            }
+            if (!song.lrc && !song.cover) {
+              assetGroup.textContent = "Standard MIDI";
+            }
+            tdAssets.appendChild(assetGroup);
+
+            tr.append(tdCode, tdTitle, tdArtist, tdFormat, tdAssets);
+            tbody.appendChild(tr);
+          });
+        }
+
+        if (statusEl) {
+          statusEl.textContent = `Showing ${filtered.length} of ${sampleSongs.length} sample tracks (${activeFilter}).`;
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter || "ALL";
+          filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderSongs();
+        });
+      });
+
+      searchInput?.addEventListener("input", renderSongs);
+      renderSongs();
+
+      /* 3. Duplicate Code Guard Interactive Demo */
+      const conflictBox = document.getElementById("conflict-demo");
+      const conflictStatus = document.getElementById("conflict-status");
+      const conflictTarget = document.getElementById("conflict-target-code");
+      const autofixBtn = document.getElementById("autofix-btn");
+      const suggestBtns = document.querySelectorAll("[data-suggest-code]");
+
+      function resolveConflict(newCode) {
+        if (!conflictBox || !conflictStatus || !conflictTarget || !autofixBtn) return;
+        conflictTarget.textContent = newCode;
+        conflictBox.dataset.resolved = "true";
+        conflictStatus.textContent = `Resolved: reassigned to unique code ${newCode}`;
+        autofixBtn.textContent = "Reset Demo";
+      }
+
+      function resetConflict() {
+        if (!conflictBox || !conflictStatus || !conflictTarget || !autofixBtn) return;
+        conflictTarget.textContent = "04821";
+        conflictBox.dataset.resolved = "false";
+        conflictStatus.textContent = "Conflict detected on code 04821";
+        autofixBtn.textContent = "Auto-Fix Code";
+      }
+
+      autofixBtn?.addEventListener("click", () => {
+        if (conflictBox?.dataset.resolved === "true") {
+          resetConflict();
+        } else {
+          resolveConflict("04822");
+        }
+      });
+
+      suggestBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          resolveConflict(btn.dataset.suggestCode || "04822");
+        });
+      });
+
+      /* 4. Interactive 3-Column PDF Songbook Designer */
+      const pdfForm = document.getElementById("pdf-designer-form");
+      const pdfSheet = document.getElementById("pdf-sheet");
+      const pdfTitleInput = document.getElementById("pdf-title-input");
+      const pdfPreviewTitle = document.getElementById("pdf-preview-title");
+      const pdfTemplateSelect = document.getElementById("pdf-template-select");
+      const pdfFontSlider = document.getElementById("pdf-font-size");
+      const pdfFontOutput = document.getElementById("pdf-font-output");
+      const pdfSpecReadout = document.getElementById("pdf-spec-readout");
+
+      const paperLabels = {
+        short: "Short · 8.5 × 11 in · 3-Column Vector",
+        a4: "A4 · 8.27 × 11.69 in · 3-Column Vector",
+        long: "Long (Folio) · 8.5 × 13 in · 3-Column Vector"
+      };
+
+      function updatePdfPreview() {
+        if (!pdfForm || !pdfSheet) return;
+        const formData = new FormData(pdfForm);
+        const paper = String(formData.get("paper") || "short");
+        const color = String(formData.get("color") || "gradient");
+        const template = pdfTemplateSelect?.value || "default";
+        const ptSize = Number(pdfFontSlider?.value || 48);
+        const title = (pdfTitleInput?.value || "").trim() || "KaraOkeGO Songbook";
+
+        pdfSheet.dataset.paper = paper;
+        pdfSheet.dataset.color = color;
+        pdfSheet.dataset.template = template;
+        pdfSheet.style.setProperty("--pdf-title-size", `${(ptSize / 33).toFixed(2)}rem`);
+
+        if (pdfPreviewTitle) pdfPreviewTitle.textContent = title;
+        if (pdfFontOutput) pdfFontOutput.textContent = `${ptSize} pt`;
+        if (pdfSpecReadout) pdfSpecReadout.textContent = paperLabels[paper] || paperLabels.short;
+      }
+
+      pdfForm?.addEventListener("input", updatePdfPreview);
+      pdfForm?.addEventListener("change", updatePdfPreview);
+      updatePdfPreview();
+
+      /* 5. Accessible WAI-ARIA Workflow Tabs (Click + Keyboard Arrows) */
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      function activateTab(selectedTab) {
+        tabs.forEach((tab) => {
+          const isSelected = tab === selectedTab;
+          tab.setAttribute("aria-selected", String(isSelected));
+          tab.tabIndex = isSelected ? 0 : -1;
+          const panelId = tab.getAttribute("aria-controls");
+          const panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) panel.hidden = !isSelected;
+        });
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          let nextIndex = null;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+          if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === "Home") nextIndex = 0;
+          if (event.key === "End") nextIndex = tabs.length - 1;
+          if (nextIndex !== null) {
+            event.preventDefault();
+            tabs[nextIndex].focus();
+            activateTab(tabs[nextIndex]);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
-
 </html>
