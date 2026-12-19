@@ -2,674 +2,1972 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>KaraOkeGO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KaraOkeGO — Pro Karaoke Stage &amp; Audiophile Music Player for iPhone, iPad &amp; Mac</title>
+  <meta name="description" content="Sing MIDI karaoke with live scoring and studio vocal effects, or strip vocals from any MP3, M4A, M4U, or FLAC song 100% offline with on-device Meta AI HTDemucs and the MusikHa C++17 audio engine.">
+  <meta name="theme-color" content="#06070B">
+  <link rel="canonical" href="https://vmgp4filipinopaopledev.github.io/Home/karaokify-ios.html">
+  <link rel="icon" type="image/jpeg" href="KaraGO.jpg">
+  <link rel="apple-touch-icon" href="KaraGO.jpg">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KaraOkeGO">
+  <meta property="og:title" content="KaraOkeGO — Your Complete Karaoke Stage &amp; Audiophile Music Player">
+  <meta property="og:description" content="All-in-one MIDI karaoke machine and hi-res music player with 100% offline Meta AI HTDemucs vocal removal, Valve/Vinyl/Classic skins, and a 12-band C++17 EQ.">
+  <meta property="og:url" content="https://vmgp4filipinopaopledev.github.io/Home/karaokify-ios.html">
+  <meta property="og:image" content="https://vmgp4filipinopaopledev.github.io/Home/KaraGO.jpg">
+  <meta property="og:image:alt" content="KaraOkeGO app icon featuring a neon cyan and magenta glowing stage microphone with musical notes.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KaraOkeGO v1.7.5+ — Pro Karaoke &amp; Audiophile Music Player">
+  <meta name="twitter:description" content="Offline Meta AI HTDemucs vocal removal, Valve &amp; Vinyl skins, and a precision 12-band C++17 audio engine for iPhone, iPad, and Apple Silicon Mac.">
+  <meta name="twitter:image" content="https://vmgp4filipinopaopledev.github.io/Home/KaraGO.jpg">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KaraOkeGO",
+    "applicationCategory": "MusicApplication",
+    "operatingSystem": "iOS 15+, iPadOS 15+, macOS 15+ (Apple Silicon)",
+    "softwareVersion": "1.7.5",
+    "description": "All-in-one Pro Karaoke Machine and Audiophile Hi-Res Music Player featuring offline Meta AI HTDemucs vocal removal, Valve/Vinyl/Classic skins, and the MusikHa C++17 12-band EQ sound engine.",
+    "url": "https://vmgp4filipinopaopledev.github.io/Home/karaokify-ios.html",
+    "image": "https://vmgp4filipinopaopledev.github.io/Home/KaraGO.jpg",
+    "author": {
+      "@type": "Organization",
+      "name": "KaraOkeGO",
+      "email": "karaokego.support@gmail.com"
+    }
+  }
+  </script>
+
   <style>
-    * {
+    :root {
+      --bg-base: #06070B;
+      --bg-elevated: #0D101B;
+      --surface-glass: rgba(255, 255, 255, 0.06);
+      --surface-glass-strong: rgba(255, 255, 255, 0.1);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.24);
+
+      --accent-cyan: #00E5FF;
+      --accent-pink: #FF3B8D;
+      --accent-amber: #FF8F24;
+      --accent-gold: #FFD166;
+
+      --text-primary: #F4F7FB;
+      --text-secondary: #C2CCE0;
+      --text-muted: #94A3B8;
+      --text-on-accent: #06070B;
+
+      --font-display: "SF Pro Rounded", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 0.75rem;
+      --radius-md: 1.125rem;
+      --radius-lg: 1.5rem;
+      --radius-pill: 999px;
+
+      --container-max: 74rem;
+      --space-section: clamp(3.5rem, 7vw, 6rem);
+    }
+
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
     }
 
     body {
       margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(56rem 30rem at 12% -4%, rgba(0, 229, 255, 0.14), transparent 65%),
+        radial-gradient(52rem 30rem at 88% 6%, rgba(255, 59, 141, 0.14), transparent 65%),
+        radial-gradient(48rem 26rem at 50% 45%, rgba(255, 143, 36, 0.08), transparent 70%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img,
+    picture,
+    video {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: var(--accent-cyan);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover {
+      color: var(--accent-gold);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      font-weight: 700;
+      color: var(--text-on-accent);
+      background-color: var(--accent-cyan);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
       padding: 0;
-      min-height: 100vh;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(
-        180deg,
-        #706259 0%,
-        #8c6b5d 20%,
-        #b86b52 40%,
-        #d46548 52%,
-        #593837 68%,
-        #2d2a32 82%,
-        #484848 100%
-      );
-      background-attachment: fixed;
-      color: #fff;
-      display: flex;
-      justify-content: center;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
     }
 
-    .app-container {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 14px 14px 12px;
+    .container {
+      width: min(100% - 2rem, var(--container-max));
+      margin-inline: auto;
     }
 
-    /* --- TOP BAR --- */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mic-icon {
-      font-size: 1.3rem;
-      color: #ffca28;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
-    }
-
-    .brand-title {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
     .go-text {
-      background: linear-gradient(90deg, #ff8a65, #ab47bc);
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink));
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
     }
 
-    .r-badge {
-      background: #1a1a1a;
-      border: 1.5px solid #ffd600;
-      border-radius: 7px;
-      padding: 2px 8px;
-      font-family: monospace;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: #ffd600;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(6, 7, 11, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .r-badge span {
-      color: #00e5ff;
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-block: 0.75rem;
     }
 
-    .camera-btn {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: 20px;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.65rem;
+      object-fit: cover;
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+    }
+
+    .version-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      color: var(--accent-gold);
+      background-color: rgba(255, 143, 36, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+    }
+
+    .primary-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 1.1rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .primary-nav a,
+    .nav-action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: 0 0.25rem;
+      font-family: var(--font-body);
       font-size: 0.9rem;
       font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      transition: transform 0.15s, background 0.2s;
-    }
-
-    .camera-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* --- UPPER ACTION BUTTONS --- */
-    .top-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .btn-songbook {
-      width: 100%;
-      padding: 18px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, #389454, #2b7a43);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #fff;
-      font-size: 1.3rem;
-      font-weight: 700;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+      color: var(--text-secondary);
+      background: none;
+      border: none;
       text-decoration: none;
+      cursor: pointer;
+      transition: color 160ms ease;
     }
 
-    .sub-actions {
+    .primary-nav a:hover,
+    .nav-action:hover {
+      color: var(--text-primary);
+    }
+
+    /* Typography & Layout */
+    section {
+      padding-block: var(--space-section);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0 0 1rem;
+      padding: 0.35rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: var(--radius-pill);
+      color: var(--accent-cyan);
+      background-color: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+    }
+
+    .eyebrow-warm {
+      color: var(--accent-gold);
+      background-color: rgba(255, 143, 36, 0.14);
+      border-color: rgba(255, 143, 36, 0.4);
+    }
+
+    .eyebrow-pink {
+      color: #FF85B8;
+      background-color: rgba(255, 59, 141, 0.14);
+      border-color: rgba(255, 59, 141, 0.38);
+    }
+
+    .section-header {
+      max-width: 48rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .lead {
+      font-size: clamp(1.02rem, 1.4vw, 1.16rem);
+      color: var(--text-secondary);
+      margin-top: 0;
+    }
+
+    .card {
+      background-color: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+    }
+
+    /* Buttons */
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 2.95rem;
+      padding: 0.7rem 1.4rem;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      color: var(--text-on-accent);
+      background: linear-gradient(135deg, var(--accent-cyan), #6BF2FF);
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      color: var(--text-on-accent);
+      box-shadow: 0 0 34px rgba(0, 229, 255, 0.45);
+    }
+
+    .btn-secondary {
+      color: var(--text-primary);
+      background-color: var(--surface-glass);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-cyan);
+    }
+
+    /* Section 1: Hero + Interactive Console */
+    .hero {
+      padding-top: clamp(2.5rem, 5vw, 4.25rem);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 2.5rem;
+      align-items: start;
     }
 
-    .btn-rankings,
-    .btn-favorites {
-      padding: 16px 12px;
-      border-radius: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #fff;
-      font-size: 1.15rem;
-      font-weight: 700;
+    .hero-meta {
       display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
-      text-decoration: none;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.25rem;
+      margin: 1.4rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
-    .btn-rankings { background: linear-gradient(180deg, #2b74a8, #1f5782); }
-    .btn-favorites { background: linear-gradient(180deg, #b83b56, #912940); }
+    .quick-guides {
+      margin-top: 1.75rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-subtle);
+    }
 
-    /* --- PILL LINKS --- */
-    .info-pills {
+    .quick-guides-label {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .guide-pills {
       display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin: 4px 0 16px;
+      flex-wrap: wrap;
+      gap: 0.6rem;
     }
 
     .pill-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 25px;
-      padding: 9px 18px;
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 600;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 0.45rem;
+      min-height: 2.75rem;
+      padding: 0.5rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
       text-decoration: none;
       cursor: pointer;
-      backdrop-filter: blur(8px);
+      transition: background-color 160ms ease, border-color 160ms ease;
     }
 
-    .pill-btn:hover { background: rgba(255, 255, 255, 0.3); }
+    .pill-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--surface-glass-strong);
+      border-color: var(--accent-cyan);
+    }
 
-    /* --- KEYPAD CONSOLE --- */
+    /* Interactive Stage Device Preview (Preserved & Upgraded from v1) */
+    .stage-console {
+      width: 100%;
+      max-width: 26.5rem;
+      margin-inline: auto;
+      padding: 1.15rem;
+      border-radius: 1.75rem;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(0, 229, 255, 0.16), transparent 48%),
+        radial-gradient(circle at 86% 8%, rgba(255, 59, 141, 0.16), transparent 48%),
+        linear-gradient(180deg, #101423 0%, #070910 100%);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .console-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .console-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .console-avatar {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.5rem;
+      object-fit: cover;
+    }
+
+    .console-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .r-badge {
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.45rem;
+      background-color: #06070B;
+      border: 1px solid var(--accent-gold);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .r-badge output {
+      color: var(--accent-cyan);
+    }
+
+    .camera-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 2.3rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-glass);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .camera-btn:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .console-shortcuts {
+      display: grid;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .console-shortcuts-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .shortcut-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 2.75rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.95rem;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: filter 150ms ease, transform 150ms ease;
+    }
+
+    .shortcut-link:hover {
+      color: #FFFFFF;
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .shortcut-songbook {
+      background: linear-gradient(135deg, #1E7E45, #145A32);
+    }
+
+    .shortcut-rankings {
+      background: linear-gradient(135deg, #1D5E91, #15436A);
+    }
+
+    .shortcut-favorites {
+      background: linear-gradient(135deg, #A3264A, #7B1A36);
+    }
+
+    /* Keypad */
     .keypad-card {
-      background: rgba(8, 8, 10, 0.94);
-      border: 1.2px solid #9e7f27;
-      border-radius: 22px;
-      padding: 16px 14px 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
-      margin-bottom: 14px;
+      background-color: #07080D;
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      border-radius: 1.25rem;
+      padding: 0.9rem;
+      margin-bottom: 0.8rem;
     }
 
     .song-display {
       text-align: center;
-      padding: 6px 10px 14px;
+      padding: 0.4rem 0.5rem 0.85rem;
+      margin-bottom: 0.75rem;
+      border-radius: 0.85rem;
+      background-color: #0D101B;
+      border: 1px solid var(--border-subtle);
     }
 
     .digits-row {
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 1.8rem;
-      font-weight: 900;
-      letter-spacing: 8px;
-      color: #ffd600;
-      margin-bottom: 4px;
-      min-height: 34px;
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: var(--accent-gold);
+      min-height: 2rem;
     }
 
     .display-subtext {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: #4fc3f7;
+      margin: 0.25rem 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--accent-cyan);
       text-transform: uppercase;
     }
 
     .numpad-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
     }
 
     .key-btn {
-      background: #424242;
-      border: 4px solid #242424;
-      border-radius: 16px;
-      color: #fff;
-      font-size: 1.3rem;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 2.95rem;
+      padding: 0.5rem 0.25rem;
+      border-radius: 0.85rem;
+      background-color: #1D2233;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
       font-weight: 700;
-      padding: 10px 0;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       justify-content: center;
       align-items: center;
+      transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
     }
 
-    .key-btn:active { transform: scale(0.95); filter: brightness(1.25); }
-    .key-clear { background: #b53d3d; font-size: 0.9rem; }
-    .key-back { background: #b86f28; font-size: 1.15rem; }
-    .key-reserve { background: #3d3d3d; color: #0e0e0e; font-size: 0.85rem; font-weight: 800; }
-    .key-playnext { background: #525252; color: #e0e0e0; font-size: 0.82rem; font-weight: 800; }
-    .key-record { background: #cc2952; color: #fff; font-size: 0.85rem; font-weight: 800; }
+    .key-btn:hover {
+      background-color: #272E45;
+      border-color: rgba(0, 229, 255, 0.45);
+    }
 
-    /* --- BOTTOM NAVIGATION DOCK --- */
+    .key-btn:active {
+      transform: scale(0.96);
+    }
+
+    .key-clear {
+      background-color: #8E1F2A;
+      font-size: 0.8rem;
+    }
+
+    .key-back {
+      background-color: #8A4A0D;
+      font-size: 1.1rem;
+    }
+
+    .key-reserve {
+      background-color: #155E4B;
+      color: #F4F7FB;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .key-playnext {
+      background-color: #214B7A;
+      color: #F4F7FB;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .key-record {
+      background-color: #A61C45;
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .key-record[aria-pressed="true"] {
+      background-color: #D91E53;
+      box-shadow: 0 0 18px rgba(255, 59, 141, 0.55);
+      border-color: #FFD166;
+    }
+
+    /* Bottom Console Dock */
     .bottom-dock {
-      background: rgba(65, 65, 65, 0.78);
-      border: 1.2px solid #9e7f27;
-      border-radius: 26px;
-      padding: 8px 6px;
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      backdrop-filter: blur(10px);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.25rem;
+      padding: 0.45rem 0.35rem;
+      border-radius: 1.35rem;
+      background-color: rgba(13, 16, 27, 0.92);
+      border: 1px solid rgba(255, 209, 102, 0.38);
     }
 
     .dock-item {
-      background: rgba(25, 25, 25, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 50%;
-      aspect-ratio: 1 / 1;
-      width: 100%;
-      max-width: 52px;
-      margin: 0 auto;
+      user-select: none;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      color: #fff;
+      gap: 0.12rem;
+      min-height: 2.85rem;
+      padding: 0.25rem 0.1rem;
+      border-radius: 0.85rem;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      color: var(--text-primary);
       text-decoration: none;
+      font-family: var(--font-body);
       cursor: pointer;
     }
 
-    .dock-item.active { background: #ffd600; color: #111; font-weight: 800; }
-    .dock-icon { font-size: 1.05rem; line-height: 1; margin-bottom: 3px; }
-    .dock-label { font-size: 0.48rem; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase; }
+    .dock-item:hover {
+      color: var(--text-primary);
+      border-color: rgba(0, 229, 255, 0.4);
+    }
 
-    /* --- MODALS OVERLAY --- */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      z-index: 100;
+    .dock-item.is-active {
+      background-color: var(--accent-gold);
+      color: var(--text-on-accent);
+      font-weight: 800;
+    }
+
+    .dock-icon {
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .dock-icon--search { color: #38BDF8; }
+    .dock-icon--reserve { color: #4ADE80; }
+    .dock-icon--stop { color: #FB7185; }
+    .dock-icon--play { color: #FFD166; }
+
+    .dock-label {
+      font-size: 0.47rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* Section 2: Spotlight AI Vocal Removal */
+    .spotlight-panel {
+      background: linear-gradient(
+        145deg,
+        rgba(0, 229, 255, 0.09),
+        rgba(255, 59, 141, 0.08) 55%,
+        rgba(13, 16, 27, 0.96)
+      );
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+    }
+
+    .vocal-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.25rem;
+    }
+
+    .mode-chip {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 1.15rem;
+      list-style: none;
+      margin: 1.75rem 0 0;
+      padding: 0;
+    }
+
+    .feature-list li {
+      background-color: rgba(6, 7, 11, 0.62);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .feature-list strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      color: var(--text-primary);
+    }
+
+    .feature-list p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .fine-print {
+      margin: 1.5rem 0 0;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Section 3: 3-Card Skin Showcase */
+    .skins-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .skin-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .skin-card--valve {
+      border-color: rgba(255, 143, 36, 0.45);
+      box-shadow: 0 0 36px rgba(255, 143, 36, 0.09);
+    }
+
+    .skin-card--vinyl {
+      border-color: rgba(0, 229, 255, 0.34);
+    }
+
+    .skin-card--classic {
+      border-color: rgba(255, 59, 141, 0.36);
+    }
+
+    .skin-media {
+      margin: 0;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 143, 36, 0.16), transparent 65%),
+        var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      aspect-ratio: 4 / 3;
+    }
+
+    .skin-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .skin-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .skin-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      color: var(--accent-gold);
+      background-color: rgba(255, 143, 36, 0.16);
+      border: 1px solid rgba(255, 209, 102, 0.38);
+    }
+
+    .skin-card p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+      padding: 0.5rem 0 0;
+      list-style: none;
+    }
+
+    .telemetry-strip li {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.4rem;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    /* Section 4: MusikHa Sound Engine */
+    .engine-layout {
+      display: grid;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+      gap: 0.85rem;
+      margin: 0;
+    }
+
+    .telemetry-item {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .telemetry-item dt {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .telemetry-item dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+    }
+
+    .telemetry-item dd.warm {
+      color: var(--accent-gold);
+    }
+
+    .engine-bullets {
+      display: grid;
+      gap: 1rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .engine-bullets li {
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .engine-bullets strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: var(--text-primary);
+    }
+
+    .engine-bullets p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Section 5: 2x3 Karaoke Stage Grid */
+    .stage-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .stage-card p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .stage-index {
+      display: inline-block;
+      margin-bottom: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #FF85B8;
+    }
+
+    /* Section 6: Tech Specs Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 34rem;
+      text-align: left;
+    }
+
+    caption {
+      padding: 1.1rem 1.4rem;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th,
+    td {
+      padding: 1rem 1.4rem;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    thead th {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    tbody th {
+      width: 28%;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    tbody td {
+      color: var(--text-secondary);
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      padding-block: 3rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.4rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-meta {
+      margin-top: 2rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* Native Accessible Modals (<dialog>) */
+    dialog.app-dialog {
+      width: min(calc(100% - 2rem), 34rem);
+      max-height: 86vh;
+      padding: 0;
+      border: 1px solid rgba(255, 209, 102, 0.55);
+      border-radius: var(--radius-lg);
+      background-color: #131726;
+      color: var(--text-primary);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+
+    dialog.app-dialog::backdrop {
+      background-color: rgba(6, 7, 11, 0.78);
       backdrop-filter: blur(6px);
     }
 
-    .modal-box {
-      background: #1e1e24;
-      border: 1.5px solid #ffd600;
-      border-radius: 22px;
-      max-width: 440px;
-      width: 100%;
-      max-height: 85vh;
+    .dialog-shell {
       display: flex;
       flex-direction: column;
-      padding: 20px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8);
+      max-height: 86vh;
+      padding: 1.35rem;
     }
 
-    .modal-header {
+    .dialog-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      gap: 1rem;
+      margin-bottom: 1rem;
     }
 
-    .modal-header h3 {
+    .dialog-header h2 {
       margin: 0;
-      color: #ffd600;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
+      color: var(--accent-gold);
     }
 
-    .close-modal {
-      background: #e53935;
-      color: #fff;
-      border: none;
+    .dialog-close {
+      min-width: 2.5rem;
+      min-height: 2.5rem;
       border-radius: 50%;
-      width: 30px;
-      height: 30px;
-      font-weight: bold;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background-color: #B91C1C;
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .modal-body {
+    .dialog-body {
       overflow-y: auto;
-      text-align: left;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.85);
-      padding-right: 6px;
-      margin-bottom: 14px;
+      padding-right: 0.35rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
     }
 
-    .modal-body h4 { color: #4fc3f7; margin: 12px 0 4px; font-size: 0.95rem; }
-    .modal-body h5 { color: #ffd600; margin: 8px 0 2px; font-size: 0.88rem; }
-    .modal-body p { margin: 4px 0 8px; }
-    .modal-body ul { padding-left: 18px; margin: 4px 0 8px; }
-    .modal-body li { margin-bottom: 4px; }
-    .modal-body hr { border: none; border-top: 1px solid rgba(255,255,255,0.15); margin: 12px 0; }
+    .dialog-body h3 {
+      margin: 1.1rem 0 0.35rem;
+      font-size: 1rem;
+      color: var(--accent-cyan);
+    }
+
+    .dialog-body h4 {
+      margin: 0.85rem 0 0.25rem;
+      font-size: 0.92rem;
+      color: var(--accent-gold);
+    }
+
+    .dialog-body p {
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    .dialog-body ul {
+      margin: 0.35rem 0 0.75rem;
+      padding-left: 1.25rem;
+    }
+
+    .dialog-body li {
+      margin-bottom: 0.35rem;
+    }
+
+    .dialog-body hr {
+      border: none;
+      border-top: 1px solid var(--border-subtle);
+      margin: 1rem 0;
+    }
 
     .video-wrapper {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 12px;
+      background-color: #000000;
+      border-radius: var(--radius-sm);
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border-subtle);
     }
 
-    .video-wrapper video { width: 100%; height: 100%; object-fit: cover; }
-
-    .modal-footer-btn {
-      background: #ffd600;
-      color: #111;
-      border: none;
-      border-radius: 12px;
-      padding: 12px;
-      font-weight: bold;
-      font-size: 0.95rem;
-      cursor: pointer;
+    .video-wrapper video {
       width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dialog-footer-btn {
+      width: 100%;
+      min-height: 2.85rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+      color: var(--text-on-accent);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Responsive Breakpoints (Mobile-First) */
+    @media (min-width: 48rem) {
+      .feature-list,
+      .stage-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.35fr 1fr;
+        align-items: start;
+      }
+    }
+
+    @media (min-width: 60rem) {
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 3rem;
+      }
+
+      .skins-grid,
+      .stage-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .engine-layout {
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <div class="app-container">
-    <!-- TOP BAR -->
-    <div>
-      <header class="top-bar">
-        <div class="brand-group">
-          <span class="mic-icon">🎙️</span>
-          <span class="brand-title">KaraOke<span class="go-text">GO</span></span>
-          <div class="r-badge">R:<span id="reserveCount">0</span></div>
-        </div>
-        <button class="camera-btn" onclick="alert('Camera feature triggered!')">
-          📷 Camera
-        </button>
-      </header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-icon" src="KaraGO.jpg" alt="" width="40" height="40">
+        <span>KaraOke<span class="go-text">GO</span></span>
+        <span class="version-pill">v1.7.5+</span>
+      </a>
 
-      <!-- MAIN TOP BUTTONS -->
-      <section class="top-actions">
-        <a href="search_tutorial.html" target="_blank" class="btn-songbook">
-          📖 KaraOke<span class="go-text">GO</span>&nbsp;Song Book
-        </a>
-
-        <div class="sub-actions">
-          <a href="playlist_tutorial.html" target="_blank" class="btn-rankings">
-            🏆 Rankings
-          </a>
-          <a href="favorites_tutorial.html" target="_blank" class="btn-favorites">
-            ❤️ Favorites
-          </a>
-        </div>
-      </section>
-
-      <!-- PILL BUTTONS -->
-      <div class="info-pills">
-        <button class="pill-btn" id="openPrivacyBtn">
-          🛡️ Privacy Policy
-        </button>
-        <button class="pill-btn" id="openInstructionsBtn">
-          📒 App Instructions
-        </button>
-      </div>
-    </div>
-
-    <!-- KEYPAD & BOTTOM DOCK -->
-    <div>
-      <main class="keypad-card">
-        <div class="song-display">
-          <div class="digits-row" id="digitDisplay">- - - - - -</div>
-          <div class="display-subtext" id="statusSubtext">🎵 KaraOkeGO - ENTER YOUR SONG</div>
-        </div>
-
-        <div class="numpad-grid">
-          <button class="key-btn" onclick="pressDigit('1')">1</button>
-          <button class="key-btn" onclick="pressDigit('2')">2</button>
-          <button class="key-btn" onclick="pressDigit('3')">3</button>
-
-          <button class="key-btn" onclick="pressDigit('4')">4</button>
-          <button class="key-btn" onclick="pressDigit('5')">5</button>
-          <button class="key-btn" onclick="pressDigit('6')">6</button>
-
-          <button class="key-btn" onclick="pressDigit('7')">7</button>
-          <button class="key-btn" onclick="pressDigit('8')">8</button>
-          <button class="key-btn" onclick="pressDigit('9')">9</button>
-
-          <button class="key-btn key-clear" onclick="clearDigits()">CLEAR</button>
-          <button class="key-btn" onclick="pressDigit('0')">0</button>
-          <button class="key-btn key-back" onclick="backspaceDigit()">⌫</button>
-
-          <button class="key-btn key-reserve" onclick="reserveSong()">⊕ RESERVE</button>
-          <button class="key-btn key-playnext" onclick="playNextSong()">▶ PLAY NEXT</button>
-          <button class="key-btn key-record" onclick="toggleRecord()">⦿ RECORD</button>
-        </div>
-      </main>
-
-      <!-- BOTTOM NAVIGATION BAR -->
-      <nav class="bottom-dock">
-        <div class="dock-item active">
-          <span class="dock-icon">#</span>
-          <span class="dock-label">KEYPAD</span>
-        </div>
-        <a href="search_tutorial.html" target="_blank" class="dock-item">
-          <span class="dock-icon" style="color:#29b6f6;">🔍</span>
-          <span class="dock-label">SEARCH</span>
-        </a>
-        <a href="playlist_tutorial.html" target="_blank" class="dock-item">
-          <span class="dock-icon" style="color:#66bb6a;">☰</span>
-          <span class="dock-label">RESERVE</span>
-        </a>
-        <div class="dock-item" onclick="updateStatus('⏹ STOPPED PLAYBACK')">
-          <span class="dock-icon" style="color:#ef5350;">⏹</span>
-          <span class="dock-label" style="color:#ef5350;">STOP</span>
-        </div>
-        <div class="dock-item" onclick="updateStatus('▶ PLAYING SONG...')">
-          <span class="dock-icon" style="color:#ffca28;">▶</span>
-          <span class="dock-label">PLAY</span>
-        </div>
-        <div class="dock-item" onclick="skipSong()">
-          <span class="dock-icon" style="color:#fff;">⏭</span>
-          <span class="dock-label">SKIP</span>
-        </div>
-        <a href="settings_tutorial.html" target="_blank" class="dock-item">
-          <span class="dock-icon" style="color:#eceff1;">⚙️</span>
-          <span class="dock-label">SETTINGS</span>
-        </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#ai-vocal-removal">AI Vocals</a></li>
+          <li><a href="#player-skins">Skins</a></li>
+          <li><a href="#musikha-engine">MusikHa EQ</a></li>
+          <li><a href="#karaoke-stage">Karaoke Stage</a></li>
+          <li><a href="#tech-specs">Specs</a></li>
+          <li><button type="button" class="nav-action" data-open-dialog="instructionsModal">Instructions</button></li>
+          <li><button type="button" class="nav-action" data-open-dialog="privacyModal">Privacy</button></li>
+        </ul>
       </nav>
     </div>
-  </div>
+  </header>
 
-  <!-- PRIVACY POLICY MODAL -->
-  <div class="modal-overlay" id="privacyModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>🛡️ Privacy Policy</h3>
-        <button class="close-modal" id="closePrivacyBtn">✕</button>
+  <main id="main-content">
+    <!-- Section 1: Hero Banner + Interactive KaraOkeGO Stage Console -->
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Major MusikHa Audiophile + AI Vocal Removal Update</p>
+          <h1 id="hero-heading">Your Complete Karaoke Stage &amp; Audiophile Music Player.</h1>
+          <p class="lead">
+            Sing MIDI karaoke with live scoring and studio vocal effects — or strip vocals from any MP3, M4A, M4U, or FLAC song offline with on-device Meta AI HTDemucs.
+          </p>
+
+          <div class="button-group">
+            <!-- Replace href with your live Apple App Store URL -->
+            <a class="btn btn-primary" href="https://apps.apple.com/" rel="noopener">
+              Download on the App Store
+            </a>
+            <a class="btn btn-secondary" href="#ai-vocal-removal">
+              Explore Features
+            </a>
+            <button type="button" class="btn btn-secondary" data-open-dialog="instructionsModal">
+              App Instructions
+            </button>
+          </div>
+
+          <ul class="hero-meta" aria-label="Supported platforms">
+            <li>iPhone &middot; iPad &middot; Apple Silicon Mac</li>
+            <li>Adaptive Portrait, Landscape &amp; Desktop UI</li>
+            <li>100% Offline Processing</li>
+          </ul>
+
+          <div class="quick-guides">
+            <p class="quick-guides-label">User Guides &amp; Documentation</p>
+            <div class="guide-pills">
+              <a class="pill-btn" href="search_tutorial.html" target="_blank" rel="noopener">
+                <span aria-hidden="true">📖</span> Song Book Guide
+              </a>
+              <a class="pill-btn" href="playlist_tutorial.html" target="_blank" rel="noopener">
+                <span aria-hidden="true">🏆</span> Rankings &amp; Queue
+              </a>
+              <a class="pill-btn" href="favorites_tutorial.html" target="_blank" rel="noopener">
+                <span aria-hidden="true">❤️</span> Favorites Guide
+              </a>
+              <a class="pill-btn" href="settings_tutorial.html" target="_blank" rel="noopener">
+                <span aria-hidden="true">⚙️</span> Settings Guide
+              </a>
+              <button type="button" class="pill-btn" data-open-dialog="privacyModal">
+                <span aria-hidden="true">🛡️</span> Privacy Policy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive KaraOkeGO Mobile Stage Preview -->
+        <aside class="stage-console" aria-labelledby="console-heading">
+          <h2 id="console-heading" class="sr-only">Interactive KaraOkeGO Keypad Preview</h2>
+
+          <div class="console-topbar">
+            <div class="console-brand">
+              <img class="console-avatar" src="KaraGO.jpg" alt="" width="32" height="32">
+              <span class="console-title">KaraOke<span class="go-text">GO</span></span>
+              <span class="r-badge" aria-label="Reserved songs count">
+                R:<output id="reserveCount">0</output>
+              </span>
+            </div>
+            <button type="button" class="camera-btn" data-action="camera">
+              <span aria-hidden="true">📷</span> Camera
+            </button>
+          </div>
+
+          <div class="console-shortcuts">
+            <a class="shortcut-link shortcut-songbook" href="search_tutorial.html" target="_blank" rel="noopener">
+              <span aria-hidden="true">📖</span> KaraOke<span class="go-text">GO</span> Song Book
+            </a>
+            <div class="console-shortcuts-row">
+              <a class="shortcut-link shortcut-rankings" href="playlist_tutorial.html" target="_blank" rel="noopener">
+                <span aria-hidden="true">🏆</span> Rankings
+              </a>
+              <a class="shortcut-link shortcut-favorites" href="favorites_tutorial.html" target="_blank" rel="noopener">
+                <span aria-hidden="true">❤️</span> Favorites
+              </a>
+            </div>
+          </div>
+
+          <div class="keypad-card" role="region" aria-label="Song code keypad">
+            <div class="song-display" aria-live="polite" aria-atomic="true">
+              <output class="digits-row" id="digitDisplay">- - - - - -</output>
+              <p class="display-subtext" id="statusSubtext">KaraOkeGO — Enter Your Song</p>
+            </div>
+
+            <div class="numpad-grid">
+              <button type="button" class="key-btn" data-digit="1">1</button>
+              <button type="button" class="key-btn" data-digit="2">2</button>
+              <button type="button" class="key-btn" data-digit="3">3</button>
+
+              <button type="button" class="key-btn" data-digit="4">4</button>
+              <button type="button" class="key-btn" data-digit="5">5</button>
+              <button type="button" class="key-btn" data-digit="6">6</button>
+
+              <button type="button" class="key-btn" data-digit="7">7</button>
+              <button type="button" class="key-btn" data-digit="8">8</button>
+              <button type="button" class="key-btn" data-digit="9">9</button>
+
+              <button type="button" class="key-btn key-clear" data-action="clear">CLEAR</button>
+              <button type="button" class="key-btn" data-digit="0">0</button>
+              <button type="button" class="key-btn key-back" data-action="backspace" aria-label="Backspace">
+                <span aria-hidden="true">⌫</span>
+              </button>
+
+              <button type="button" class="key-btn key-reserve" data-action="reserve">⊕ RESERVE</button>
+              <button type="button" class="key-btn key-playnext" data-action="playnext">▶ PLAY NEXT</button>
+              <button type="button" class="key-btn key-record" data-action="record" aria-pressed="false">⦿ RECORD</button>
+            </div>
+          </div>
+
+          <nav class="bottom-dock" aria-label="Stage console controls">
+            <button type="button" class="dock-item is-active" data-action="keypad" aria-current="true">
+              <span class="dock-icon" aria-hidden="true">#</span>
+              <span class="dock-label">Keypad</span>
+            </button>
+            <a class="dock-item" href="search_tutorial.html" target="_blank" rel="noopener">
+              <span class="dock-icon dock-icon--search" aria-hidden="true">🔍</span>
+              <span class="dock-label">Search</span>
+            </a>
+            <a class="dock-item" href="playlist_tutorial.html" target="_blank" rel="noopener">
+              <span class="dock-icon dock-icon--reserve" aria-hidden="true">☰</span>
+              <span class="dock-label">Reserve</span>
+            </a>
+            <button type="button" class="dock-item" data-action="stop">
+              <span class="dock-icon dock-icon--stop" aria-hidden="true">⏹</span>
+              <span class="dock-label">Stop</span>
+            </button>
+            <button type="button" class="dock-item" data-action="play">
+              <span class="dock-icon dock-icon--play" aria-hidden="true">▶</span>
+              <span class="dock-label">Play</span>
+            </button>
+            <button type="button" class="dock-item" data-action="skip">
+              <span class="dock-icon" aria-hidden="true">⏭</span>
+              <span class="dock-label">Skip</span>
+            </button>
+            <a class="dock-item" href="settings_tutorial.html" target="_blank" rel="noopener">
+              <span class="dock-icon" aria-hidden="true">⚙️</span>
+              <span class="dock-label">Settings</span>
+            </a>
+          </nav>
+        </aside>
       </div>
-      <div class="modal-body">
-        <h4 style="color: #ffd600; margin-top:0;">Privacy Policy for KaraOkeGO</h4>
+    </section>
+
+    <!-- Section 2: Spotlight — On-Device Studio AI Vocal Removal -->
+    <section id="ai-vocal-removal" aria-labelledby="ai-heading">
+      <div class="container">
+        <div class="spotlight-panel">
+          <p class="eyebrow">100% Offline &middot; Powered by Meta AI HTDemucs</p>
+          <h2 id="ai-heading">Turn Any Song Into a Clean Karaoke Track — Without Muffling the Music.</h2>
+          <p class="lead">
+            Run studio-grade vocal separation locally on Apple's Metal GPU with zero cloud uploads, zero subscriptions, and instant mode toggling.
+          </p>
+
+          <div class="vocal-modes" aria-label="Instant vocal removal modes">
+            <span class="mode-chip">Full 100% (Instrumental)</span>
+            <span class="mode-chip">Karaoke 85%</span>
+            <span class="mode-chip">Guide 60%</span>
+          </div>
+
+          <ul class="feature-list">
+            <li>
+              <strong>Hybrid Transformer AI (HTDemucs)</strong>
+              <p>Separates human vocals directly on Apple's Metal GPU (Original Mix &minus; Predicted Vocals) so drums, bass, guitars, piano, and cymbals stay at full studio clarity.</p>
+            </li>
+            <li>
+              <strong>Works on Any Format</strong>
+              <p>Supports MP3, M4A, M4U, and FLAC — including mono recordings, stereo harmonies, and vocal reverb.</p>
+            </li>
+            <li>
+              <strong>Instant Vocal Modes</strong>
+              <p>Access right inside the Lyrics Popup and switch effortlessly between Full 100% (Instrumental), Karaoke 85%, and Guide 60%.</p>
+            </li>
+            <li>
+              <strong>No Cloud Uploads &amp; No Subscriptions</strong>
+              <p>Runs locally on-device with smart stem caching for instant toggling.</p>
+            </li>
+          </ul>
+
+          <p class="fine-print">
+            <small>
+              On-device HTDemucs AI requires iOS 18+ / macOS 15+; older iOS 15–17 devices &amp; live streams automatically use real-time spectral DSP vocal removal.
+            </small>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive MP3 Player Skins -->
+    <section id="player-skins" aria-labelledby="skins-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow eyebrow-warm">Interactive MP3 Player Skins</p>
+          <h2 id="skins-heading">Three Audiophile Skins. One Tap to Switch.</h2>
+          <p class="lead">
+            Switch seamlessly between warm analog craftsmanship and crisp neon telemetry right from your Now Playing deck.
+          </p>
+        </header>
+
+        <div class="skins-grid">
+          <article class="card skin-card skin-card--valve">
+            <figure class="skin-media">
+              <picture>
+                <source srcset="image/skin-valve.webp" type="image/webp">
+                <img
+                  src="image/skin-valve.png"
+                  alt="KaraOkeGO Valve skin showing five audio-reactive incandescent vacuum tubes labeled BASS, WARM, VOICE, PRES, and AIR above a smoked-glass OLED level meter."
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async">
+              </picture>
+            </figure>
+            <div class="skin-header">
+              <h3>Valve</h3>
+              <span class="skin-badge">Default</span>
+            </div>
+            <p>
+              Photorealistic Class-A Vacuum Tube Amplifier with 5 real-time audio-reactive glowing vacuum tubes (BASS, WARM, VOICE, PRES, AIR), album cover mini-badge, and smoked-glass OLED level &amp; dB meter.
+            </p>
+            <ul class="telemetry-strip" aria-label="Valve skin tubes and readout">
+              <li>BASS</li>
+              <li>WARM</li>
+              <li>VOICE</li>
+              <li>PRES</li>
+              <li>AIR</li>
+              <li>OLED dB</li>
+            </ul>
+          </article>
+
+          <article class="card skin-card skin-card--vinyl">
+            <figure class="skin-media">
+              <picture>
+                <source srcset="image/skin-vinyl.webp" type="image/webp">
+                <img
+                  src="image/skin-vinyl.png"
+                  alt="KaraOkeGO Vinyl turntable skin featuring spinning 33 and one-third RPM album art and an interactive touch-to-scrub tonearm."
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async">
+              </picture>
+            </figure>
+            <div class="skin-header">
+              <h3>Vinyl</h3>
+            </div>
+            <p>
+              33&#8531; RPM turntable with spinning album art, interactive touch-to-scrub tonearm, and customizable wax finishes (Midnight Blue, Classic Black, Translucent Amber, Crimson Wax).
+            </p>
+            <ul class="telemetry-strip" aria-label="Vinyl turntable finishes">
+              <li>33&#8531; RPM</li>
+              <li>Midnight Blue</li>
+              <li>Amber</li>
+              <li>Crimson</li>
+            </ul>
+          </article>
+
+          <article class="card skin-card skin-card--classic">
+            <figure class="skin-media">
+              <picture>
+                <source srcset="image/skin-classic.webp" type="image/webp">
+                <img
+                  src="image/skin-classic.png"
+                  alt="KaraOkeGO Classic skin displaying a neon 24-band live equalizer, scrolling multi-color title marquee, and inline synced lyrics preview."
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async">
+              </picture>
+            </figure>
+            <div class="skin-header">
+              <h3>Classic</h3>
+            </div>
+            <p>
+              Neon 24-band live equalizer with scrolling multi-color title marquee and inline synced lyrics preview.
+            </p>
+            <ul class="telemetry-strip" aria-label="Classic skin features">
+              <li>24-Band EQ</li>
+              <li>Marquee</li>
+              <li>Synced .LRC</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: MusikHa Audiophile Sound Engine & 12-Band EQ -->
+    <section id="musikha-engine" aria-labelledby="engine-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">MusikHa Sound Engine</p>
+          <h2 id="engine-heading">Precision C++17 Audio Engine Built for Earphones, Speakers &amp; USB DACs.</h2>
+        </header>
+
+        <div class="engine-layout">
+          <aside class="card" aria-label="MusikHa engine telemetry">
+            <h3>Signal-Chain Telemetry</h3>
+            <p class="lead">Real-time CoreAudio + Float32 DSP diagnostics tailored to your connected output route.</p>
+            <dl class="telemetry-grid">
+              <div class="telemetry-item">
+                <dt>EQ Range</dt>
+                <dd>31 Hz – 16 kHz</dd>
+              </div>
+              <div class="telemetry-item">
+                <dt>DSP Core</dt>
+                <dd class="warm">C++17 Float32</dd>
+              </div>
+              <div class="telemetry-item">
+                <dt>Sample Rate</dt>
+                <dd>44.1 / 48 kHz</dd>
+              </div>
+              <div class="telemetry-item">
+                <dt>Headroom</dt>
+                <dd class="warm">True-Peak Limiter</dd>
+              </div>
+            </dl>
+          </aside>
+
+          <ul class="engine-bullets">
+            <li>
+              <strong>12-Band Parametric EQ (31 Hz – 16 kHz)</strong>
+              <p>Includes the tuned USB Earphone default preset plus Bass Boost, Vocal Clarity, Warm Vinyl, Harman Target, Acoustic, Electronic, Late Night, and custom user presets.</p>
+            </li>
+            <li>
+              <strong>Spatial Audio &amp; True-Peak Limiter</strong>
+              <p>Wide stereo soundstage with Auto-Preamp and Smart ReplayGain to prevent distortion.</p>
+            </li>
+            <li>
+              <strong>Live Audio Output &amp; Fidelity Score</strong>
+              <p>Real-time hardware route detection (USB DAC, Wired, Bluetooth, AirPlay, HDMI, CarPlay, Speaker) with sample rate and signal-chain diagnostics.</p>
+            </li>
+            <li>
+              <strong>Expanded Library &amp; Song Compiler Support</strong>
+              <p>Full playback for MP3, M4A, M4U, FLAC, WAV, compressed Song Compiler <code class="mono">.blob/.idx</code> packages, embedded cover art, and synced <code class="mono">.lrc</code> / plain-text lyrics.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Pro Karaoke Stage, Vocal Rack & Video Recording -->
+    <section id="karaoke-stage" aria-labelledby="stage-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow eyebrow-pink">Pro Karaoke Stage &amp; Recording</p>
+          <h2 id="stage-heading">Everything You Need for Home Parties &amp; Solo Sessions.</h2>
+        </header>
+
+        <div class="stage-grid">
+          <article class="card stage-card">
+            <span class="stage-index" aria-hidden="true">01</span>
+            <h3>Studio Vocal Rack</h3>
+            <p>Live microphone EQ (Clear, Warm, Bright, Natural), Reverb, and Echo with smart setup guidance for Bluetooth Mics and Phone Mic + BT Speaker.</p>
+          </article>
+
+          <article class="card stage-card">
+            <span class="stage-index" aria-hidden="true">02</span>
+            <h3>Full Karaoke Playback Controls</h3>
+            <p>Real-time Key/Pitch shift, Tempo control, Melody guide level, 2-Line / 4-Line lyrics, and reserve song queue.</p>
+          </article>
+
+          <article class="card stage-card">
+            <span class="stage-index" aria-hidden="true">03</span>
+            <h3>Live Scoring &amp; Rankings</h3>
+            <p>Pitch Accuracy + Rhythm &amp; Timing score breakdown with personal-best leaderboards.</p>
+          </article>
+
+          <article class="card stage-card">
+            <span class="stage-index" aria-hidden="true">04</span>
+            <h3>HD Performance Recording &amp; BGV</h3>
+            <p>Record karaoke videos (per-song or continuous) over custom 720p HD (H.265) auto-optimized background videos, photo slideshows, or live Camera stage mode.</p>
+          </article>
+
+          <article class="card stage-card">
+            <span class="stage-index" aria-hidden="true">05</span>
+            <h3>Wireless Remote Control &amp; PiP</h3>
+            <p>Queue songs and control playback over local Wi-Fi (port <code class="mono">48080</code>) plus Picture-in-Picture floating lyrics.</p>
+          </article>
+
+          <article class="card stage-card">
+            <span class="stage-index" aria-hidden="true">06</span>
+            <h3>Cool &amp; Battery-Optimized</h3>
+            <p>Engineered for cool standby and long karaoke sessions with low-power idle audio, smart animation pausing, and background video management.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Device Compatibility & Tech Specs Table -->
+    <section id="tech-specs" aria-labelledby="specs-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Compatibility &amp; Technical Specifications</p>
+          <h2 id="specs-heading">Built for Performance, Privacy, and Longevity.</h2>
+        </header>
+
+        <div class="table-wrap" role="region" aria-labelledby="specs-heading" tabindex="0">
+          <table>
+            <caption>KaraOkeGO v1.7.5+ system compatibility, supported formats, and on-device architecture</caption>
+            <thead>
+              <tr>
+                <th scope="col">Spec</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Supported Devices</th>
+                <td>iPhone, iPad, Mac (Apple Silicon)</td>
+              </tr>
+              <tr>
+                <th scope="row">Supported Formats</th>
+                <td>MIDI Karaoke, Song Compiler packages (<code class="mono">.blob/.idx</code>), MP3, M4A, M4U, FLAC, WAV, <code class="mono">.lrc</code> Lyrics</td>
+              </tr>
+              <tr>
+                <th scope="row">AI Vocal Removal</th>
+                <td>On-device Meta AI HTDemucs (iOS 18+ / macOS 15+) + Real-Time C++17 Spectral DSP fallback (iOS 15+)</td>
+              </tr>
+              <tr>
+                <th scope="row">Audio Engine</th>
+                <td>MusikHa CoreAudio + C++17 Float32 DSP (12-Band EQ, Spatial, Auto-Preamp, Limiter)</td>
+              </tr>
+              <tr>
+                <th scope="row">Privacy</th>
+                <td>100% offline audio &amp; AI processing — your songs and recordings never leave your device</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top">
+            <img class="brand-icon" src="KaraGO.jpg" alt="" width="40" height="40">
+            <span>KaraOke<span class="go-text">GO</span></span>
+          </a>
+          <p class="lead">
+            All-in-one Pro Karaoke Machine &amp; Audiophile Hi-Res Music Player for iPhone, iPad, and Apple Silicon Mac.
+          </p>
+        </div>
+
+        <div>
+          <h3>Support &amp; Resources</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:karaokego.support@gmail.com">karaokego.support@gmail.com</a></li>
+            <li><a href="search_tutorial.html" target="_blank" rel="noopener">Song Book Guide</a></li>
+            <li><a href="playlist_tutorial.html" target="_blank" rel="noopener">Rankings &amp; Queue</a></li>
+            <li><a href="favorites_tutorial.html" target="_blank" rel="noopener">Favorites</a></li>
+            <li><a href="settings_tutorial.html" target="_blank" rel="noopener">Settings</a></li>
+            <li><button type="button" class="nav-action" data-open-dialog="instructionsModal">App Instructions</button></li>
+            <li><button type="button" class="nav-action" data-open-dialog="privacyModal">Privacy Policy</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>KaraOkeGO <span class="mono">v1.7.5+</span></span>
+        <span>100% Offline Audio &amp; AI Processing &middot; Support: <a href="mailto:karaokego.support@gmail.com">karaokego.support@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Policy Modal -->
+  <dialog class="app-dialog" id="privacyModal" aria-labelledby="privacy-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h2 id="privacy-title"><span aria-hidden="true">🛡️</span> Privacy Policy</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Close Privacy Policy">✕</button>
+      </div>
+
+      <div class="dialog-body">
+        <h4>Privacy Policy for KaraOkeGO</h4>
         <p><strong>Effective Date:</strong> October 14, 2026<br><strong>Last Updated:</strong> October 14, 2026</p>
         <p>KaraOkeGO ("we," "our," or "us") respects your privacy. This Privacy Policy explains how our iOS application KaraOkeGO (the "App") handles your information.</p>
         <hr>
-        <h4>1. Information Collection and Use</h4>
-        <h5>A. Personal Data</h5>
+
+        <h3>1. Information Collection and Use</h3>
+        <h4>A. Personal Data</h4>
         <p>KaraOkeGO does not collect, store, transmit, or share any personally identifiable information (such as your name, email address, phone number, or physical address). No account creation or sign-in is required to use the App.</p>
-        <h5>B. Local Data Storage</h5>
+        <h4>B. Local Data Storage</h4>
         <p>All app preferences, custom song databases (KarGOidx), custom imported karaoke files (KarGOblob), favorite songs, song queue reservations, custom background media, and audio settings are stored locally on your device (using local storage and iOS Documents directory). This data never leaves your device.</p>
         <hr>
-        <h4>2. On-Device Device Permissions</h4>
+
+        <h3>2. On-Device Device Permissions</h3>
         <p>The App requests the following optional iOS device permissions solely for local, real-time app features:</p>
         <ul>
           <li><strong>Microphone Access:</strong> Used locally on-device for real-time audio playback, pitch detection, and performance scoring. Your voice audio is analyzed live on-device and is never recorded, stored remotely, or transmitted to external servers.</li>
           <li><strong>Camera Access:</strong> Used locally on-device to display a live camera preview background option while singing. Camera feeds are rendered strictly on your screen and are never recorded, saved, or transmitted.</li>
-          <li><strong>Photo Library & File Access:</strong> Used strictly to allow you to select custom background photos/videos or import custom karaoke index/payload files from your device.</li>
+          <li><strong>Photo Library &amp; File Access:</strong> Used strictly to allow you to select custom background photos/videos or import custom karaoke index/payload files from your device.</li>
         </ul>
         <hr>
-        <h4>3. Third-Party Services & Advertising</h4>
+
+        <h3>3. Third-Party Services &amp; Advertising</h3>
         <p>The App uses Google AdMob to display banner and interstitial advertisements. Third-party advertising partners may collect anonymized device identifiers (such as IDFA, subject to your permission) and non-personal diagnostic data to serve and measure advertisements.</p>
-        <p>For more information on how Google AdMob collects and uses data, please visit Google Privacy & Terms.</p>
+        <p>For more information on how Google AdMob collects and uses data, please visit Google Privacy &amp; Terms.</p>
         <hr>
-        <h4>4. Children’s Privacy</h4>
+
+        <h3>4. Children’s Privacy</h3>
         <p>KaraOkeGO does not knowingly collect or solicit any personal information from children under the age of 13. The App is designed for general audiences and family entertainment.</p>
         <hr>
-        <h4>5. Changes to This Privacy Policy</h4>
+
+        <h3>5. Changes to This Privacy Policy</h3>
         <p>We may update our Privacy Policy from time to time. Any changes will be reflected on this page with an updated "Last Updated" date.</p>
         <hr>
-        <h4>6. Contact Us</h4>
+
+        <h3>6. Contact Us</h3>
         <p>If you have any questions or suggestions regarding this Privacy Policy, please contact us at:</p>
         <ul>
-          <li><strong>Email:</strong> karaokego.support@gmail.com</li>
-          <li><strong>GitHub Support:</strong> <a href="https://vmgp4filipinopaopledev.github.io/Home/karaokify-ios.html" target="_blank" style="color: #4fc3f7;">View Support Page</a></li>
+          <li><strong>Email:</strong> <a href="mailto:karaokego.support@gmail.com">karaokego.support@gmail.com</a></li>
+          <li><strong>GitHub Support:</strong> <a href="https://vmgp4filipinopaopledev.github.io/Home/karaokify-ios.html" target="_blank" rel="noopener">View Support Page</a></li>
         </ul>
       </div>
-      <button class="modal-footer-btn" id="closePrivacyFooterBtn">CLOSE</button>
-    </div>
-  </div>
 
-  <!-- APP INSTRUCTIONS MODAL -->
-  <div class="modal-overlay" id="instructionsModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>📒 App Instructions</h3>
-        <button class="close-modal" id="closeInstructionsBtn">✕</button>
+      <button type="button" class="dialog-footer-btn" data-close-dialog>Close</button>
+    </div>
+  </dialog>
+
+  <!-- App Instructions Modal -->
+  <dialog class="app-dialog" id="instructionsModal" aria-labelledby="instructions-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h2 id="instructions-title"><span aria-hidden="true">📒</span> App Instructions</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Close App Instructions">✕</button>
       </div>
-      <div class="modal-body">
+
+      <div class="dialog-body">
         <div class="video-wrapper">
-          <video id="tutorialVideo" controls>
-            <source src="image/KaraOkify Tutorial.mp4" type="video/mp4">
-            Your browser does not support the video tag.
+          <video id="tutorialVideo" controls preload="metadata">
+            <source src="image/KaraOkify%20Tutorial.mp4" type="video/mp4">
+            Your browser does not support HTML5 video playback.
           </video>
         </div>
-        <h4 style="color: #00e5ff;">KaraOkeGO is .mid, .kar and compress karaoke file Player</h4>
-        
-        <h5>1. Compress Files (*blob & *idx)</h5>
-        <p>Add your favorite song in Settings. You can upload compress/compiled karaoke file (such as KaraGOblob file), you must also import the matching *idx song index file (e.g. KaraGOidx file). The index file contains the catalog listing and song numbers required for searching and playing songs.</p>
-        
-        <h5>2. Standalone MIDI & KAR Files (.mid & .kar)</h5>
-        <p>You can import individual .mid or .kar files directly from your device. KaraOkeGO automatically extracts the synchronized lyrics and adds the song to your catalog.<br><br>Note: Importing individual .mid and .kar files uses uncompressed phone memory.</p>
-        
-        <h5>3. KaraOkeGO Song Compiler App (Save Space)</h5>
-        <p>To save phone storage space, you can use another app (KaraOkeGO Song Compiler App) to compile your entire .mid and .kar song collection into compressed KaraGOblob and create an index list KaraGOidx files before importing them into KaraOkeGO.</p>
+
+        <h3>KaraOkeGO Supports MIDI, KAR, Compressed Packages &amp; Hi-Res Audio</h3>
+
+        <h4>1. Compressed Files (<code class="mono">.blob</code> &amp; <code class="mono">.idx</code>)</h4>
+        <p>Add your favorite songs in Settings. When importing a compressed/compiled karaoke file (such as a <code class="mono">KaraGOblob</code> file), also import the matching <code class="mono">.idx</code> song index file (such as <code class="mono">KaraGOidx</code>). The index file contains the catalog listing and song numbers required for searching and playing songs.</p>
+
+        <h4>2. Standalone MIDI &amp; KAR Files (<code class="mono">.mid</code> &amp; <code class="mono">.kar</code>)</h4>
+        <p>Import individual <code class="mono">.mid</code> or <code class="mono">.kar</code> files directly from your device. KaraOkeGO automatically extracts the synchronized lyrics and adds the song to your catalog. Note: importing individual <code class="mono">.mid</code> and <code class="mono">.kar</code> files uses uncompressed device storage.</p>
+
+        <h4>3. KaraOkeGO Song Compiler App (Save Space)</h4>
+        <p>To save storage space, use the companion KaraOkeGO Song Compiler App to compile your <code class="mono">.mid</code> and <code class="mono">.kar</code> song collection into compressed <code class="mono">KaraGOblob</code> and <code class="mono">KaraGOidx</code> files before importing them into KaraOkeGO.</p>
+
+        <h4>4. MP3, M4A, M4U, FLAC &amp; AI Vocal Removal (v1.7.5+)</h4>
+        <p>Import your audio files and open the Lyrics Popup to switch between <strong>Full 100% (Instrumental)</strong>, <strong>Karaoke 85%</strong>, and <strong>Guide 60%</strong> powered 100% offline by on-device Meta AI HTDemucs (iOS 18+ / macOS 15+).</p>
       </div>
-      <button class="modal-footer-btn" id="closeInstructionsFooterBtn">GOT IT</button>
+
+      <button type="button" class="dialog-footer-btn" data-close-dialog>Got It</button>
     </div>
-  </div>
+  </dialog>
 
   <script>
-    let currentCode = "";
-    let reservedTotal = 0;
-    const maxDigits = 6;
+    (() => {
+      const MAX_DIGITS = 6;
+      let currentCode = "";
+      let reservedTotal = 0;
+      let isRecording = false;
 
-    const digitDisplay = document.getElementById("digitDisplay");
-    const statusSubtext = document.getElementById("statusSubtext");
-    const reserveCount = document.getElementById("reserveCount");
+      const digitDisplay = document.getElementById("digitDisplay");
+      const statusSubtext = document.getElementById("statusSubtext");
+      const reserveCount = document.getElementById("reserveCount");
+      const recordBtn = document.querySelector('[data-action="record"]');
+      const tutorialVideo = document.getElementById("tutorialVideo");
 
-    function renderDisplay() {
-      let formatted = "";
-      for (let i = 0; i < maxDigits; i++) {
-        formatted += (currentCode[i] ? currentCode[i] : "-") + (i < maxDigits - 1 ? " " : "");
+      function renderDisplay() {
+        const slots = Array.from({ length: MAX_DIGITS }, (_, i) => currentCode[i] || "-");
+        digitDisplay.textContent = slots.join(" ");
       }
-      digitDisplay.textContent = formatted;
-    }
 
-    function pressDigit(num) {
-      if (currentCode.length < maxDigits) {
-        currentCode += num;
+      function setStatus(message) {
+        statusSubtext.textContent = message;
+      }
+
+      function pressDigit(digit) {
+        if (currentCode.length < MAX_DIGITS) {
+          currentCode += digit;
+          renderDisplay();
+          setStatus(`Code: ${currentCode}`);
+        }
+      }
+
+      function clearDigits() {
+        currentCode = "";
         renderDisplay();
-        statusSubtext.textContent = "🎵 CODE: " + currentCode;
+        setStatus("KaraOkeGO — Enter Your Song");
       }
-    }
 
-    function clearDigits() {
-      currentCode = "";
-      renderDisplay();
-      statusSubtext.textContent = "🎵 KaraOkeGO - ENTER YOUR SONG";
-    }
-
-    function backspaceDigit() {
-      currentCode = currentCode.slice(0, -1);
-      renderDisplay();
-      if (currentCode.length === 0) {
-        statusSubtext.textContent = "🎵 KaraOkeGO - ENTER YOUR SONG";
-      } else {
-        statusSubtext.textContent = "🎵 CODE: " + currentCode;
+      function backspaceDigit() {
+        currentCode = currentCode.slice(0, -1);
+        renderDisplay();
+        setStatus(currentCode ? `Code: ${currentCode}` : "KaraOkeGO — Enter Your Song");
       }
-    }
 
-    function reserveSong() {
-      if (currentCode.length === 0) {
-        statusSubtext.textContent = "⚠️ ENTER A SONG NUMBER FIRST";
-        return;
+      function reserveSong() {
+        if (!currentCode) {
+          setStatus("Enter a song number first");
+          return;
+        }
+        reservedTotal += 1;
+        reserveCount.textContent = String(reservedTotal);
+        setStatus(`Reserved song #${currentCode}`);
+        currentCode = "";
+        renderDisplay();
       }
-      reservedTotal++;
-      reserveCount.textContent = reservedTotal;
-      statusSubtext.textContent = "✅ RESERVED SONG #" + currentCode;
-      currentCode = "";
-      renderDisplay();
-    }
 
-    function playNextSong() {
-      if (currentCode.length === 0) {
-        statusSubtext.textContent = "⚠️ ENTER A SONG NUMBER FIRST";
-        return;
+      function playNextSong() {
+        if (!currentCode) {
+          setStatus("Enter a song number first");
+          return;
+        }
+        setStatus(`Playing next: #${currentCode}`);
+        currentCode = "";
+        renderDisplay();
       }
-      statusSubtext.textContent = "▶️ PLAYING NEXT: #" + currentCode;
-      currentCode = "";
-      renderDisplay();
-    }
 
-    function toggleRecord() {
-      statusSubtext.textContent = "🔴 RECORDING AUDIO...";
-    }
-
-    function skipSong() {
-      if (reservedTotal > 0) {
-        reservedTotal--;
-        reserveCount.textContent = reservedTotal;
+      function toggleRecord() {
+        isRecording = !isRecording;
+        if (recordBtn) {
+          recordBtn.setAttribute("aria-pressed", String(isRecording));
+        }
+        setStatus(isRecording ? "Recording performance..." : "Recording stopped");
       }
-      statusSubtext.textContent = "⏭ SKIPPED TO NEXT SONG";
-    }
 
-    function updateStatus(msg) {
-      statusSubtext.textContent = msg;
-    }
-
-    // Privacy Policy Modal Logic
-    const privacyModal = document.getElementById("privacyModal");
-    const openPrivacyBtn = document.getElementById("openPrivacyBtn");
-    const closePrivacyBtn = document.getElementById("closePrivacyBtn");
-    const closePrivacyFooterBtn = document.getElementById("closePrivacyFooterBtn");
-
-    openPrivacyBtn.addEventListener("click", () => privacyModal.style.display = "flex");
-    closePrivacyBtn.addEventListener("click", () => privacyModal.style.display = "none");
-    closePrivacyFooterBtn.addEventListener("click", () => privacyModal.style.display = "none");
-
-    // App Instructions Modal Logic
-    const instructionsModal = document.getElementById("instructionsModal");
-    const openInstructionsBtn = document.getElementById("openInstructionsBtn");
-    const closeInstructionsBtn = document.getElementById("closeInstructionsBtn");
-    const closeInstructionsFooterBtn = document.getElementById("closeInstructionsFooterBtn");
-    const tutorialVideo = document.getElementById("tutorialVideo");
-
-    openInstructionsBtn.addEventListener("click", () => instructionsModal.style.display = "flex");
-    closeInstructionsBtn.addEventListener("click", () => {
-      instructionsModal.style.display = "none";
-      tutorialVideo.pause();
-    });
-    closeInstructionsFooterBtn.addEventListener("click", () => {
-      instructionsModal.style.display = "none";
-      tutorialVideo.pause();
-    });
-
-    window.addEventListener("click", (e) => {
-      if (e.target === privacyModal) privacyModal.style.display = "none";
-      if (e.target === instructionsModal) {
-        instructionsModal.style.display = "none";
-        tutorialVideo.pause();
+      function skipSong() {
+        if (reservedTotal > 0) {
+          reservedTotal -= 1;
+          reserveCount.textContent = String(reservedTotal);
+        }
+        setStatus("Skipped to next song");
       }
-    });
+
+      // Event delegation for keypad, console actions, and dialogs
+      document.addEventListener("click", (event) => {
+        const digitBtn = event.target.closest("[data-digit]");
+        if (digitBtn) {
+          pressDigit(digitBtn.dataset.digit);
+          return;
+        }
+
+        const actionBtn = event.target.closest("[data-action]");
+        if (actionBtn) {
+          const actions = {
+            clear: clearDigits,
+            backspace: backspaceDigit,
+            reserve: reserveSong,
+            playnext: playNextSong,
+            record: toggleRecord,
+            skip: skipSong,
+            stop: () => setStatus("Playback stopped"),
+            play: () => setStatus("Playing song..."),
+            keypad: () => setStatus("Keypad ready — enter your song"),
+            camera: () => setStatus("Live Camera Stage mode ready on device")
+          };
+          const handler = actions[actionBtn.dataset.action];
+          if (handler) handler();
+          return;
+        }
+
+        const openTrigger = event.target.closest("[data-open-dialog]");
+        if (openTrigger) {
+          const dialog = document.getElementById(openTrigger.dataset.openDialog);
+          if (dialog && typeof dialog.showModal === "function") {
+            dialog.showModal();
+          }
+          return;
+        }
+
+        const closeTrigger = event.target.closest("[data-close-dialog]");
+        if (closeTrigger) {
+          const dialog = closeTrigger.closest("dialog");
+          if (dialog) dialog.close();
+        }
+      });
+
+      // Close dialogs when clicking the backdrop and pause tutorial video on close
+      document.querySelectorAll("dialog.app-dialog").forEach((dialog) => {
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) {
+            dialog.close();
+          }
+        });
+
+        dialog.addEventListener("close", () => {
+          if (dialog.id === "instructionsModal" && tutorialVideo) {
+            tutorialVideo.pause();
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
