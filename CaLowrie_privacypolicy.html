@@ -2,21 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Privacy Policy for the CaLOWrie iOS app.">
-  <title>Privacy Policy | CaLOWrie>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CaLOWrie — Photo Calorie &amp; Macro Journal for iOS</title>
+  <meta
+    name="description"
+    content="A calm, photo-first calorie and macro journal for iOS with Nutrition Facts label scanning, weekly insights, and Home &amp; Lock Screen widgets."
+  >
+
+  <!-- iOS Safari Smart App Banner -->
+  <meta name="apple-itunes-app" content="app-id=6849104994">
+
+  <!-- Browser UI theme colors for light and dark mode -->
+  <meta name="theme-color" content="#f5f7f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111512" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph / Social Sharing (update URLs with your GitHub Pages domain) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CaLOWrie — Photo Calorie &amp; Macro Journal for iOS">
+  <meta
+    property="og:description"
+    content="Track home-cooked meals, Filipino ulam, and packaged snacks in seconds with offline label scanning and local-only privacy."
+  >
+  <!-- <meta property="og:url" content="https://username.github.io/repo-name/"> -->
+  <!-- <meta property="og:image" content="https://username.github.io/repo-name/og-image.png"> -->
+  <!-- <link rel="canonical" href="https://username.github.io/repo-name/"> -->
+
+  <!-- Structured Data for Search Engines -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CaLOWrie",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "HealthApplication",
+      "description": "A calm, photo-first calorie and macro journal for iOS with Nutrition Facts label scanning, weekly insights, and Home & Lock Screen widgets.",
+      "downloadUrl": "https://apps.apple.com/us/app/id6849104994"
+    }
+  </script>
 
   <style>
     :root {
       color-scheme: light dark;
+
       --bg: #f5f7f5;
       --card: #ffffff;
       --text: #1c241e;
       --muted: #526057;
       --accent: #26723d;
+      --accent-dark: #205e34;
       --accent-soft: rgba(56, 138, 79, 0.12);
       --border: rgba(28, 36, 30, 0.1);
+      --shadow: 0 10px 30px rgba(28, 36, 30, 0.06);
+      --button-text: #ffffff;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -26,8 +64,11 @@
         --text: #eef3ef;
         --muted: #b1bfb5;
         --accent: #7cda95;
-        --accent-soft: rgba(82, 183, 109, 0.15);
+        --accent-dark: #92e5a9;
+        --accent-soft: rgba(82, 183, 109, 0.16);
         --border: rgba(238, 243, 239, 0.14);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        --button-text: #111512;
       }
     }
 
@@ -38,14 +79,12 @@
     }
 
     html {
+      scroll-behavior: smooth;
       overflow-wrap: break-word;
     }
 
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
       font-family:
         -apple-system,
         BlinkMacSystemFont,
@@ -55,378 +94,555 @@
         Helvetica,
         Arial,
         sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 40px 20px 64px;
+    /* Accessibility Utilities */
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
-    header {
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--button-text);
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+    }
+
+    .skip-link:focus-visible {
+      top: 16px;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* Header & Navigation */
+
+    .site-header {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--button-text);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      display: inline-block;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition:
+        background 0.15s ease,
+        color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Container */
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 36px;
+    }
+
+    #features,
+    #support {
+      scroll-margin-top: 24px;
+    }
+
+    /* Hero */
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 44px 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
       margin-bottom: 28px;
     }
 
-    .badge {
+    .pill {
       display: inline-block;
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin: 0 0 16px;
     }
 
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.85rem, 4vw, 2.35rem);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      margin: 0 auto 14px;
+      max-width: 680px;
+      font-size: clamp(2rem, 4.6vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
     }
 
-    .subtitle {
-      margin: 0;
+    .hero-description {
+      margin: 0 auto 28px;
+      max-width: 600px;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 1.06rem;
+    }
+
+    /* Buttons */
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      transition:
+        transform 0.12s ease,
+        background 0.15s ease,
+        border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--button-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid transparent;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Feature Section */
+
+    .section-title {
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      margin: 34px 0 16px;
+    }
+
+    .grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 16px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px 26px;
-      margin-bottom: 16px;
+      border-radius: 20px;
+      padding: 22px;
     }
 
-    h2 {
-      margin: 0 0 10px;
-      font-size: 1.15rem;
-      line-height: 1.4;
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
     }
 
-    p {
-      margin: 0 0 12px;
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Support */
+
+    .support-card {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .support-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .support-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 540px;
+    }
+
+    /* Footer */
+
+    .site-footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 48px;
+    }
+
+    .footer-inner {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
-    p:last-child {
-      margin-bottom: 0;
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    ul {
-      margin: 8px 0 0;
-      padding-left: 20px;
-      color: var(--muted);
-    }
-
-    li {
-      margin-bottom: 6px;
-    }
-
-    strong {
-      color: var(--text);
-    }
-
-    a {
+    .site-footer a {
       color: var(--accent);
       text-decoration: underline;
       text-underline-offset: 2px;
       font-weight: 600;
-      overflow-wrap: anywhere;
     }
 
-    a:hover {
+    .site-footer a:hover {
       text-decoration-thickness: 2px;
     }
 
-    a:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 2px;
+    .footer-note {
+      margin: 0;
     }
 
-    footer {
-      margin-top: 28px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
+    .footer-copyright {
+      font-size: inherit;
     }
 
-    @media (max-width: 480px) {
-      .container {
-        padding: 24px 14px 40px;
+    /* Mobile Layout */
+
+    @media (max-width: 600px) {
+      .site-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
       }
 
-      .card {
-        padding: 19px 17px;
-        border-radius: 14px;
+      .nav-links {
+        justify-content: center;
+      }
+
+      .container {
+        padding: 24px 16px 32px;
+      }
+
+      .hero {
+        padding: 32px 20px;
+        border-radius: 20px;
+      }
+
+      .hero-description {
+        font-size: 1rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .support-card {
+        padding: 24px 20px;
+      }
+
+      .actions {
+        width: 100%;
+      }
+
+      .btn {
+        max-width: 100%;
+      }
+
+      .site-footer {
+        padding: 0 16px 40px;
+      }
+    }
+
+    /* Reduced Motion */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <main class="container">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header>
-      <span class="badge">CaLOWrie for iOS</span>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-current="page">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>CaLOWrie</span>
+    </a>
 
-      <h1>Privacy Policy</h1>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a class="nav-link" href="#features">Features</a></li>
+        <li><a class="nav-link" href="#support">Support</a></li>
+        <li><a class="nav-link" href="CaLowrie_privacypolicy.html">Privacy Policy</a></li>
+      </ul>
+    </nav>
+  </header>
 
-      <p class="subtitle">
-        Effective Date:
-        <time datetime="2026-12-19">
-          19 December 2026
-        </time>
+  <main id="main-content" class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <p class="pill">Available for iPhone &amp; iPad</p>
+
+      <h1 id="hero-heading">
+        A calm, photo-first calorie &amp; macro journal.
+      </h1>
+
+      <p class="hero-description">
+        Track home-cooked meals, Filipino ulam, and packaged snacks in seconds.
+        Snap a photo, scan a Nutrition Facts label, and stay in tune with your
+        daily and weekly allowance, with no account required.
       </p>
-    </header>
 
-    <!-- SECTION 1 -->
-    <section class="card" aria-labelledby="overview">
-      <h2 id="overview">1. Overview</h2>
+      <div class="actions">
+        <a
+          class="btn btn-primary"
+          href="https://apps.apple.com/us/app/id6849104994"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View on the App Store
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
 
-      <p>
-        CaLOWrie is a personal photo-first calorie and macro journal
-        designed with privacy in mind.
-        This Privacy Policy explains what information is stored on
-        your device, how third-party advertising partners operate
-        within the app, and how you can control your data.
-      </p>
+        <a class="btn btn-secondary" href="CaLowrie_privacypolicy.html">
+          Privacy Policy
+        </a>
+      </div>
     </section>
 
-    <!-- SECTION 2 -->
-    <section class="card" aria-labelledby="meal-data">
-      <h2 id="meal-data">
-        2. Your Meal Data Stays on Your Device
+    <section id="features" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="section-title">
+        Designed for real everyday eating
       </h2>
 
-      <p>
-        CaLOWrie does not require an account, sign-in, or cloud
-        registration.
-
-        Your meal entries, notes, photos, daily calorie allowances,
-        macro logs, and weekly goals are stored locally on your device.
-      </p>
-
-      <p>
-        A local on-device App Group container is used solely to share
-        your daily summary with the CaLOWrie Home Screen and
-        Lock Screen widgets.
-
-        We do not collect, transmit, or store your meal logs
-        or meal photos on our servers.
-      </p>
-    </section>
-
-    <!-- SECTION 3 -->
-    <section class="card" aria-labelledby="photos">
-      <h2 id="photos">
-        3. Camera, Photo Library &amp; On-Device Analysis
-      </h2>
-
-      <p>
-        CaLOWrie requests Camera or Photo Library access only when
-        you choose to attach a meal photo or scan a Nutrition Facts label:
-      </p>
-
-      <ul>
-        <li>
-          <strong>Nutrition Label Scanning:</strong>
-          Runs offline on your device using Apple's
-          Vision text recognition framework.
+      <ul class="grid">
+        <li class="card">
+          <span class="card-icon" aria-hidden="true">&#128247;</span>
+          <h3>Photo-First Meal Logging</h3>
+          <p>
+            Snap your plate or pick from your photo library. Library photos
+            automatically match the time you ate so logging later takes seconds.
+          </p>
         </li>
 
-        <li>
-          <strong>Optional Food-Photo Drafts:</strong>
-          On supported devices with Apple Intelligence enabled,
-          meal drafts are generated on-device using Apple's
-          system language model.
+        <li class="card">
+          <span class="card-icon" aria-hidden="true">&#128269;</span>
+          <h3>Label Scanner &amp; Smart Drafts</h3>
+          <p>
+            Scan US and Philippine Nutrition Facts labels offline with lossless
+            serving multipliers (0.5&times; to 2&times;+). On supported devices,
+            Apple Intelligence helps generate meal drafts on-device.
+          </p>
         </li>
 
-        <li>
-          <strong>Photo Storage:</strong>
-          Meal photos are saved only inside your app's
-          local storage and remain on your device.
+        <li class="card">
+          <span class="card-icon" aria-hidden="true">&#127858;</span>
+          <h3>Home Cooking &amp; Filipino Presets</h3>
+          <p>
+            Quickly add common Filipino dishes and hidden calories like ginisa
+            cooking oil, rice portions, and eggs. Optional itemised breakdowns
+            help you stay accurate.
+          </p>
+        </li>
+
+        <li class="card">
+          <span class="card-icon" aria-hidden="true">&#127919;</span>
+          <h3>Daily Allowance &amp; Weekly Bank</h3>
+          <p>
+            Set a realistic daily calorie budget with optional protein and fibre
+            targets. A flexible weekly bank helps you manage your allowance
+            without letting one large meal derail your week.
+          </p>
+        </li>
+
+        <li class="card">
+          <span class="card-icon" aria-hidden="true">&#128202;</span>
+          <h3>7-Day Trend Insights</h3>
+          <p>
+            Switch between Calories, Protein, and Fibre charts to track rolling
+            averages against your weekly goal. Review your progress with
+            supportive weekly insights.
+          </p>
+        </li>
+
+        <li class="card">
+          <span class="card-icon" aria-hidden="true">&#128274;</span>
+          <h3>Widgets &amp; Local Privacy</h3>
+          <p>
+            Glance at your remaining daily calories on your Home Screen and Lock
+            Screen. Meals, photos, and goals stay on your device, with
+            convenient CSV export.
+          </p>
         </li>
       </ul>
     </section>
 
-    <!-- SECTION 4 -->
-    <section class="card" aria-labelledby="ads">
-      <h2 id="ads">
-        4. Advertising &amp; Mediation Partners
-      </h2>
+    <section id="support" class="support-card" aria-labelledby="support-heading">
+      <div>
+        <h2 id="support-heading">Need help or have feedback?</h2>
+        <p>
+          For app support, feature suggestions, or privacy questions, email us
+          anytime or review our full Privacy Policy.
+        </p>
+      </div>
 
-      <p>
-        To keep CaLOWrie free, the app displays banner ads
-        and limited daily interstitial ads powered by
-        <strong>Google AdMob</strong>
-        (including Google User Messaging Platform for regional consent)
-        and <strong>Unity Ads</strong> bidding mediation.
-      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:victormichaelpatiag@yahoo.com">
+          Contact Support
+        </a>
 
-      <p>
-        These third-party partners may collect and process certain
-        device and usage signals to deliver, personalise
-        (where permitted), measure, and prevent fraud
-        in advertisements, including:
-      </p>
-
-      <ul>
-        <li>
-          Device identifiers, such as IDFA, only if you allow tracking
-          through Apple's App Tracking Transparency prompt.
-        </li>
-
-        <li>
-          IP address and coarse location.
-        </li>
-
-        <li>
-          Ad impressions, interactions, and basic app
-          diagnostics and performance data.
-        </li>
-      </ul>
-
-      <p>
-        You can learn more about how our advertising partners
-        handle data in their respective privacy policies:
-      </p>
-
-      <ul>
-        <li>
-          <a
-            href="https://policies.google.com/technologies/partner-sites"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Google Privacy &amp; Terms
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="https://unity.com/legal/privacy-policy"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Unity Privacy Policy
-          </a>
-        </li>
-      </ul>
+        <a class="btn btn-secondary" href="CaLowrie_privacypolicy.html">
+          Privacy Policy
+        </a>
+      </div>
     </section>
-
-    <!-- SECTION 5 -->
-    <section class="card" aria-labelledby="choices">
-      <h2 id="choices">
-        5. Your Choices &amp; Data Deletion
-      </h2>
-
-      <ul>
-        <li>
-          <strong>Tracking Permission:</strong>
-
-          You can allow or decline ad tracking in
-
-          <strong>
-            iOS Settings &rarr;
-            Privacy &amp; Security &rarr;
-            Tracking
-          </strong>.
-        </li>
-
-        <li>
-          <strong>Regional Consent Preferences:</strong>
-
-          Where required by law, such as the EEA or UK,
-          you can review or update your consent choices under
-
-          <strong>
-            More &rarr; Ad privacy settings
-          </strong>
-
-          inside the app.
-        </li>
-
-        <li>
-          <strong>Export or Delete Local Data:</strong>
-
-          You can export all meals to CSV or permanently erase
-          all meals, photos, and goals via
-
-          <strong>
-            More &rarr; Delete all data
-          </strong>,
-
-          or by uninstalling the app.
-        </li>
-      </ul>
-    </section>
-
-    <!-- SECTION 6 -->
-    <section class="card" aria-labelledby="children">
-      <h2 id="children">
-        6. Children's Privacy
-      </h2>
-
-      <p>
-        CaLOWrie is a general-audience nutrition tracking app
-        and is not directed to children under the age of 13.
-
-        We do not knowingly collect personal
-        information from children.
-      </p>
-    </section>
-
-    <!-- SECTION 7 -->
-    <section class="card" aria-labelledby="health">
-      <h2 id="health">
-        7. Health &amp; Wellness Disclaimer
-      </h2>
-
-      <p>
-        CaLOWrie is a personal food-tracking tool and does not
-        provide medical advice, diagnosis, or treatment.
-
-        Calorie and macro values are estimates.
-
-        If you have a medical condition, are pregnant,
-        or have a history of disordered eating,
-        please consult a qualified healthcare professional
-        or registered dietitian.
-      </p>
-    </section>
-
-    <!-- SECTION 8 -->
-    <section class="card" aria-labelledby="contact">
-      <h2 id="contact">
-        8. Changes &amp; Contact
-      </h2>
-
-      <p>
-        We may update this Privacy Policy from time to time
-        to reflect changes in the app or applicable regulations.
-
-        Any updates will be posted on this page with
-        an updated effective date.
-      </p>
-
-      <p>
-        If you have questions about this Privacy Policy,
-        please contact us at
-
-        <a href="mailto:victormichaelpatiag@yahoo.com">
-          victormichaelpatiag@yahoo.com
-        </a>.
-      </p>
-    </section>
-
-    <footer>
-      &copy; 2026 CaLOWrie. All rights reserved.
-    </footer>
-
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="CaLowrie_privacypolicy.html">Privacy Policy</a></li>
+          <li><a href="mailto:victormichaelpatiag@yahoo.com">Support</a></li>
+        </ul>
+      </nav>
+
+      <p class="footer-note">
+        CaLOWrie is a personal tracking tool and does not provide medical advice.
+      </p>
+
+      <small class="footer-copyright">
+        &copy; 2026 CaLOWrie. All rights reserved.
+      </small>
+    </div>
+  </footer>
 </body>
 </html>
