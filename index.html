@@ -3,81 +3,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>vmgp_4FilipinoPeopleDev</title>
-  
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>vmgp_4FilipinoPeopleDev – Android &amp; iOS Apps by a Filipino Developer</title>
+  <meta name="description" content="Filipino developer creating Android and iOS apps to make everyday life easier. Explore projects and follow along on social media.">
+  <meta name="theme-color" content="#6a1b9a">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="vmgp_4FilipinoPeopleDev">
+  <meta property="og:description" content="Android and iOS apps made to make everyday life easier.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📱%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <style>
+    :root {
+      --purple: #6a1b9a;
+      --gold: #ffd700;
+      --text: #333;
+      --link: #0066cc;
+      --focus: #1a1a1a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
       margin: 0;
-      background: linear-gradient(135deg, #6a1b9a, #f06292, #ff9800);
-      color: #333;
       min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--text);
+      background-color: var(--purple); /* fallback */
+      background-image: linear-gradient(135deg, #6a1b9a, #f06292, #ff9800);
+      background-repeat: no-repeat;
     }
 
-    header {
-      background: rgba(0,0,0,0.6);
+    /* Screen-reader-only text */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+      box-shadow: 0 0 0 6px #fff; /* keeps the ring visible on any background */
+      border-radius: 8px;
+    }
+
+    /* --- Header --- */
+    .site-header {
+      background: rgba(0, 0, 0, 0.6);
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       color: #fff;
       text-align: center;
       padding: 3rem 1rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
 
-    header h1 {
+    .site-header h1 {
       margin: 0;
       font-size: 2.5rem;
-      color: #ffd700;
-      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+      color: var(--gold);
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+      overflow-wrap: anywhere; /* long username won't overflow small screens */
     }
 
-    header p {
-      margin-top: 0.5rem;
+    .site-header p {
+      margin: 0.5rem 0 0;
       font-size: 1.2rem;
-      opacity: 0.9;
     }
 
-    section {
+    /* --- Content sections --- */
+    .card {
       max-width: 900px;
       margin: 2rem auto;
-      background: rgba(255,255,255,0.85);
+      background: rgba(255, 255, 255, 0.9);
       border-radius: 16px;
       padding: 2rem;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
       text-align: center;
     }
 
-    section h2 {
+    .card h2 {
       border-bottom: 2px solid #eee;
       padding-bottom: 0.5rem;
-      margin-bottom: 1.5rem;
-      color: #6a1b9a;
+      margin: 0 0 1.5rem;
+      color: var(--purple);
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* --- Project Icon Styles --- */
-    .project-container {
+    /* Shared list reset (role="list" in the markup preserves semantics in Safari) */
+    .link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      gap: 3rem;
-      margin-bottom: 1rem;
     }
+
+    /* --- Projects --- */
+    .project-list { gap: 3rem; }
 
     .platform-link {
       display: flex;
       flex-direction: column;
       align-items: center;
-      color: #333;
+      padding: 0.5rem 1rem;
       transition: transform 0.3s ease;
     }
 
     .platform-link i {
-      font-size: 4rem; /* Big icons for projects */
+      font-size: 4rem;
       margin-bottom: 0.5rem;
       transition: color 0.3s ease;
     }
@@ -87,90 +136,138 @@
       font-weight: 600;
     }
 
-    /* Hover Colors for Brands */
-    .platform-link:hover { transform: scale(1.1); }
-    .platform-link.android:hover i { color: #3DDC84; }
-    .platform-link.apple:hover i { color: #555555; }
+    .platform-link:hover,
+    .platform-link:focus-visible { transform: scale(1.1); }
+    .platform-link.android:hover i,
+    .platform-link.android:focus-visible i { color: #3ddc84; }
+    .platform-link.apple:hover i,
+    .platform-link.apple:focus-visible i { color: #555; }
 
-    /* --- Social Media Links Styles --- */
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-    }
+    /* --- Social --- */
+    .social-list { gap: 15px; }
 
-    .social-links a {
+    .social-item {
       display: flex;
       align-items: center;
       gap: 8px;
       font-weight: 500;
-      color: #0066cc;
       background: rgba(0, 0, 0, 0.05);
       padding: 10px 15px;
       border-radius: 8px;
-      transition: color 0.3s, background 0.3s, transform 0.2s;
+      transition: background 0.3s, transform 0.2s;
     }
 
-    .social-links a i {
-      font-size: 1.3rem;
-    }
+    a.social-item { color: var(--link); }
 
-    .social-links a:hover {
+    a.social-item:hover,
+    a.social-item:focus-visible {
       background: rgba(0, 0, 0, 0.1);
       transform: scale(1.05);
     }
-    
-    .social-links a.ig:hover { color: #E1306C; }
-    .social-links a.tt:hover { color: #000000; }
-    .social-links a.fb:hover { color: #1877F2; }
-    .social-links a.tw:hover { color: #000000; }
+
+    .social-item i { font-size: 1.3rem; transition: color 0.3s; }
+
+    /* Brand tint on the decorative icon only, so text contrast stays intact */
+    a.ig:hover i, a.ig:focus-visible i { color: #e1306c; }
+    a.tt:hover i, a.tt:focus-visible i,
+    a.tw:hover i, a.tw:focus-visible i { color: #000; }
+    a.fb:hover i, a.fb:focus-visible i { color: #1877f2; }
+
+    /* Not-yet-available items: plain text, not links */
+    .social-item.is-soon { color: #595959; }
+
+    .site-footer {
+      text-align: center;
+      color: #fff;
+      padding: 1.5rem 1rem 2rem;
+      font-size: 0.9rem;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
 
     @media (max-width: 768px) {
-      header h1 { font-size: 2rem; }
-      section { margin: 1rem; padding: 1.5rem; }
+      .site-header h1 { font-size: 2rem; }
+      .card { margin: 1rem; padding: 1.5rem; }
       .platform-link i { font-size: 3rem; }
-      .project-container { gap: 2rem; }
+      .project-list { gap: 2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+      .platform-link:hover,
+      .platform-link:focus-visible,
+      a.social-item:hover,
+      a.social-item:focus-visible { transform: none; }
     }
   </style>
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <h1>vmgp_4FilipinoPeopleDev</h1>
-    <p>🇵🇭 Filipino Developer • Creating Android & iOS apps to make everyday life easier</p>
+    <p>
+      <span role="img" aria-label="Philippine flag">🇵🇭</span>
+      Filipino Developer • Creating Android &amp; iOS apps to make everyday life easier
+    </p>
   </header>
 
-  <section>
-    <h2><i class="fa-solid fa-mobile-screen"></i> Projects</h2>
-    <div class="project-container">
-      <a href="android.html" class="platform-link android">
-        <i class="fa-brands fa-android"></i>
-        <span class="platform-label">Android</span>
-      </a>
-      
-      <a href="ios.html" class="platform-link apple">
-        <i class="fa-brands fa-apple"></i>
-        <span class="platform-label">Apple</span>
-      </a>
-    </div>
-  </section>
+  <main>
+    <section class="card" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">
+        <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Projects
+      </h2>
+      <ul class="link-list project-list" role="list">
+        <li>
+          <a href="android.html" class="platform-link android">
+            <i class="fa-brands fa-android" aria-hidden="true"></i>
+            <span class="platform-label">Android</span>
+          </a>
+        </li>
+        <li>
+          <a href="ios.html" class="platform-link apple">
+            <i class="fa-brands fa-apple" aria-hidden="true"></i>
+            <span class="platform-label">iOS</span>
+          </a>
+        </li>
+      </ul>
+    </section>
 
-  <section>
-    <h2><i class="fa-solid fa-globe"></i> Social Media</h2>
-    <div class="social-links">
-      <a href="https://instagram.com/" target="_blank" class="ig">
-        <i class="fa-brands fa-instagram"></i> Instagram - under construction
-      </a>
-      <a href="https://tiktok.com/@karaokego.officialpage" target="_blank" class="tt">
-        <i class="fa-brands fa-tiktok"></i> TikTok
-      </a>
-      <a href="https://facebook.com/" target="_blank" class="fb">
-        <i class="fa-brands fa-facebook"></i> Facebook - under construction
-      </a>
-      <a href="https://x.com/" target="_blank" class="tw">
-        <i class="fa-brands fa-x-twitter"></i> X (Twitter) - under construction
-      </a>
-    </div>
-  </section>
+    <section class="card" aria-labelledby="social-heading">
+      <h2 id="social-heading">
+        <i class="fa-solid fa-globe" aria-hidden="true"></i> Social Media
+      </h2>
+      <ul class="link-list social-list" role="list">
+        <li>
+          <span class="social-item is-soon">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            Instagram <small>(coming soon)</small>
+          </span>
+        </li>
+        <li>
+          <a class="social-item tt"
+             href="https://tiktok.com/@karaokego.officialpage"
+             target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+            TikTok
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <span class="social-item is-soon">
+            <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+            Facebook <small>(coming soon)</small>
+          </span>
+        </li>
+        <li>
+          <span class="social-item is-soon">
+            <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            X (Twitter) <small>(coming soon)</small>
+          </span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 vmgp_4FilipinoPeopleDev</p>
+  </footer>
 </body>
 </html>
