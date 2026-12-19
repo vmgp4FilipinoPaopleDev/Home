@@ -1,343 +1,1926 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KaraOkeGO Song Compiler</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+    <meta name="theme-color" content="#0b1020">
 
-body{
-    font-family:Arial, Helvetica, sans-serif;
-    background:#0b1020;
-    color:#ffffff;
-    line-height:1.6;
-}
+    <meta name="description"
+          content="KaraOkeGO Song Compiler for iPhone and iPad. Decompile, edit, organise and compile karaoke databases. Import MIDI, KAR and MP3 songs.">
 
-.container{
-    max-width:1100px;
-    margin:auto;
-    padding:20px;
-}
+    <meta name="keywords"
+          content="KaraOkeGO, Karaoke Song Compiler, Karaoke Database, MIDI, KAR, MP3, iPhone, iPad">
 
-header{
-    text-align:center;
-    padding:70px 20px;
-}
+    <meta name="author" content="KaraOkeGO">
 
-header h1{
-    font-size:3rem;
-    margin-bottom:15px;
-}
+    <meta property="og:type" content="website">
 
-.highlight{
-    color:#00e5ff;
-}
+    <meta property="og:title"
+          content="KaraOkeGO Song Compiler">
 
-header p{
-    max-width:800px;
-    margin:auto;
-    color:#d0d0d0;
-}
+    <meta property="og:description"
+          content="The professional karaoke database compiler, decompiler and organiser for iPhone and iPad.">
 
-.btn{
-    display:inline-block;
-    margin-top:25px;
-    padding:12px 24px;
-    background:#00e5ff;
-    color:#000;
-    text-decoration:none;
-    font-weight:bold;
-    border-radius:10px;
-}
+    <meta name="apple-mobile-web-app-title"
+          content="KaraOkeGO">
 
-section{
-    background:#141b34;
-    border-radius:16px;
-    padding:30px;
-    margin-bottom:20px;
-}
+    <title>
+        KaraOkeGO Song Compiler | Karaoke Database Studio
+    </title>
 
-h2{
-    color:#00e5ff;
-    margin-bottom:15px;
-}
+    <style>
 
-.features{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:15px;
-}
+        /* =========================================
+           GLOBAL STYLES
+        ========================================= */
 
-.feature{
-    background:#1c2547;
-    border-radius:12px;
-    padding:18px;
-}
+        :root {
+            color-scheme: dark;
 
-.feature h3{
-    margin-bottom:8px;
-    color:#ffffff;
-}
+            --background: #0b1020;
+            --surface: #141b34;
+            --surface-light: #1c2547;
 
-.feature p{
-    color:#d0d0d0;
-    font-size:14px;
-}
+            --primary: #00e5ff;
+            --secondary: #8c7cff;
 
-ul{
-    padding-left:20px;
-}
+            --text: #ffffff;
+            --muted: #bfc9df;
 
-li{
-    margin-bottom:8px;
-}
+            --border: rgba(191, 211, 255, 0.15);
 
-footer{
-    text-align:center;
-    padding:30px 20px;
-    color:#aaaaaa;
-}
+            --radius: 20px;
+        }
 
-footer a{
-    color:#00e5ff;
-    text-decoration:none;
-    font-weight:bold;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-@media(max-width:768px){
+        html {
+            scroll-behavior: smooth;
+        }
 
-header h1{
-    font-size:2.2rem;
-}
+        body {
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
 
-.features{
-    grid-template-columns:1fr;
-}
+            background: var(--background);
+            color: var(--text);
 
-}
-</style>
+            line-height: 1.7;
+            overflow-wrap: break-word;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        h1,
+        h2,
+        h3 {
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: var(--primary);
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 750px;
+            margin-bottom: 35px;
+        }
+
+        .section-label {
+            display: inline-block;
+
+            color: var(--primary);
+
+            font-size: 13px;
+            font-weight: 800;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           ACCESSIBILITY
+        ========================================= */
+
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 20px;
+
+            background: var(--primary);
+            color: #000;
+
+            padding: 12px 20px;
+
+            border-radius: 8px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 10px;
+        }
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+
+        .navbar {
+            background: rgba(11, 16, 32, 0.96);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1150px;
+            width: 92%;
+
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+            padding: 18px 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo small {
+            display: block;
+
+            font-size: 11px;
+            color: var(--muted);
+
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+
+            color: #dce7fa;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links .nav-download {
+            background: var(--primary);
+            color: #000;
+
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        .nav-links .nav-download:hover {
+            color: #000;
+            background: #65f0ff;
+        }
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 10px;
+
+            padding: 14px 25px;
+
+            border-radius: 12px;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            text-decoration: none;
+
+            transition:
+                transform 0.2s,
+                background 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #07131b;
+        }
+
+        .btn-primary:hover {
+            background: #69f0ff;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+
+            border: 1px solid #5b6989;
+
+            color: white;
+        }
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+
+        .hero {
+            position: relative;
+
+            padding: 100px 0;
+
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            top: -150px;
+            right: -150px;
+
+            width: 750px;
+            height: 750px;
+
+            background: radial-gradient(
+                circle,
+                rgba(0, 229, 255, 0.15),
+                rgba(140, 124, 255, 0.08) 45%,
+                transparent 70%
+            );
+
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+
+            grid-template-columns: 1.1fr 0.9fr;
+
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+
+            padding: 8px 16px;
+
+            border: 1px solid rgba(0, 229, 255, 0.3);
+
+            background: rgba(0, 229, 255, 0.07);
+
+            border-radius: 30px;
+
+            color: #aef6ff;
+
+            font-size: 12px;
+            font-weight: bold;
+
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.7rem, 5vw, 5rem);
+
+            letter-spacing: -2px;
+
+            margin: 25px 0;
+        }
+
+        .hero p {
+            color: #c7d3e7;
+
+            font-size: 18px;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .hero-note {
+            margin-top: 20px;
+
+            font-size: 13px !important;
+
+            color: #9eaccb !important;
+        }
+
+        /* =========================================
+           IPHONE CONCEPT PREVIEW
+        ========================================= */
+
+        .phone-wrapper {
+            background: linear-gradient(
+                145deg,
+                rgba(46, 64, 106, 0.8),
+                rgba(18, 27, 52, 0.9)
+            );
+
+            border: 1px solid rgba(172, 198, 255, 0.2);
+
+            border-radius: 35px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 30px 90px rgba(0, 0, 0, 0.35);
+        }
+
+        .phone {
+            max-width: 350px;
+
+            margin: auto;
+
+            padding: 25px 20px;
+
+            background: #10182d;
+
+            border: 7px solid #050914;
+            border-radius: 35px;
+        }
+
+        .phone-notch {
+            width: 90px;
+            height: 12px;
+
+            background: #050914;
+
+            border-radius: 20px;
+
+            margin: -24px auto 30px;
+        }
+
+        .phone-label {
+            color: #9fb0cd;
+
+            font-size: 11px;
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+        .phone-title {
+            font-size: 26px;
+            font-weight: 800;
+
+            margin: 10px 0 20px;
+        }
+
+        .phone-search {
+            background: #1b2848;
+
+            border: 1px solid #35466d;
+            border-radius: 12px;
+
+            padding: 12px;
+
+            color: #c3d0e7;
+
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .phone-stats {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: #202e53;
+
+            border: 1px solid #31456e;
+            border-radius: 14px;
+
+            padding: 15px;
+        }
+
+        .stat strong {
+            display: block;
+
+            color: var(--primary);
+            font-size: 23px;
+        }
+
+        .stat small {
+            color: #b9c8e0;
+            font-size: 11px;
+        }
+
+        .song-row {
+            display: grid;
+
+            grid-template-columns: 40px 1fr auto;
+
+            align-items: center;
+            gap: 10px;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid #2b3a5c;
+        }
+
+        .song-icon {
+            width: 40px;
+            height: 40px;
+
+            display: grid;
+            place-items: center;
+
+            background: #233c5e;
+
+            border-radius: 10px;
+
+            color: var(--primary);
+        }
+
+        .song-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .song-info small {
+            display: block;
+
+            color: #abbcda;
+
+            font-size: 11px;
+        }
+
+        .song-code {
+            color: #9aafff;
+            font-size: 11px;
+        }
+
+        .compile-preview {
+            background: linear-gradient(
+                90deg,
+                #00d0e8,
+                #7c8bff
+            );
+
+            color: #071520;
+
+            text-align: center;
+
+            border-radius: 12px;
+
+            padding: 13px;
+
+            margin-top: 20px;
+
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        /* =========================================
+           ABOUT SECTION
+        ========================================= */
+
+        .about-section {
+            background: #10172b;
+
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-content {
+            max-width: 850px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        /* =========================================
+           FEATURES
+        ========================================= */
+
+        .features-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: linear-gradient(
+                160deg,
+                #1c2547,
+                #141b34
+            );
+
+            border: 1px solid var(--border);
+
+            border-radius: 20px;
+
+            padding: 28px;
+
+            transition:
+                transform 0.25s,
+                border-color 0.25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+
+            border-color: rgba(0, 229, 255, 0.45);
+        }
+
+        .feature-icon {
+            display: inline-grid;
+            place-items: center;
+
+            width: 50px;
+            height: 50px;
+
+            background: rgba(0, 229, 255, 0.1);
+
+            border: 1px solid rgba(0, 229, 255, 0.15);
+
+            border-radius: 14px;
+
+            font-size: 25px;
+
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* =========================================
+           HOW IT WORKS
+        ========================================= */
+
+        .workflow-section {
+            background: #10172b;
+
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .workflow-grid {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 20px;
+
+            list-style: none;
+            counter-reset: workflow;
+        }
+
+        .workflow-card {
+            background: var(--surface);
+
+            border: 1px solid var(--border);
+            border-radius: 20px;
+
+            padding: 25px;
+
+            counter-increment: workflow;
+        }
+
+        .workflow-card::before {
+            content: counter(workflow, decimal-leading-zero);
+
+            display: block;
+
+            font-size: 25px;
+            font-weight: 800;
+
+            color: var(--primary);
+
+            margin-bottom: 20px;
+        }
+
+        .workflow-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .workflow-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* =========================================
+           PRIVACY SECTION
+        ========================================= */
+
+        .privacy-box {
+            display: grid;
+
+            grid-template-columns: 1fr auto;
+
+            align-items: center;
+            gap: 30px;
+
+            background: linear-gradient(
+                110deg,
+                #172a44,
+                #151c36
+            );
+
+            border: 1px solid rgba(0, 229, 255, 0.2);
+
+            border-radius: 25px;
+
+            padding: 40px;
+        }
+
+        .privacy-box h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .privacy-box p {
+            color: var(--muted);
+            max-width: 700px;
+        }
+
+        /* =========================================
+           FINAL DOWNLOAD SECTION
+        ========================================= */
+
+        .download-section {
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    ellipse at center top,
+                    rgba(0, 229, 255, 0.16),
+                    transparent 65%
+                ),
+                var(--surface);
+
+            border: 1px solid var(--border);
+
+            border-radius: 30px;
+
+            padding: 75px 25px;
+
+            margin-bottom: 70px;
+        }
+
+        .download-section h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+
+            margin-bottom: 20px;
+        }
+
+        .download-section p {
+            color: var(--muted);
+
+            max-width: 600px;
+
+            margin: 0 auto 30px;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            border-top: 1px solid var(--border);
+
+            padding: 35px 20px;
+        }
+
+        .footer-container {
+            max-width: 1150px;
+
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        footer p {
+            color: #aab8d1;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: var(--primary);
+
+            font-size: 13px;
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================================
+           TABLET RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                text-align: center;
+                padding: 70px 0;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .phone-wrapper {
+                max-width: 450px;
+                margin: auto;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .workflow-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        /* =========================================
+           MOBILE RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.6rem;
+                letter-spacing: -1px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .privacy-box {
+                grid-template-columns: 1fr;
+                padding: 25px;
+            }
+
+            .privacy-box h2 {
+                font-size: 25px;
+            }
+
+            .phone-wrapper {
+                padding: 12px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+
+        /* =========================================
+           REDUCED MOTION ACCESSIBILITY
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .btn,
+            .feature-card {
+                transition: none;
+            }
+
+            .btn:hover,
+            .feature-card:hover {
+                transform: none;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-<div class="container">
+    <!-- ACCESSIBILITY -->
 
-<header>
+    <a href="#main" class="skip-link">
+        Skip to content
+    </a>
 
-<h1>
-KaraOke<span class="highlight">GO</span> Song Compiler
-</h1>
 
-<p>
-The ultimate Karaoke Database Compiler, Decompiler and Organizer
-for iPhone and iPad. Import KAR, MIDI and MP3 files, edit song
-information, organize karaoke collections, detect duplicate song
-codes and export ready-to-use karaoke databases.
-</p>
+    <!-- ==============================
+         NAVIGATION
+    =============================== -->
 
-<a href="KaraOkeGO_Song_Compiler_privacypolicy.html" class="btn">
-Privacy Policy
-</a>
+    <header class="navbar">
 
-</header>
+        <div class="nav-container">
 
-<section>
+            <a href="#home" class="logo">
 
-<h2>About KaraOkeGO Song Compiler</h2>
+                KaraOke<span class="highlight">GO</span>
 
-<p>
-KaraOkeGO Song Compiler is a professional karaoke database
-management solution built for karaoke hosts, operators,
-enthusiasts and collectors. Create new karaoke databases,
-decompile existing databases, import songs, edit metadata,
-organize your collection and export fully compiled karaoke
-database files directly to your device.
-</p>
+                <small>
+                    SONG COMPILER
+                </small>
 
-</section>
+            </a>
 
-<section>
+            <nav class="nav-links" aria-label="Main navigation">
 
-<h2>Professional Features</h2>
+                <a href="#features">
+                    Features
+                </a>
 
-<div class="features">
+                <a href="#how-it-works">
+                    How It Works
+                </a>
 
-<div class="feature">
-<h3>🔓 Database Decompiler</h3>
-<p>
-Open existing KaraGOblob and KaraGOidx databases and convert
-them into editable song records.
-</p>
-</div>
+                <a href="KaraOkeGO_Song_Compiler_privacypolicy.html">
+                    Privacy
+                </a>
 
-<div class="feature">
-<h3>🆕 Create New Databases</h3>
-<p>
-Build brand-new karaoke databases from scratch without relying
-on existing files.
-</p>
-</div>
+                <a
+                    href="https://apps.apple.com/sg/app/karaokego-song-compiler/id6832281813"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="nav-download"
+                >
+                    Get the App ↗
+                </a>
 
-<div class="feature">
-<h3>🎵 Batch Song Import</h3>
-<p>
-Import KAR, MID, MIDI and MP3 karaoke files in bulk with ease.
-</p>
-</div>
+            </nav>
 
-<div class="feature">
-<h3>📂 Smart Metadata Detection</h3>
-<p>
-Automatically identify song titles, artists and song codes from
-supported files and filenames.
-</p>
-</div>
+        </div>
 
-<div class="feature">
-<h3>🗂 Database Organizer</h3>
-<p>
-Organize your karaoke database with advanced search, filtering
-and editing tools, making large song collections easy to manage
-and maintain.
-</p>
-</div>
+    </header>
 
-<div class="feature">
-<h3>🔍 Instant Song Search</h3>
-<p>
-Find songs instantly using title, artist name or karaoke code.
-</p>
-</div>
 
-<div class="feature">
-<h3>✏️ Advanced Song Editor</h3>
-<p>
-Modify song titles, artist information and song codes using
-powerful editing tools.
-</p>
-</div>
+    <main id="main">
 
-<div class="feature">
-<h3>⚠️ Duplicate Code Detection</h3>
-<p>
-Detect duplicate song codes before compilation to avoid conflicts.
-</p>
-</div>
 
-<div class="feature">
-<h3>🤖 Auto-Fix Duplicate Codes</h3>
-<p>
-Automatically generate unique replacement codes when duplicates
-are found.
-</p>
-</div>
+        <!-- ==============================
+             HERO SECTION
+        =============================== -->
 
-<div class="feature">
-<h3>🎹 MIDI & KAR Support</h3>
-<p>
-Import and manage traditional karaoke MIDI and KAR file formats.
-</p>
-</div>
+        <section class="hero" id="home">
 
-<div class="feature">
-<h3>🎧 MP3 Karaoke Support</h3>
-<p>
-Store and organize MP3 karaoke tracks together with MIDI and KAR files.
-</p>
-</div>
+            <div class="container hero-grid">
 
-<div class="feature">
-<h3>⚡ Recompile & Export</h3>
-<p>
-Compile your karaoke database and export KaraGOblob and KaraGOidx
-files ready for deployment.
-</p>
-</div>
+                <div class="hero-content">
 
-<div class="feature">
-<h3>📱 Files App Integration</h3>
-<p>
-Save compiled karaoke database files directly to the Files app.
-</p>
-</div>
+                    <span class="hero-badge">
+                        BUILT FOR IPHONE &amp; IPAD
+                    </span>
 
-<div class="feature">
-<h3>🔒 100% Offline Processing</h3>
-<p>
-All karaoke files remain on your device and are never uploaded
-to external servers.
-</p>
-</div>
+                    <h1>
 
-<div class="feature">
-<h3>💎 Modern SwiftUI Design</h3>
-<p>
-Clean, elegant and intuitive interface designed specifically
-for iPhone and iPad.
-</p>
-</div>
+                        Your Karaoke Library.
 
-</div>
+                        <br>
 
-</section>
+                        <span class="highlight">
+                            In Perfect Harmony.
+                        </span>
 
-<section>
+                    </h1>
 
-<h2>Why Choose KaraOkeGO?</h2>
+                    <p>
 
-<ul>
-<li>✔ Decompile existing karaoke databases</li>
-<li>✔ Create brand-new databases</li>
-<li>✔ Import KAR, MIDI and MP3 files</li>
-<li>✔ Smart song metadata detection</li>
-<li>✔ Advanced database organization tools</li>
-<li>✔ Fast song search and editing</li>
-<li>✔ Duplicate code detection and auto-fix</li>
-<li>✔ Recompile and export karaoke databases</li>
-<li>✔ Offline and secure file processing</li>
-<li>✔ Optimized for iPhone and iPad</li>
-</ul>
+                        Meet <strong>KaraOkeGO Song Compiler</strong>.
 
-</section>
+                        Your professional karaoke database
+                        compiler, decompiler and organiser.
 
-<section>
+                        Create databases, import MIDI, KAR
+                        and MP3 songs, edit metadata, detect
+                        duplicate song codes and export
+                        compiled karaoke databases.
 
-<h2>Privacy & Security</h2>
+                        All from your iPhone or iPad.
 
-<p>
-KaraOkeGO Song Compiler processes karaoke databases and music files
-locally on your device. Your karaoke content is never uploaded to
-external servers. For complete details, please review our Privacy Policy.
-</p>
+                    </p>
 
-<br>
+                    <div class="hero-buttons">
 
-<a href="KaraOkeGO_Song_Compiler_privacypolicy.html" class="btn">
-View Privacy Policy
-</a>
+                        <a
+                            href="https://apps.apple.com/sg/app/karaokego-song-compiler/id6832281813"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-primary"
+                        >
+                            ↓ Download on the App Store ↗
+                        </a>
 
-</section>
+                        <a
+                            href="#features"
+                            class="btn btn-secondary"
+                        >
+                            Explore Features ↓
+                        </a>
 
-<footer>
+                    </div>
 
-<p>
-© 2026 KaraOkeGO Song Compiler. All Rights Reserved.
-</p>
+                    <p class="hero-note">
 
-<br>
+                        Available on the App Store
 
-<a href="KaraOkeGO_Song_Compiler_privacypolicy.html">
-Privacy Policy
-</a>
+                        &bull;
 
-</footer>
+                        iPhone &amp; iPad
 
-</div>
+                        &bull;
+
+                        iOS / iPadOS 15+
+
+                    </p>
+
+                </div>
+
+
+                <!-- IPHONE CONCEPT PREVIEW -->
+
+                <div
+                    class="phone-wrapper"
+                    role="img"
+                    aria-label="Illustrative iPhone concept showing a karaoke song library, song search and database compilation. Not an actual app screenshot."
+                >
+
+                    <div class="phone" aria-hidden="true">
+
+                        <div class="phone-notch"></div>
+
+                        <div class="phone-label">
+                            KaraOkeGO / Workspace
+                        </div>
+
+                        <div class="phone-title">
+
+                            My Song Library
+
+                            <span class="highlight">
+                                ♪
+                            </span>
+
+                        </div>
+
+                        <div class="phone-search">
+
+                            ⌕ Search songs, artists or codes
+
+                        </div>
+
+
+                        <div class="phone-stats">
+
+                            <div class="stat">
+
+                                <strong>♪</strong>
+
+                                <small>
+                                    Organise Tracks
+                                </small>
+
+                            </div>
+
+                            <div class="stat">
+
+                                <strong>✓</strong>
+
+                                <small>
+                                    Check Song Codes
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="song-row">
+
+                            <div class="song-icon">
+                                ♫
+                            </div>
+
+                            <div class="song-info">
+
+                                <strong>
+                                    Song Title
+                                </strong>
+
+                                <small>
+                                    Artist Name · MIDI
+                                </small>
+
+                            </div>
+
+                            <span class="song-code">
+                                0001
+                            </span>
+
+                        </div>
+
+
+                        <div class="song-row">
+
+                            <div class="song-icon">
+                                ♪
+                            </div>
+
+                            <div class="song-info">
+
+                                <strong>
+                                    Another Song
+                                </strong>
+
+                                <small>
+                                    Artist Name · KAR
+                                </small>
+
+                            </div>
+
+                            <span class="song-code">
+                                0002
+                            </span>
+
+                        </div>
+
+
+                        <div class="song-row">
+
+                            <div class="song-icon">
+                                ♫
+                            </div>
+
+                            <div class="song-info">
+
+                                <strong>
+                                    Favourite Track
+                                </strong>
+
+                                <small>
+                                    Artist Name · MP3
+                                </small>
+
+                            </div>
+
+                            <span class="song-code">
+                                0003
+                            </span>
+
+                        </div>
+
+
+                        <div class="compile-preview">
+
+                            Recompile &amp; Export ↗
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             ABOUT SECTION
+        =============================== -->
+
+        <section class="section about-section" id="about">
+
+            <div class="container">
+
+                <div class="about-content">
+
+                    <span class="section-label">
+                        THE ALL-IN-ONE KARAOKE TOOLKIT
+                    </span>
+
+                    <h2 class="section-title">
+
+                        From Scattered Files to a
+
+                        <span class="highlight">
+                            Streamlined Song Library.
+                        </span>
+
+                    </h2>
+
+                    <p>
+
+                        KaraOkeGO Song Compiler is a
+                        professional karaoke database
+                        management solution built for
+                        karaoke hosts, operators,
+                        enthusiasts and collectors.
+
+                        Create brand-new databases,
+                        decompile existing karaoke
+                        databases, import songs,
+                        edit metadata, organise your
+                        collection and export fully
+                        compiled karaoke database files
+                        directly to your device.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             PROFESSIONAL FEATURES
+        =============================== -->
+
+        <section class="section" id="features">
+
+            <div class="container">
+
+                <span class="section-label">
+                    POWERFUL KARAOKE MANAGEMENT
+                </span>
+
+                <h2 class="section-title">
+
+                    Professional Features.
+
+                    <span class="highlight">
+                        Powerful Tools.
+                    </span>
+
+                </h2>
+
+                <p class="section-description">
+
+                    Everything you need to manage,
+                    organise, edit and compile your
+                    karaoke song database.
+
+                </p>
+
+
+                <div class="features-grid">
+
+
+                    <!-- FEATURE 1 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            🔓
+                        </div>
+
+                        <h3>
+                            Database Decompiler
+                        </h3>
+
+                        <p>
+
+                            Open existing KaraGOblob and
+                            KaraGOidx databases and convert
+                            them into editable song records.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 2 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            ✨
+                        </div>
+
+                        <h3>
+                            Create New Databases
+                        </h3>
+
+                        <p>
+
+                            Build brand-new karaoke
+                            databases from scratch without
+                            relying on existing files.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 3 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            🎵
+                        </div>
+
+                        <h3>
+                            Batch Song Import
+                        </h3>
+
+                        <p>
+
+                            Import KAR, MID, MIDI and
+                            MP3 karaoke files in bulk
+                            with ease.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 4 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            📂
+                        </div>
+
+                        <h3>
+                            Smart Metadata Detection
+                        </h3>
+
+                        <p>
+
+                            Automatically identify song
+                            titles, artist information
+                            and song codes from supported
+                            files and filenames.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 5 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            🗂️
+                        </div>
+
+                        <h3>
+                            Database Organiser
+                        </h3>
+
+                        <p>
+
+                            Organise your karaoke database
+                            with advanced searching,
+                            filtering and editing tools.
+
+                            Manage large song collections
+                            efficiently.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 6 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            🔍
+                        </div>
+
+                        <h3>
+                            Instant Song Search
+                        </h3>
+
+                        <p>
+
+                            Find songs instantly using
+                            song titles, artist names
+                            or karaoke song codes.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 7 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            ✏️
+                        </div>
+
+                        <h3>
+                            Advanced Song Editor
+                        </h3>
+
+                        <p>
+
+                            Modify song titles,
+                            artist information and
+                            karaoke song codes using
+                            powerful editing tools.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 8 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            ⚠️
+                        </div>
+
+                        <h3>
+                            Duplicate Code Detection
+                        </h3>
+
+                        <p>
+
+                            Detect duplicate karaoke
+                            song codes before compilation
+                            to prevent conflicts.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 9 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            🤖
+                        </div>
+
+                        <h3>
+                            Auto-Fix Duplicate Codes
+                        </h3>
+
+                        <p>
+
+                            Automatically generate
+                            unique replacement codes
+                            when duplicate song codes
+                            are detected.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 10 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            🎹
+                        </div>
+
+                        <h3>
+                            MIDI &amp; KAR Support
+                        </h3>
+
+                        <p>
+
+                            Import and manage traditional
+                            karaoke MIDI and KAR
+                            file formats.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 11 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            🎧
+                        </div>
+
+                        <h3>
+                            MP3 Karaoke Support
+                        </h3>
+
+                        <p>
+
+                            Store and organise MP3
+                            karaoke tracks together
+                            with MIDI and KAR files.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 12 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            ⚡
+                        </div>
+
+                        <h3>
+                            Recompile &amp; Export
+                        </h3>
+
+                        <p>
+
+                            Compile your karaoke
+                            database and export
+                            KaraGOblob and KaraGOidx
+                            files ready for deployment.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 13 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            📱
+                        </div>
+
+                        <h3>
+                            Files App Integration
+                        </h3>
+
+                        <p>
+
+                            Save compiled karaoke
+                            database files directly
+                            to the iOS Files app.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 14 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            🔒
+                        </div>
+
+                        <h3>
+                            Offline File Processing
+                        </h3>
+
+                        <p>
+
+                            All karaoke database
+                            compilation, decompilation
+                            and music file processing
+                            happen locally on your device.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- FEATURE 15 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            💎
+                        </div>
+
+                        <h3>
+                            Modern SwiftUI Design
+                        </h3>
+
+                        <p>
+
+                            Clean, elegant and intuitive
+                            interface designed specifically
+                            for iPhone and iPad.
+
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             HOW IT WORKS
+        =============================== -->
+
+        <section
+            class="section workflow-section"
+            id="how-it-works"
+        >
+
+            <div class="container">
+
+                <span class="section-label">
+                    SIMPLE WORKFLOW
+                </span>
+
+                <h2 class="section-title">
+
+                    Four Steps to Your
+
+                    <span class="highlight">
+                        Perfect Library.
+                    </span>
+
+                </h2>
+
+
+                <ol class="workflow-grid">
+
+
+                    <li class="workflow-card">
+
+                        <h3>
+                            Open or Create
+                        </h3>
+
+                        <p>
+
+                            Select an existing karaoke
+                            database or create a
+                            brand-new database.
+
+                        </p>
+
+                    </li>
+
+
+                    <li class="workflow-card">
+
+                        <h3>
+                            Import Songs
+                        </h3>
+
+                        <p>
+
+                            Add MIDI, KAR and MP3
+                            karaoke tracks to your
+                            song collection.
+
+                        </p>
+
+                    </li>
+
+
+                    <li class="workflow-card">
+
+                        <h3>
+                            Edit &amp; Organise
+                        </h3>
+
+                        <p>
+
+                            Edit song metadata,
+                            search your library
+                            and resolve duplicate
+                            song codes.
+
+                        </p>
+
+                    </li>
+
+
+                    <li class="workflow-card">
+
+                        <h3>
+                            Compile &amp; Export
+                        </h3>
+
+                        <p>
+
+                            Recompile your karaoke
+                            database and save the
+                            resulting files using
+                            the Files app.
+
+                        </p>
+
+                    </li>
+
+
+                </ol>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             PRIVACY & SECURITY
+        =============================== -->
+
+        <section class="section" id="privacy">
+
+            <div class="container">
+
+                <div class="privacy-box">
+
+                    <div>
+
+                        <span class="section-label">
+                            PRIVACY &amp; SECURITY
+                        </span>
+
+                        <h2>
+
+                            Your Karaoke Files.
+
+                            <span class="highlight">
+                                Your Device.
+                            </span>
+
+                        </h2>
+
+                        <p>
+
+                            KaraOkeGO Song Compiler
+                            processes karaoke databases
+                            and music files locally
+                            on your device.
+
+                            Your karaoke content is
+                            not uploaded to external
+                            servers for processing.
+
+                            The app may separately
+                            use advertising, analytics
+                            or diagnostic services.
+
+                            For complete information,
+                            please review our
+                            Privacy Policy.
+
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="KaraOkeGO_Song_Compiler_privacypolicy.html"
+                        class="btn btn-secondary"
+                    >
+
+                        Read Privacy Policy ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             APP STORE DOWNLOAD
+        =============================== -->
+
+        <section
+            class="container download-section"
+            id="download"
+        >
+
+            <span class="section-label">
+                AVAILABLE ON THE APP STORE
+            </span>
+
+            <h2>
+
+                Ready to Take
+
+                <span class="highlight">
+                    Control of Your Karaoke Library?
+                </span>
+
+            </h2>
+
+            <p>
+
+                Create, decompile, organise
+                and compile karaoke databases
+                directly on your iPhone or iPad.
+
+                Download KaraOkeGO Song Compiler
+                and simplify your karaoke
+                database management.
+
+            </p>
+
+
+            <a
+                href="https://apps.apple.com/sg/app/karaokego-song-compiler/id6832281813"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+            >
+
+                ↓ Get KaraOkeGO on the App Store ↗
+
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <p>
+
+                &copy; 2026 KaraOkeGO Song Compiler.
+
+                All Rights Reserved.
+
+            </p>
+
+
+            <a
+                href="KaraOkeGO_Song_Compiler_privacypolicy.html"
+            >
+
+                Privacy Policy
+
+            </a>
+
+        </div>
+
+    </footer>
+
 
 </body>
+
 </html>
