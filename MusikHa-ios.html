@@ -1,1 +1,1618 @@
-
+<!DOCTYPE html>
+ <html lang="en">
+ <head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>MusikHa — Hi-Res FLAC Player &amp; 64-Bit Studio EQ for iOS</title>
+   <meta name="description" content="MusikHa is a precision hi-res music player and C++17 studio DSP engine for iOS. FLAC, ALAC, WAV, DSD, 64-bit 2x oversampled SVF EQ, lookahead true-peak limiting, BS2B crossfeed, and USB DAC profiles." />
+   <meta name="theme-color" content="#07080b" />
+   <meta property="og:title" content="MusikHa — Hi-Res Audio Player &amp; Studio EQ for iOS" />
+   <meta property="og:description" content="Control the sound the way you want it. Native Core Audio playback, 64-bit studio DSP, live 5-stage signal chain telemetry, and analog-inspired player skins." />
+   <meta property="og:type" content="website" />
+   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0f14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23f5a623' stroke-opacity='.45' stroke-width='2'/%3E%3Cpath d='M16 42V22h6l10 13 10-13h6v20h-6V31l-10 12-10-12v11z' fill='%23f5a623'/%3E%3C/svg%3E" />
+   <style>
+     :root {
+       --bg: #07080b;
+       --bg-elev: #0f1117;
+       --card: rgba(255, 255, 255, 0.04);
+       --card-hover: rgba(255, 255, 255, 0.065);
+       --border: rgba(255, 255, 255, 0.09);
+       --border-strong: rgba(255, 255, 255, 0.16);
+       --text: #f5f7fb;
+       --muted: #98a2b3;
+       --dim: #667085;
+       --amber: #f5a623;
+       --amber-glow: rgba(245, 166, 35, 0.25);
+       --cyan: #38bdf8;
+       --cyan-glow: rgba(56, 189, 248, 0.22);
+       --emerald: #34d399;
+       --violet: #a78bfa;
+       --radius: 20px;
+       --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+     }
+​
+     * { box-sizing: border-box; margin: 0; padding: 0; }
+     html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+     body {
+       background:
+         radial-gradient(900px 520px at 15% -5%, rgba(245, 166, 35, 0.14), transparent 60%),
+         radial-gradient(820px 500px at 88% 8%, rgba(56, 189, 248, 0.12), transparent 60%),
+         var(--bg);
+       color: var(--text);
+       line-height: 1.6;
+       overflow-x: hidden;
+     }
+​
+     a { color: inherit; text-decoration: none; }
+​
+     .container {
+       width: 100%;
+       max-width: 1140px;
+       margin: 0 auto;
+       padding: 0 24px;
+     }
+​
+     /* Navigation */
+     header {
+       position: sticky;
+       top: 0;
+       z-index: 50;
+       backdrop-filter: blur(18px);
+       -webkit-backdrop-filter: blur(18px);
+       background: rgba(7, 8, 11, 0.72);
+       border-bottom: 1px solid var(--border);
+     }
+​
+     .nav {
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+       height: 68px;
+       gap: 20px;
+     }
+​
+     .brand {
+       display: flex;
+       align-items: center;
+       gap: 12px;
+       font-weight: 700;
+       font-size: 1.12rem;
+       letter-spacing: -0.02em;
+     }
+​
+     .brand-mark {
+       width: 34px;
+       height: 34px;
+       border-radius: 10px;
+       background: linear-gradient(145deg, #1b1610, #0d0f14);
+       border: 1px solid rgba(245, 166, 35, 0.45);
+       display: grid;
+       place-items: center;
+       box-shadow: 0 0 22px rgba(245, 166, 35, 0.22);
+     }
+​
+     .nav-links {
+       display: flex;
+       align-items: center;
+       gap: 26px;
+       font-size: 0.92rem;
+       color: var(--muted);
+     }
+​
+     .nav-links a:hover { color: var(--text); }
+​
+     .btn {
+       display: inline-flex;
+       align-items: center;
+       justify-content: center;
+       gap: 9px;
+       padding: 11px 20px;
+       border-radius: 999px;
+       font-weight: 600;
+       font-size: 0.93rem;
+       border: 1px solid transparent;
+       cursor: pointer;
+       transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+     }
+​
+     .btn-primary {
+       background: linear-gradient(135deg, #f7b84b, #ea8c1e);
+       color: #090a0d;
+       box-shadow: 0 8px 28px rgba(245, 166, 35, 0.28);
+     }
+     .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 34px rgba(245, 166, 35, 0.38); }
+​
+     .btn-ghost {
+       background: rgba(255, 255, 255, 0.05);
+       border-color: var(--border-strong);
+       color: var(--text);
+     }
+     .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-1px); }
+​
+     /* Hero */
+     .hero {
+       padding: 76px 0 64px;
+     }
+​
+     .hero-grid {
+       display: grid;
+       grid-template-columns: 1.05fr 0.95fr;
+       gap: 48px;
+       align-items: center;
+     }
+​
+     .eyebrow {
+       display: inline-flex;
+       align-items: center;
+       gap: 8px;
+       padding: 6px 13px;
+       border-radius: 999px;
+       font-size: 0.78rem;
+       font-weight: 600;
+       letter-spacing: 0.06em;
+       text-transform: uppercase;
+       color: var(--amber);
+       background: rgba(245, 166, 35, 0.1);
+       border: 1px solid rgba(245, 166, 35, 0.28);
+       margin-bottom: 20px;
+     }
+​
+     .pulse-dot {
+       width: 7px;
+       height: 7px;
+       border-radius: 50%;
+       background: var(--emerald);
+       box-shadow: 0 0 10px var(--emerald);
+       animation: blink 2.2s ease-in-out infinite;
+     }
+​
+     @keyframes blink {
+       0%, 100% { opacity: 1; transform: scale(1); }
+       50% { opacity: 0.45; transform: scale(0.82); }
+     }
+​
+     h1 {
+       font-size: clamp(2.45rem, 5vw, 3.85rem);
+       line-height: 1.06;
+       letter-spacing: -0.035em;
+       font-weight: 800;
+       margin-bottom: 20px;
+     }
+​
+     .gradient-text {
+       background: linear-gradient(120deg, #fff 10%, #ffd588 55%, #38bdf8 100%);
+       -webkit-background-clip: text;
+       background-clip: text;
+       color: transparent;
+     }
+​
+     .hero-copy {
+       font-size: 1.08rem;
+       color: var(--muted);
+       max-width: 540px;
+       margin-bottom: 30px;
+     }
+​
+     .hero-actions {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 12px;
+       margin-bottom: 30px;
+     }
+​
+     .hero-stats {
+       display: grid;
+       grid-template-columns: repeat(3, minmax(0, 1fr));
+       gap: 14px;
+       max-width: 520px;
+       padding-top: 22px;
+       border-top: 1px solid var(--border);
+     }
+​
+     .stat strong {
+       display: block;
+       font-family: var(--mono);
+       font-size: 1.08rem;
+       color: var(--text);
+     }
+     .stat span {
+       font-size: 0.78rem;
+       color: var(--dim);
+     }
+​
+     /* Interactive Live Signal Chain Phone Card */
+     .pipeline-card {
+       background: linear-gradient(180deg, rgba(22, 25, 34, 0.92), rgba(11, 13, 18, 0.96));
+       border: 1px solid var(--border-strong);
+       border-radius: 26px;
+       padding: 20px;
+       box-shadow:
+         0 28px 80px rgba(0, 0, 0, 0.65),
+         inset 0 1px 0 rgba(255, 255, 255, 0.12);
+       position: relative;
+       overflow: hidden;
+     }
+​
+     .pipeline-card::before {
+       content: "";
+       position: absolute;
+       inset: -1px;
+       border-radius: inherit;
+       padding: 1px;
+       background: linear-gradient(145deg, rgba(245, 166, 35, 0.3), transparent 40%, rgba(56, 189, 248, 0.25));
+       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+       -webkit-mask-composite: xor;
+       mask-composite: exclude;
+       pointer-events: none;
+     }
+​
+     .pipeline-top {
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+       margin-bottom: 14px;
+       gap: 10px;
+     }
+​
+     .pipeline-title {
+       font-size: 0.72rem;
+       font-weight: 700;
+       letter-spacing: 0.1em;
+       text-transform: uppercase;
+       color: var(--muted);
+     }
+​
+     .route-tabs {
+       display: inline-flex;
+       background: rgba(255, 255, 255, 0.05);
+       border: 1px solid var(--border);
+       border-radius: 999px;
+       padding: 3px;
+       gap: 3px;
+     }
+​
+     .route-tab {
+       background: transparent;
+       border: none;
+       color: var(--muted);
+       font-size: 0.72rem;
+       font-weight: 600;
+       padding: 5px 10px;
+       border-radius: 999px;
+       cursor: pointer;
+       transition: all 0.18s ease;
+     }
+​
+     .route-tab.active {
+       background: rgba(255, 255, 255, 0.14);
+       color: var(--text);
+     }
+​
+     .fidelity-row {
+       display: flex;
+       align-items: center;
+       gap: 16px;
+       background: rgba(255, 255, 255, 0.035);
+       border: 1px solid var(--border);
+       border-radius: 18px;
+       padding: 14px;
+       margin-bottom: 14px;
+     }
+​
+     .gauge-wrap {
+       position: relative;
+       width: 78px;
+       height: 78px;
+       flex-shrink: 0;
+     }
+​
+     .gauge-text {
+       position: absolute;
+       inset: 0;
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+       justify-content: center;
+       line-height: 1.05;
+     }
+​
+     .gauge-num {
+       font-size: 1.45rem;
+       font-weight: 800;
+       font-family: var(--mono);
+     }
+     .gauge-sub {
+       font-size: 0.62rem;
+       color: var(--dim);
+     }
+​
+     .fidelity-meta h3 {
+       font-size: 1rem;
+       font-weight: 700;
+       margin-bottom: 2px;
+     }
+     .fidelity-meta p {
+       font-size: 0.78rem;
+       color: var(--muted);
+       margin-bottom: 6px;
+     }
+     .fidelity-pill {
+       display: inline-block;
+       font-size: 0.7rem;
+       font-weight: 600;
+       padding: 2px 9px;
+       border-radius: 999px;
+       border: 1px solid currentColor;
+     }
+​
+     /* Animated 5-stage Signal Chain */
+     .signal-box {
+       position: relative;
+       background: rgba(255, 255, 255, 0.03);
+       border: 1px solid var(--border);
+       border-radius: 18px;
+       padding: 14px 14px 10px;
+     }
+​
+     .signal-head {
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+       margin-bottom: 8px;
+     }
+​
+     .signal-badge {
+       font-family: var(--mono);
+       font-size: 0.68rem;
+       font-weight: 700;
+       padding: 3px 8px;
+       border-radius: 999px;
+       background: rgba(56, 189, 248, 0.16);
+       color: var(--cyan);
+     }
+​
+     .signal-stages {
+       position: relative;
+     }
+​
+     #signalCanvas {
+       position: absolute;
+       inset: 0;
+       width: 100%;
+       height: 100%;
+       pointer-events: none;
+     }
+​
+     .stage-row {
+       display: flex;
+       align-items: flex-start;
+       gap: 12px;
+       padding: 9px 0;
+       position: relative;
+       z-index: 1;
+     }
+​
+     .stage-row + .stage-row::before {
+       content: "";
+       position: absolute;
+       top: 0;
+       left: 36px;
+       right: 0;
+       height: 1px;
+       background: rgba(255, 255, 255, 0.08);
+     }
+​
+     .stage-node {
+       width: 24px;
+       height: 24px;
+       display: grid;
+       place-items: center;
+       flex-shrink: 0;
+       color: rgba(255, 255, 255, 0.85);
+       transition: transform 0.08s linear;
+     }
+​
+     .stage-text strong {
+       display: block;
+       font-size: 0.82rem;
+       font-weight: 600;
+       color: rgba(255, 255, 255, 0.82);
+     }
+     .stage-text span {
+       display: block;
+       font-family: var(--mono);
+       font-size: 0.7rem;
+       color: var(--muted);
+     }
+​
+     /* Format Marquee / Strip */
+     .format-strip {
+       border-top: 1px solid var(--border);
+       border-bottom: 1px solid var(--border);
+       background: rgba(255, 255, 255, 0.018);
+       padding: 18px 0;
+     }
+​
+     .formats {
+       display: flex;
+       flex-wrap: wrap;
+       justify-content: center;
+       gap: 10px;
+     }
+​
+     .chip {
+       font-family: var(--mono);
+       font-size: 0.78rem;
+       font-weight: 600;
+       padding: 6px 12px;
+       border-radius: 999px;
+       background: rgba(255, 255, 255, 0.04);
+       border: 1px solid var(--border);
+       color: #d6dde8;
+     }
+​
+     /* Sections */
+     section.block {
+       padding: 84px 0;
+     }
+​
+     .section-head {
+       max-width: 660px;
+       margin-bottom: 42px;
+     }
+​
+     .section-kicker {
+       font-family: var(--mono);
+       font-size: 0.76rem;
+       font-weight: 700;
+       letter-spacing: 0.12em;
+       text-transform: uppercase;
+       color: var(--cyan);
+       margin-bottom: 10px;
+     }
+​
+     h2 {
+       font-size: clamp(1.8rem, 3.4vw, 2.55rem);
+       line-height: 1.12;
+       letter-spacing: -0.03em;
+       margin-bottom: 12px;
+     }
+​
+     .section-head p {
+       color: var(--muted);
+       font-size: 1rem;
+     }
+​
+     /* Interactive EQ Preview Card */
+     .eq-panel {
+       background: var(--card);
+       border: 1px solid var(--border);
+       border-radius: var(--radius);
+       padding: 22px;
+       margin-bottom: 24px;
+     }
+​
+     .eq-toolbar {
+       display: flex;
+       flex-wrap: wrap;
+       align-items: center;
+       justify-content: space-between;
+       gap: 12px;
+       margin-bottom: 16px;
+     }
+​
+     .eq-presets {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 8px;
+     }
+​
+     .preset-btn {
+       background: rgba(255, 255, 255, 0.04);
+       border: 1px solid var(--border);
+       color: var(--muted);
+       font-size: 0.8rem;
+       font-weight: 600;
+       padding: 6px 13px;
+       border-radius: 999px;
+       cursor: pointer;
+       transition: all 0.16s ease;
+     }
+     .preset-btn.active, .preset-btn:hover {
+       background: rgba(245, 166, 35, 0.15);
+       border-color: rgba(245, 166, 35, 0.45);
+       color: var(--amber);
+     }
+​
+     #eqCanvas {
+       width: 100%;
+       height: 170px;
+       display: block;
+       border-radius: 14px;
+       background: rgba(0, 0, 0, 0.28);
+       border: 1px solid rgba(255, 255, 255, 0.06);
+     }
+​
+     /* Feature Grid */
+     .grid-2 {
+       display: grid;
+       grid-template-columns: repeat(2, minmax(0, 1fr));
+       gap: 20px;
+     }
+​
+     .grid-4 {
+       display: grid;
+       grid-template-columns: repeat(4, minmax(0, 1fr));
+       gap: 18px;
+     }
+​
+     .card {
+       background: var(--card);
+       border: 1px solid var(--border);
+       border-radius: var(--radius);
+       padding: 24px;
+       transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+     }
+​
+     .card:hover {
+       background: var(--card-hover);
+       border-color: var(--border-strong);
+       transform: translateY(-2px);
+     }
+​
+     .card-icon {
+       width: 42px;
+       height: 42px;
+       border-radius: 12px;
+       display: grid;
+       place-items: center;
+       margin-bottom: 16px;
+       background: rgba(56, 189, 248, 0.12);
+       border: 1px solid rgba(56, 189, 248, 0.25);
+       color: var(--cyan);
+     }
+​
+     .card-icon.amber {
+       background: rgba(245, 166, 35, 0.12);
+       border-color: rgba(245, 166, 35, 0.28);
+       color: var(--amber);
+     }
+​
+     .card-icon.emerald {
+       background: rgba(52, 211, 153, 0.12);
+       border-color: rgba(52, 211, 153, 0.28);
+       color: var(--emerald);
+     }
+​
+     .card-icon.violet {
+       background: rgba(167, 139, 250, 0.12);
+       border-color: rgba(167, 139, 250, 0.28);
+       color: var(--violet);
+     }
+​
+     .card h3 {
+       font-size: 1.08rem;
+       margin-bottom: 8px;
+       letter-spacing: -0.015em;
+     }
+​
+     .card p {
+       color: var(--muted);
+       font-size: 0.92rem;
+     }
+​
+     .spec-tag {
+       display: inline-block;
+       margin-top: 14px;
+       font-family: var(--mono);
+       font-size: 0.74rem;
+       color: #cbd5e1;
+       padding: 4px 10px;
+       border-radius: 8px;
+       background: rgba(255, 255, 255, 0.05);
+       border: 1px solid rgba(255, 255, 255, 0.08);
+     }
+​
+     /* Skins Showcase */
+     .skin-card {
+       background: var(--card);
+       border: 1px solid var(--border);
+       border-radius: var(--radius);
+       padding: 20px;
+       display: flex;
+       flex-direction: column;
+       gap: 14px;
+     }
+​
+     .skin-preview {
+       height: 146px;
+       border-radius: 14px;
+       border: 1px solid rgba(255, 255, 255, 0.08);
+       display: grid;
+       place-items: center;
+       position: relative;
+       overflow: hidden;
+     }
+​
+     .vinyl-disc {
+       width: 102px;
+       height: 102px;
+       border-radius: 50%;
+       background:
+         radial-gradient(circle at center, #f5a623 0 15px, #12151f 16px 18px, transparent 19px),
+         repeating-radial-gradient(circle at center, #141c2f 0 2px, #0b101d 2px 5px);
+       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+       animation: spin 10s linear infinite;
+     }
+     @keyframes spin { to { transform: rotate(360deg); } }
+​
+     .cassette-body {
+       width: 146px;
+       height: 92px;
+       border-radius: 12px;
+       background: linear-gradient(155deg, #e86a17, #b9440a);
+       border: 1px solid rgba(255, 255, 255, 0.25);
+       padding: 10px;
+       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+       display: flex;
+       flex-direction: column;
+       justify-content: space-between;
+     }
+     .cassette-top {
+       display: flex;
+       justify-content: space-between;
+       font-size: 0.62rem;
+       font-weight: 800;
+       letter-spacing: 0.1em;
+       color: rgba(255, 255, 255, 0.92);
+     }
+     .cassette-win {
+       height: 44px;
+       border-radius: 7px;
+       background: #141519;
+       border: 1px solid rgba(255, 255, 255, 0.16);
+       display: flex;
+       align-items: center;
+       justify-content: space-around;
+       padding: 0 14px;
+     }
+     .reel {
+       width: 24px;
+       height: 24px;
+       border-radius: 50%;
+       border: 3px dashed rgba(255, 255, 255, 0.78);
+       animation: spin 4.5s linear infinite reverse;
+     }
+​
+     .valve-row {
+       display: flex;
+       align-items: flex-end;
+       gap: 14px;
+     }
+     .tube {
+       width: 28px;
+       height: 68px;
+       border-radius: 14px 14px 4px 4px;
+       background: linear-gradient(180deg, rgba(255, 224, 150, 0.22), rgba(255, 130, 30, 0.16));
+       border: 1px solid rgba(255, 200, 120, 0.35);
+       position: relative;
+       box-shadow: 0 0 26px rgba(245, 145, 35, 0.35);
+     }
+     .tube::after {
+       content: "";
+       position: absolute;
+       left: 50%;
+       bottom: 12px;
+       transform: translateX(-50%);
+       width: 8px;
+       height: 36px;
+       border-radius: 4px;
+       background: linear-gradient(180deg, #fff1c2, #ff8c1a);
+       box-shadow: 0 0 14px #ff9a2e;
+       animation: glow 2.4s ease-in-out infinite alternate;
+     }
+     @keyframes glow {
+       from { opacity: 0.78; }
+       to { opacity: 1; }
+     }
+​
+     .bars {
+       display: flex;
+       align-items: flex-end;
+       gap: 4px;
+       height: 76px;
+     }
+     .bars i {
+       display: block;
+       width: 6px;
+       border-radius: 4px;
+       background: linear-gradient(180deg, #38bdf8, #818cf8);
+       animation: eqbar 1.2s ease-in-out infinite alternate;
+     }
+     @keyframes eqbar {
+       from { transform: scaleY(0.28); transform-origin: bottom; }
+       to { transform: scaleY(1); transform-origin: bottom; }
+     }
+​
+     .skin-card h3 { font-size: 1rem; }
+     .skin-card p { font-size: 0.86rem; color: var(--muted); }
+​
+     /* Privacy & Support */
+     .legal-box {
+       background: var(--card);
+       border: 1px solid var(--border);
+       border-radius: var(--radius);
+       padding: 28px;
+     }
+​
+     .legal-box h3 {
+       font-size: 1.05rem;
+       margin: 18px 0 6px;
+     }
+     .legal-box h3:first-child { margin-top: 0; }
+     .legal-box p, .legal-box li {
+       color: var(--muted);
+       font-size: 0.93rem;
+     }
+     .legal-box ul {
+       margin: 8px 0 0 18px;
+       display: grid;
+       gap: 6px;
+     }
+​
+     .faq-list {
+       display: grid;
+       gap: 12px;
+     }
+​
+     details {
+       background: var(--card);
+       border: 1px solid var(--border);
+       border-radius: 16px;
+       padding: 16px 20px;
+     }
+​
+     summary {
+       font-weight: 600;
+       cursor: pointer;
+       list-style: none;
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+       gap: 12px;
+     }
+     summary::-webkit-details-marker { display: none; }
+     summary::after {
+       content: "+";
+       font-family: var(--mono);
+       color: var(--amber);
+       font-size: 1.15rem;
+     }
+     details[open] summary::after { content: "−"; }
+     details p {
+       margin-top: 10px;
+       color: var(--muted);
+       font-size: 0.92rem;
+     }
+​
+     /* Footer */
+     footer {
+       border-top: 1px solid var(--border);
+       padding: 36px 0 48px;
+       color: var(--dim);
+       font-size: 0.86rem;
+     }
+​
+     .footer-inner {
+       display: flex;
+       flex-wrap: wrap;
+       align-items: center;
+       justify-content: space-between;
+       gap: 16px;
+     }
+​
+     .footer-links {
+       display: flex;
+       gap: 20px;
+       flex-wrap: wrap;
+     }
+     .footer-links a:hover { color: var(--text); }
+​
+     @media (max-width: 920px) {
+       .hero-grid, .grid-2 { grid-template-columns: 1fr; }
+       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+       .nav-links { display: none; }
+       .hero { padding-top: 44px; }
+     }
+​
+     @media (max-width: 560px) {
+       .grid-4 { grid-template-columns: 1fr; }
+       .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+     }
+​
+     @media (prefers-reduced-motion: reduce) {
+       .vinyl-disc, .reel, .tube::after, .bars i, .pulse-dot { animation: none; }
+     }
+   </style>
+ </head>
+ <body>
+​
+   <header>
+     <div class="container nav">
+       <a href="#" class="brand">
+         <span class="brand-mark" aria-hidden="true">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+             <path d="M4 18V6h3.2L12 12.6 16.8 6H20v12h-3v-7.2L12 17.2 7 10.8V18H4z" fill="#f5a623"/>
+           </svg>
+         </span>
+         <span>MusikHa</span>
+       </a>
+​
+       <nav class="nav-links" aria-label="Primary">
+         <a href="#dsp">Studio DSP</a>
+         <a href="#features">Features</a>
+         <a href="#skins">Player Skins</a>
+         <a href="#privacy">Privacy</a>
+         <a href="#support">Support</a>
+       </nav>
+​
+       <a href="#download" class="btn btn-primary">Get for iOS</a>
+     </div>
+   </header>
+​
+   <main>
+     <!-- Hero -->
+     <section class="hero" id="download">
+       <div class="container hero-grid">
+         <div>
+           <div class="eyebrow">
+             <span class="pulse-dot"></span>
+             Native iOS · Core Audio + C++17 DSP
+           </div>
+           <h1>Control the sound <span class="gradient-text">the way you want it.</span></h1>
+           <p class="hero-copy">
+             MusikHa is a hi-res local music player and mastering-grade DSP engine engineered for iPhone and iPad.
+             Play FLAC, ALAC, WAV, and 1-bit DSD through a real-time 64-bit signal chain with live stage-by-stage telemetry.
+           </p>
+​
+           <div class="hero-actions">
+             <a href="#support" class="btn btn-primary">
+               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.97 1.08.08 2.16-.54 2.83-1.35z"/>
+               </svg>
+               Download on App Store
+             </a>
+             <a href="#dsp" class="btn btn-ghost">Explore the DSP Engine</a>
+           </div>
+​
+           <div class="hero-stats">
+             <div class="stat">
+               <strong>64-Bit SVF</strong>
+               <span>2× Oversampled EQ</span>
+             </div>
+             <div class="stat">
+               <strong>0.0000%</strong>
+               <span>True-Peak Limiter THD</span>
+             </div>
+             <div class="stat">
+               <strong>DSD512</strong>
+               <span>Blackman-Sinc FIR</span>
+             </div>
+           </div>
+         </div>
+​
+         <!-- Live Interactive Signal Chain Mockup -->
+         <div class="pipeline-card" aria-label="Interactive Audio Output and Fidelity Preview">
+           <div class="pipeline-top">
+             <span class="pipeline-title">Audio Output &amp; Fidelity</span>
+             <div class="route-tabs" role="tablist">
+               <button class="route-tab active" data-route="dac" role="tab" aria-selected="true">USB DAC</button>
+               <button class="route-tab" data-route="headphones" role="tab" aria-selected="false">Headphones</button>
+               <button class="route-tab" data-route="bt" role="tab" aria-selected="false">Bluetooth</button>
+             </div>
+           </div>
+​
+           <div class="fidelity-row">
+             <div class="gauge-wrap">
+               <svg viewBox="0 0 80 80" width="78" height="78">
+                 <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="150.8 201.1" transform="rotate(135 40 40)"/>
+                 <circle id="gaugeGlow" cx="40" cy="40" r="32" fill="none" stroke="#34d399" stroke-opacity="0.2" stroke-width="12" stroke-linecap="round" stroke-dasharray="150.8 201.1" transform="rotate(135 40 40)"/>
+                 <circle id="gaugeArc" cx="40" cy="40" r="32" fill="none" stroke="#34d399" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="150.8 201.1" transform="rotate(135 40 40)"/>
+               </svg>
+               <div class="gauge-text">
+                 <span class="gauge-num" id="gaugeScore" style="color:#34d399;">100</span>
+                 <span class="gauge-sub">/ 100</span>
+               </div>
+             </div>
+             <div class="fidelity-meta">
+               <h3 id="fidelityGrade">Bit-Exact Core Audio</h3>
+               <p id="fidelityDetail">Rate-matched UAC PCM · DSP bypassed · iOS volume 100%</p>
+               <span class="fidelity-pill" id="fidelityRoute" style="color:#34d399;">USB DAC · 192 kHz</span>
+             </div>
+           </div>
+​
+           <div class="signal-box">
+             <div class="signal-head">
+               <span class="pipeline-title">Live Signal Chain</span>
+               <span class="signal-badge" id="dspBadge">BIT-EXACT BYPASS</span>
+             </div>
+             <div class="signal-stages" id="signalStages">
+               <canvas id="signalCanvas"></canvas>
+​
+               <div class="stage-row" data-stage="0">
+                 <div class="stage-node">
+                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                 </div>
+                 <div class="stage-text">
+                   <strong id="st0Title">Source · FLAC Lossless</strong>
+                   <span id="st0Detail">192.0 kHz · 24-bit · Stereo Container</span>
+                 </div>
+               </div>
+​
+               <div class="stage-row" data-stage="1">
+                 <div class="stage-node">
+                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+                 </div>
+                 <div class="stage-text">
+                   <strong id="st1Title">AudioToolbox Decoder</strong>
+                   <span id="st1Detail">192.0 kHz · 32-bit Float · Mastering SRC Ready</span>
+                 </div>
+               </div>
+​
+               <div class="stage-row" data-stage="2">
+                 <div class="stage-node">
+                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16M4 6h16M4 18h16"/></svg>
+                 </div>
+                 <div class="stage-text">
+                   <strong id="st2Title">Lock-Free Dual-Deck Ring</strong>
+                   <span id="st2Detail">192.0 kHz · 32-bit Float · Gapless SPSC</span>
+                 </div>
+               </div>
+​
+               <div class="stage-row" data-stage="3">
+                 <div class="stage-node">
+                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12h3l2-6 4 12 3-8 2 4 2-2h4"/></svg>
+                 </div>
+                 <div class="stage-text">
+                   <strong id="st3Title">DSP (Bit-Exact Pass-Through)</strong>
+                   <span id="st3Detail">Zero-latency bypass · 0.0e+00 sample error</span>
+                 </div>
+               </div>
+​
+               <div class="stage-row" data-stage="4">
+                 <div class="stage-node">
+                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                 </div>
+                 <div class="stage-text">
+                   <strong id="st4Title">Core Audio RemoteIO Output</strong>
+                   <span id="st4Detail">192.0 kHz · 32-bit Float · 2048 fr (10.7 ms)</span>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </div>
+     </section>
+​
+     <!-- Supported Formats Strip -->
+     <div class="format-strip">
+       <div class="container formats">
+         <span class="chip">FLAC</span>
+         <span class="chip">ALAC</span>
+         <span class="chip">WAV</span>
+         <span class="chip">AIFF</span>
+         <span class="chip">DSD64–512 (.dsf / .dff)</span>
+         <span class="chip">MP3 / M4A / CAF</span>
+         <span class="chip">.CUE Album Sheets</span>
+         <span class="chip">Synced .LRC Lyrics</span>
+         <span class="chip">USB-C DAC Ready</span>
+       </div>
+     </div>
+​
+     <!-- Studio DSP Engine -->
+     <section class="block" id="dsp">
+       <div class="container">
+         <div class="section-head">
+           <div class="section-kicker">C++17 Real-Time Audio Core</div>
+           <h2>Studio-grade DSP without real-time compromises.</h2>
+           <p>
+             Pure-C Core Audio RemoteIO render callbacks with zero locks, zero heap allocations, and lock-free atomic parameter updates—paired with mastering-grade filters and true-peak protection.
+           </p>
+         </div>
+​
+         <div class="eq-panel">
+           <div class="eq-toolbar">
+             <div>
+               <strong style="font-size:0.95rem;">12-Band 64-Bit SVF Parametric Equalizer</strong>
+               <span style="display:block;font-size:0.78rem;color:var(--muted);">Order-17 2× polyphase oversampling at ≤48 kHz eliminates high-frequency cramping</span>
+             </div>
+             <div class="eq-presets" id="eqPresets">
+               <button class="preset-btn active" data-preset="harman">Harman Target</button>
+               <button class="preset-btn" data-preset="vinyl">Warm Vinyl</button>
+               <button class="preset-btn" data-preset="vocal">Vocal Clarity</button>
+               <button class="preset-btn" data-preset="bass">Bass Boost</button>
+               <button class="preset-btn" data-preset="flat">Flat (Bypass)</button>
+             </div>
+           </div>
+           <canvas id="eqCanvas" width="1060" height="170"></canvas>
+         </div>
+​
+         <div class="grid-2">
+           <article class="card">
+             <div class="card-icon amber">
+               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg>
+             </div>
+             <h3>64-Bit SVF EQ &amp; 2D Tone Pad</h3>
+             <p>15-slot trapezoidal State-Variable Filters running in 64-bit IEEE-754 precision with click-free 64-frame parameter gliding, auto-preamp headroom protection, and zero-latency flat bypass.</p>
+             <span class="spec-tag">-103 dB stopband · flat to 20.07 kHz</span>
+           </article>
+​
+           <article class="card">
+             <div class="card-icon">
+               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+             </div>
+             <h3>3 ms Lookahead True-Peak Limiter</h3>
+             <p>4× oversampled Blackman-sinc inter-sample peak detection with an O(1) sliding-window lookahead and dual-stage adaptive release. Automatically applies -0.3 dBTP wired and -1.0 dBTP on Bluetooth.</p>
+             <span class="spec-tag">0.0000% steady-state THD</span>
+           </article>
+​
+           <article class="card">
+             <div class="card-icon violet">
+               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+             </div>
+             <h3>BS2B Crossfeed &amp; Auto Headphone Detection</h3>
+             <p>Natural 0.26 ms acoustic head-shadow crossfeed (700 Hz LPF) paired with a 140 Hz bass-mono stereo stage. Automatically activates on headphones and bypasses when connected to speakers.</p>
+             <span class="spec-tag">Off · Auto (Headphones) · Always On</span>
+           </article>
+​
+           <article class="card">
+             <div class="card-icon emerald">
+               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+             </div>
+             <h3>Unified -14 LUFS Loudness Matching</h3>
+             <p>Combines ReplayGain Track, Album, and Smart metadata with real-time ITU-R BS.1770-4 K-weighted Auto-LUFS leveling for untagged tracks—keeping every song at a consistent, comfortable level.</p>
+             <span class="spec-tag">ITU-R BS.1770-4 · ReplayGain Smart</span>
+           </article>
+         </div>
+       </div>
+     </section>
+​
+     <!-- Local Library & Hardware Features -->
+     <section class="block" id="features" style="padding-top:20px;">
+       <div class="container">
+         <div class="section-head">
+           <div class="section-kicker">Audiophile Library &amp; Hardware</div>
+           <h2>Built for serious local music collections.</h2>
+           <p>Organize, tag, and play your own library directly from On My iPhone, iCloud Drive, Finder File Sharing, or linked USB storage.</p>
+         </div>
+​
+         <div class="grid-4">
+           <div class="card">
+             <h3>Sample-Exact Gapless</h3>
+             <p>Dual-deck lock-free ring buffers preload the next track for seamless live albums and continuous mixes.</p>
+           </div>
+           <div class="card">
+             <h3>Per-DAC Memory</h3>
+             <p>Remembers sample-rate matching, Bit-Exact DSP bypass, lead-in silence, and safe software volume per USB DAC or headphone.</p>
+           </div>
+           <div class="card">
+             <h3>Tag Editor &amp; CUE</h3>
+             <p>Edit MP3 (ID3v2.4) and FLAC Vorbis metadata directly, split single-file albums via .cue sheets, and display synced .lrc lyrics.</p>
+           </div>
+           <div class="card">
+             <h3>Playback-Only Privacy</h3>
+             <p>Never requests microphone access—keeping Bluetooth locked in high-fidelity A2DP instead of hands-free voice mode.</p>
+           </div>
+         </div>
+       </div>
+     </section>
+​
+     <!-- Skins -->
+     <section class="block" id="skins" style="padding-top:20px;">
+       <div class="container">
+         <div class="section-head">
+           <div class="section-kicker">Tactile Now Playing</div>
+           <h2>Analog soul, modern iOS craft.</h2>
+           <p>Switch instantly between four handcrafted Now Playing skins with adaptive artwork palettes, AMOLED Black mode, and smooth 60 Hz physics.</p>
+         </div>
+​
+         <div class="grid-4">
+           <div class="skin-card">
+             <div class="skin-preview" style="background:radial-gradient(circle at 50% 40%, #17243f, #090b10);">
+               <div class="vinyl-disc"></div>
+             </div>
+             <h3>Vinyl Turntable</h3>
+             <p>Classic Black, Midnight Blue, Translucent Amber, and Crimson Wax discs with tactile scrubbing.</p>
+           </div>
+​
+           <div class="skin-card">
+             <div class="skin-preview" style="background:radial-gradient(circle at 50% 45%, #2b160c, #0a0b0e);">
+               <div class="cassette-body">
+                 <div class="cassette-top"><span>MUSIKHA</span><span>CASSETTE</span></div>
+                 <div class="cassette-win">
+                   <span class="reel"></span>
+                   <span class="reel"></span>
+                 </div>
+               </div>
+             </div>
+             <h3>Retro Cassette Deck</h3>
+             <p>3D hinged faceplate animation with constant-linear-velocity dual-reel physics on every track change.</p>
+           </div>
+​
+           <div class="skin-card">
+             <div class="skin-preview" style="background:radial-gradient(circle at 50% 55%, #321d0c, #0a0b0e);">
+               <div class="valve-row">
+                 <div class="tube" style="height:52px;"></div>
+                 <div class="tube"></div>
+                 <div class="tube"></div>
+                 <div class="tube" style="height:52px;"></div>
+               </div>
+             </div>
+             <h3>Class-A Valve Amp</h3>
+             <p>Warm vacuum-tube glow synchronized to live playback energy with studio VU telemetry.</p>
+           </div>
+​
+           <div class="skin-card">
+             <div class="skin-preview" style="background:radial-gradient(circle at 50% 50%, #131c2e, #090b10);">
+               <div class="bars" aria-hidden="true">
+                 <i style="height:44%;animation-delay:0.0s"></i>
+                 <i style="height:78%;animation-delay:0.15s"></i>
+                 <i style="height:60%;animation-delay:0.3s"></i>
+                 <i style="height:95%;animation-delay:0.45s"></i>
+                 <i style="height:52%;animation-delay:0.6s"></i>
+                 <i style="height:84%;animation-delay:0.2s"></i>
+                 <i style="height:68%;animation-delay:0.5s"></i>
+                 <i style="height:90%;animation-delay:0.35s"></i>
+                 <i style="height:48%;animation-delay:0.1s"></i>
+                 <i style="height:72%;animation-delay:0.4s"></i>
+               </div>
+             </div>
+             <h3>Poster &amp; Spectrum</h3>
+             <p>Full-bleed artwork framed by a real-time 24-band FFT spectrum visualizer.</p>
+           </div>
+         </div>
+       </div>
+     </section>
+​
+     <!-- Privacy Policy (App Store Ready) -->
+     <section class="block" id="privacy" style="padding-top:20px;">
+       <div class="container">
+         <div class="section-head">
+           <div class="section-kicker">Privacy Policy</div>
+           <h2>Your music stays on your device.</h2>
+           <p>Effective Date: December 2026 · Applies to MusikHa for iOS and iPadOS.</p>
+         </div>
+​
+         <div class="legal-box">
+           <h3>1. Data We Do Not Collect</h3>
+           <p>MusikHa is designed as a privacy-first local audio player. We do not collect, sell, rent, or transmit your personal information, listening history, audio files, or device identifiers to any analytics, advertising, or tracking network.</p>
+​
+           <h3>2. Local Files &amp; On-Device Storage</h3>
+           <ul>
+             <li><strong>Audio Library &amp; Folder Bookmarks:</strong> Files imported into MusikHa or linked via Apple's document picker (Files, iCloud Drive, or USB storage) are accessed strictly on-device using iOS security-scoped bookmarks.</li>
+             <li><strong>Preferences &amp; Profiles:</strong> EQ presets, appearance preferences, and per-DAC audio profiles are stored locally in iOS <code>UserDefaults</code> and SwiftData on your device.</li>
+             <li><strong>Zero Microphone Access:</strong> MusikHa uses a playback-only audio session (<code>.playback</code>) and never requests microphone permissions or records audio.</li>
+           </ul>
+​
+           <h3>3. Tracking &amp; Third-Party SDKs</h3>
+           <p>MusikHa contains no third-party advertising SDKs, no cross-app tracking, and declares <code>NSPrivacyTracking = false</code> in its Apple Privacy Manifest.</p>
+​
+           <h3>4. Contact</h3>
+           <p>If you have questions about this Privacy Policy, email <a href="mailto:support@musikha.app" style="color:var(--amber);text-decoration:underline;">support@musikha.app</a>.</p>
+         </div>
+       </div>
+     </section>
+​
+     <!-- Support & FAQ (App Store Ready) -->
+     <section class="block" id="support" style="padding-top:20px;">
+       <div class="container">
+         <div class="section-head">
+           <div class="section-kicker">Support &amp; FAQ</div>
+           <h2>Need help with MusikHa?</h2>
+           <p>Quick answers for importing music, configuring USB DACs, and getting the best sound from your headphones or speakers.</p>
+         </div>
+​
+         <div class="faq-list">
+           <details open>
+             <summary>How do I add my music files to MusikHa?</summary>
+             <p>You can copy audio files into <strong>Files → On My iPhone → MusikHa</strong>, transfer via Finder File Sharing on Mac, or open <strong>Settings → Link Local / iCloud / USB Folder</strong> to scan any folder directly without duplicating files.</p>
+           </details>
+           <details>
+             <summary>How do I get Bit-Exact output on a USB-C DAC?</summary>
+             <p>Connect your USB-C DAC, open <strong>Audio Output &amp; Fidelity</strong>, ensure <strong>Direct Bit-Exact Bypass</strong> and <strong>Match Source Sample Rate</strong> are enabled for your DAC profile, and set iOS system volume to 100% (controlling final volume on your DAC/amp).</p>
+           </details>
+           <details>
+             <summary>Should I leave Spatial Audio &amp; Crossfeed on for speakers?</summary>
+             <p>Set Spatial Audio &amp; Crossfeed to <strong>Auto (Headphones)</strong>. MusikHa automatically enables BS2B crossfeed for headphones and earbuds and bypasses it when connected to external speakers, AirPlay, or CarPlay.</p>
+           </details>
+           <details>
+             <summary>How can I contact support or report an issue?</summary>
+             <p>Open <strong>Settings → Export Audio Diagnostic Log</strong> inside MusikHa to capture route and engine details, and email us at <a href="mailto:support@musikha.app" style="color:var(--amber);text-decoration:underline;">support@musikha.app</a>.</p>
+           </details>
+         </div>
+       </div>
+     </section>
+   </main>
+​
+   <footer>
+     <div class="container footer-inner">
+       <div>© 2026 MusikHa. Built natively with SwiftUI, Core Audio &amp; C++17.</div>
+       <div class="footer-links">
+         <a href="#dsp">DSP Engine</a>
+         <a href="#features">Features</a>
+         <a href="#skins">Skins</a>
+         <a href="#privacy">Privacy Policy</a>
+         <a href="#support">Support</a>
+       </div>
+     </div>
+   </footer>
+​
+   <script>
+     // 1. Interactive Route Switcher for Hero Signal Chain Preview
+     const routeConfigs = {
+       dac: {
+         score: 100,
+         color: "#34d399",
+         grade: "Bit-Exact Core Audio",
+         detail: "Rate-matched UAC PCM · DSP bypassed · iOS volume 100%",
+         pill: "USB DAC · 192 kHz",
+         badge: "BIT-EXACT BYPASS",
+         badgeBg: "rgba(52, 211, 153, 0.16)",
+         stages: [
+           ["Source · FLAC Lossless", "192.0 kHz · 24-bit · Stereo Container"],
+           ["AudioToolbox Decoder", "192.0 kHz · 32-bit Float · Native Rate"],
+           ["Lock-Free Dual-Deck Ring", "192.0 kHz · 32-bit Float · Gapless SPSC"],
+           ["DSP (Bit-Exact Pass-Through)", "Zero-latency bypass · 0.0e+00 sample error"],
+           ["Core Audio RemoteIO Output", "192.0 kHz · 32-bit Float · 2048 fr (10.7 ms)"]
+         ]
+       },
+       headphones: {
+         score: 80,
+         color: "#38bdf8",
+         grade: "Studio DSP",
+         detail: "Active DSP: 12-Band EQ, BS2B Crossfeed, -14 LUFS",
+         pill: "Wired Headphones · 48 kHz",
+         badge: "64-BIT SVF (2× OS)",
+         badgeBg: "rgba(56, 189, 248, 0.16)",
+         stages: [
+           ["Source · ALAC Lossless", "44.1 kHz · 24-bit · Stereo Container"],
+           ["AudioToolbox Decoder", "48.0 kHz · 32-bit Float · Mastering SRC"],
+           ["Lock-Free Dual-Deck Ring", "48.0 kHz · 32-bit Float · Gapless SPSC"],
+           ["64-bit SVF (2× OS) + TP Limiter", "BS2B 0.26 ms · -0.3 dBTP · -14 LUFS"],
+           ["Core Audio RemoteIO Output", "48.0 kHz · 32-bit Float · 512 fr (10.7 ms)"]
+         ]
+       },
+       bt: {
+         score: 76,
+         color: "#38bdf8",
+         grade: "Studio DSP · Bluetooth",
+         detail: "Auto-bypassed crossfeed on speaker · -1.0 dBTP BT ceiling",
+         pill: "Bluetooth Audio · 44.1 kHz",
+         badge: "BT -1.0 dBTP SAFE",
+         badgeBg: "rgba(245, 166, 35, 0.16)",
+         stages: [
+           ["Source · FLAC Lossless", "44.1 kHz · 16-bit · Stereo Container"],
+           ["AudioToolbox Decoder", "44.1 kHz · 32-bit Float · Rate Matched"],
+           ["Lock-Free Dual-Deck Ring", "44.1 kHz · 32-bit Float · Gapless SPSC"],
+           ["64-bit SVF (2× OS) + TP Limiter", "12-Band EQ · -1.0 dBTP · BS.1770 Auto-LUFS"],
+           ["Core Audio RemoteIO Output", "44.1 kHz · 32-bit Float · 512 fr (11.6 ms)"]
+         ]
+       }
+     };
+​
+     const gaugeArc = document.getElementById("gaugeArc");
+     const gaugeGlow = document.getElementById("gaugeGlow");
+     const gaugeScore = document.getElementById("gaugeScore");
+     const fidelityGrade = document.getElementById("fidelityGrade");
+     const fidelityDetail = document.getElementById("fidelityDetail");
+     const fidelityRoute = document.getElementById("fidelityRoute");
+     const dspBadge = document.getElementById("dspBadge");
+     const MAX_ARC = 150.8;
+​
+     function applyRoute(key) {
+       const cfg = routeConfigs[key];
+       const dash = (cfg.score / 100) * MAX_ARC;
+       gaugeArc.setAttribute("stroke", cfg.color);
+       gaugeArc.setAttribute("stroke-dasharray", `${dash} 201.1`);
+       gaugeGlow.setAttribute("stroke", cfg.color);
+       gaugeGlow.setAttribute("stroke-dasharray", `${dash} 201.1`);
+       gaugeScore.textContent = cfg.score;
+       gaugeScore.style.color = cfg.color;
+       fidelityGrade.textContent = cfg.grade;
+       fidelityDetail.textContent = cfg.detail;
+       fidelityRoute.textContent = cfg.pill;
+       fidelityRoute.style.color = cfg.color;
+       dspBadge.textContent = cfg.badge;
+       dspBadge.style.background = cfg.badgeBg;
+       dspBadge.style.color = cfg.color;
+       cfg.stages.forEach((s, i) => {
+         document.getElementById(`st${i}Title`).textContent = s[0];
+         document.getElementById(`st${i}Detail`).textContent = s[1];
+       });
+     }
+​
+     document.querySelectorAll(".route-tab").forEach((btn) => {
+       btn.addEventListener("click", () => {
+         document.querySelectorAll(".route-tab").forEach((b) => {
+           b.classList.remove("active");
+           b.setAttribute("aria-selected", "false");
+         });
+         btn.classList.add("active");
+         btn.setAttribute("aria-selected", "true");
+         applyRoute(btn.dataset.route);
+       });
+     });
+​
+     // 2. Live 60 FPS Signal Chain Travelling Photon Pulse (matches MusikHa iOS Canvas)
+     const signalContainer = document.getElementById("signalStages");
+     const signalCanvas = document.getElementById("signalCanvas");
+     const sCtx = signalCanvas.getContext("2d");
+     const stageRows = Array.from(signalContainer.querySelectorAll(".stage-row"));
+     const stageNodes = stageRows.map((r) => r.querySelector(".stage-node"));
+     const stageTitles = stageRows.map((r) => r.querySelector("strong"));
+     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+     const cycleMs = 2400;
+     const nodeRadius = 11.5;
+     const interactionRadius = 26;
+     const startTs = performance.now();
+​
+     function calcActivation(index, progress, centers) {
+       if (centers.length < 2) return 0;
+       const y0 = centers[0].y;
+       const yLast = centers[centers.length - 1].y;
+       const totalH = yLast - y0;
+       if (totalH <= 0) return 0;
+       const yPulse = progress <= 0.85 ? y0 + Math.min(1, progress / 0.85) * totalH : yLast;
+       const dy = Math.abs(yPulse - centers[index].y);
+       if (dy > interactionRadius) return 0;
+       const p = 1 - dy / interactionRadius;
+       const raw = 0.5 - 0.5 * Math.cos(p * Math.PI);
+       const absorb = (index === centers.length - 1 && progress > 0.85)
+         ? (progress >= 0.95 ? 0 : 1 - (progress - 0.85) / 0.10)
+         : 1;
+       return Math.max(0, Math.min(1, raw * absorb));
+     }
+​
+     function drawSignal(now) {
+       const rect = signalContainer.getBoundingClientRect();
+       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+       if (signalCanvas.width !== Math.round(rect.width * dpr) || signalCanvas.height !== Math.round(rect.height * dpr)) {
+         signalCanvas.width = Math.round(rect.width * dpr);
+         signalCanvas.height = Math.round(rect.height * dpr);
+       }
+       sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+       sCtx.clearRect(0, 0, rect.width, rect.height);
+​
+       const centers = stageNodes.map((el) => {
+         const r = el.getBoundingClientRect();
+         return { x: r.left - rect.left + r.width / 2, y: r.top - rect.top + r.height / 2 };
+       });
+​
+       const progress = reducedMotion ? 0 : ((now - startTs) % cycleMs) / cycleMs;
+       const xCenter = centers[0].x;
+       const y0 = centers[0].y;
+       const yLast = centers[centers.length - 1].y;
+       const totalH = yLast - y0;
+​
+       // Static bus segments
+       for (let i = 0; i < centers.length - 1; i++) {
+         const yStart = centers[i].y + nodeRadius;
+         const yEnd = centers[i + 1].y - nodeRadius;
+         if (yEnd <= yStart) continue;
+         sCtx.strokeStyle = "rgba(255,255,255,0.24)";
+         sCtx.lineWidth = 2;
+         sCtx.beginPath();
+         sCtx.moveTo(xCenter, yStart);
+         sCtx.lineTo(xCenter, yEnd);
+         sCtx.stroke();
+       }
+​
+       // Travelling pulse beam + micro-photon
+       if (!reducedMotion && progress <= 0.95 && totalH > 0) {
+         const vis = progress <= 0.85 ? 1 : Math.max(0, 1 - (progress - 0.85) / 0.10);
+         const yPulse = y0 + Math.min(1, progress / 0.85) * totalH;
+         const tail = 38;
+         const lead = 8;
+​
+         for (let i = 0; i < centers.length - 1; i++) {
+           const yStart = centers[i].y + nodeRadius;
+           const yEnd = centers[i + 1].y - nodeRadius;
+           const pStart = Math.max(yStart, yPulse - tail);
+           const pEnd = Math.min(yEnd, yPulse + lead);
+           if (pEnd <= pStart) continue;
+​
+           const halo = sCtx.createLinearGradient(xCenter, yPulse - tail, xCenter, yPulse + lead);
+           halo.addColorStop(0, "rgba(255,255,255,0)");
+           halo.addColorStop(0.6, `rgba(255,255,255,${0.16 * vis})`);
+           halo.addColorStop(0.88, `rgba(255,255,255,${0.32 * vis})`);
+           halo.addColorStop(1, "rgba(255,255,255,0)");
+           sCtx.strokeStyle = halo;
+           sCtx.lineWidth = 6;
+           sCtx.beginPath();
+           sCtx.moveTo(xCenter, pStart);
+           sCtx.lineTo(xCenter, pEnd);
+           sCtx.stroke();
+​
+           const core = sCtx.createLinearGradient(xCenter, yPulse - tail, xCenter, yPulse + lead);
+           core.addColorStop(0, "rgba(255,255,255,0)");
+           core.addColorStop(0.5, `rgba(255,255,255,${0.48 * vis})`);
+           core.addColorStop(0.86, `rgba(255,255,255,${0.98 * vis})`);
+           core.addColorStop(1, "rgba(255,255,255,0)");
+           sCtx.strokeStyle = core;
+           sCtx.lineWidth = 2.25;
+           sCtx.beginPath();
+           sCtx.moveTo(xCenter, pStart);
+           sCtx.lineTo(xCenter, pEnd);
+           sCtx.stroke();
+​
+           if (yPulse >= yStart && yPulse <= yEnd) {
+             const rad = sCtx.createRadialGradient(xCenter, yPulse, 0, xCenter, yPulse, 7.5);
+             rad.addColorStop(0, `rgba(255,255,255,${0.42 * vis})`);
+             rad.addColorStop(1, "rgba(255,255,255,0)");
+             sCtx.fillStyle = rad;
+             sCtx.beginPath();
+             sCtx.arc(xCenter, yPulse, 7.5, 0, Math.PI * 2);
+             sCtx.fill();
+​
+             sCtx.fillStyle = `rgba(255,255,255,${0.98 * vis})`;
+             sCtx.beginPath();
+             sCtx.arc(xCenter, yPulse, 1.8, 0, Math.PI * 2);
+             sCtx.fill();
+           }
+         }
+       }
+​
+       // Node rings & stage luminance
+       centers.forEach((c, i) => {
+         const act = reducedMotion ? 0 : calcActivation(i, progress, centers);
+         sCtx.fillStyle = "#12151e";
+         sCtx.beginPath();
+         sCtx.arc(c.x, c.y, nodeRadius, 0, Math.PI * 2);
+         sCtx.fill();
+​
+         const haloAlpha = 0.10 + 0.28 * act;
+         const rg = sCtx.createRadialGradient(c.x, c.y, 0, c.x, c.y, nodeRadius + 6);
+         rg.addColorStop(0, `rgba(255,255,255,${haloAlpha * 0.4})`);
+         rg.addColorStop(0.45, `rgba(255,255,255,${haloAlpha})`);
+         rg.addColorStop(1, "rgba(255,255,255,0)");
+         sCtx.fillStyle = rg;
+         sCtx.beginPath();
+         sCtx.arc(c.x, c.y, nodeRadius + 6, 0, Math.PI * 2);
+         sCtx.fill();
+​
+         sCtx.strokeStyle = `rgba(255,255,255,${0.36 + 0.58 * act})`;
+         sCtx.lineWidth = act > 0.05 ? 1.5 : 1;
+         sCtx.beginPath();
+         sCtx.arc(c.x, c.y, nodeRadius, 0, Math.PI * 2);
+         sCtx.stroke();
+​
+         stageNodes[i].style.transform = `scale(${1 + 0.08 * act})`;
+         stageTitles[i].style.color = `rgba(255,255,255,${0.68 + 0.32 * act})`;
+       });
+​
+       if (!reducedMotion) requestAnimationFrame(drawSignal);
+     }
+     requestAnimationFrame(drawSignal);
+​
+     // 3. Interactive 12-Band EQ Response Curve Preview
+     const eqPresets = {
+       harman: [3.5, 2.5, 1.0, 0, -0.5, 0, 0.5, 1.5, 2.5, 1.5, 0.5, 0],
+       vinyl: [2.5, 2, 1.5, 1, 0.5, 0, -0.5, -1, -1.5, -2, -2.5, -3],
+       vocal: [-1.5, -1, -0.5, 0, 1, 2, 3, 3.5, 2.5, 1, 0, -0.5],
+       bass: [5, 4.5, 3.5, 2, 0.5, 0, 0, 0, 0, 0, 0, 0],
+       flat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+     };
+     const freqLabels = ["31", "55", "100", "175", "315", "560", "1k", "1.8k", "3.2k", "5.6k", "10k", "16k"];
+     const eqCanvas = document.getElementById("eqCanvas");
+     const eCtx = eqCanvas.getContext("2d");
+     let currentBands = [...eqPresets.harman];
+     let targetBands = [...eqPresets.harman];
+​
+     function renderEq() {
+       const w = eqCanvas.width;
+       const h = eqCanvas.height;
+       const padX = 36;
+       const midY = h * 0.48;
+       const scaleY = h * 0.036;
+​
+       eCtx.clearRect(0, 0, w, h);
+​
+       // Grid lines (-6, 0, +6 dB)
+       [-6, 0, 6].forEach((db) => {
+         const y = midY - db * scaleY;
+         eCtx.strokeStyle = db === 0 ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.08)";
+         eCtx.lineWidth = 1;
+         eCtx.beginPath();
+         eCtx.moveTo(padX, y);
+         eCtx.lineTo(w - padX, y);
+         eCtx.stroke();
+       });
+​
+       const pts = currentBands.map((db, i) => ({
+         x: padX + (i / (currentBands.length - 1)) * (w - padX * 2),
+         y: midY - db * scaleY
+       }));
+​
+       // Smooth curve fill
+       const grad = eCtx.createLinearGradient(0, 0, w, 0);
+       grad.addColorStop(0, "rgba(245,166,35,0.25)");
+       grad.addColorStop(0.5, "rgba(56,189,248,0.22)");
+       grad.addColorStop(1, "rgba(167,139,250,0.24)");
+​
+       eCtx.beginPath();
+       eCtx.moveTo(pts[0].x, midY);
+       eCtx.lineTo(pts[0].x, pts[0].y);
+       for (let i = 0; i < pts.length - 1; i++) {
+         const cx = (pts[i].x + pts[i + 1].x) / 2;
+         const cy = (pts[i].y + pts[i + 1].y) / 2;
+         eCtx.quadraticCurveTo(pts[i].x, pts[i].y, cx, cy);
+       }
+       eCtx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+       eCtx.lineTo(pts[pts.length - 1].x, midY);
+       eCtx.closePath();
+       eCtx.fillStyle = grad;
+       eCtx.fill();
+​
+       // Stroke curve
+       const lineGrad = eCtx.createLinearGradient(0, 0, w, 0);
+       lineGrad.addColorStop(0, "#f5a623");
+       lineGrad.addColorStop(0.55, "#38bdf8");
+       lineGrad.addColorStop(1, "#a78bfa");
+       eCtx.beginPath();
+       eCtx.moveTo(pts[0].x, pts[0].y);
+       for (let i = 0; i < pts.length - 1; i++) {
+         const cx = (pts[i].x + pts[i + 1].x) / 2;
+         const cy = (pts[i].y + pts[i + 1].y) / 2;
+         eCtx.quadraticCurveTo(pts[i].x, pts[i].y, cx, cy);
+       }
+       eCtx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+       eCtx.strokeStyle = lineGrad;
+       eCtx.lineWidth = 3;
+       eCtx.stroke();
+​
+       // Nodes & frequency labels
+       eCtx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+       eCtx.textAlign = "center";
+       pts.forEach((p, i) => {
+         eCtx.fillStyle = "#0b0d12";
+         eCtx.beginPath();
+         eCtx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+         eCtx.fill();
+         eCtx.strokeStyle = "#ffffff";
+         eCtx.lineWidth = 2;
+         eCtx.stroke();
+​
+         eCtx.fillStyle = "rgba(152,162,179,0.85)";
+         eCtx.fillText(freqLabels[i], p.x, h - 10);
+       });
+     }
+​
+     function animateEq() {
+       let moving = false;
+       for (let i = 0; i < currentBands.length; i++) {
+         const diff = targetBands[i] - currentBands[i];
+         if (Math.abs(diff) > 0.01) {
+           currentBands[i] += diff * 0.18;
+           moving = true;
+         } else {
+           currentBands[i] = targetBands[i];
+         }
+       }
+       renderEq();
+       if (moving) requestAnimationFrame(animateEq);
+     }
+​
+     document.querySelectorAll(".preset-btn").forEach((btn) => {
+       btn.addEventListener("click", () => {
+         document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+         btn.classList.add("active");
+         targetBands = [...eqPresets[btn.dataset.preset]];
+         requestAnimationFrame(animateEq);
+       });
+     });
+​
+     renderEq();
+   </script>
+ </body>
+ </html>
