@@ -1,1 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MusikHa for iOS</title>
+  <meta name="description" content="Privacy Policy for MusikHa, a privacy-first hi-res local audio player and 64-bit studio DSP engine for iOS and iPadOS." />
+  <meta name="theme-color" content="#07080b" />
+  <meta property="og:title" content="Privacy Policy — MusikHa for iOS" />
+  <meta property="og:description" content="Your music stays on your device. Read the MusikHa Privacy Policy for iOS and iPadOS." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0f14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23f5a623' stroke-opacity='.45' stroke-width='2'/%3E%3Cpath d='M16 42V22h6l10 13 10-13h6v20h-6V31l-10 12-10-12v11z' fill='%23f5a623'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #07080b;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f7fb;
+      --muted: #98a2b3;
+      --dim: #667085;
+      --amber: #f5a623;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --radius: 20px;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(900px 520px at 15% -5%, rgba(245, 166, 35, 0.12), transparent 60%),
+        radial-gradient(820px 500px at 88% 8%, rgba(56, 189, 248, 0.1), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 8, 11, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #1b1610, #0d0f14);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(245, 166, 35, 0.22);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 64px 0 80px;
+    }
+
+    .page-head {
+      margin-bottom: 32px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    .summary-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .summary-pill strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+
+    .summary-pill span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .policy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px;
+    }
+
+    .policy-card section + section {
+      margin-top: 28px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .policy-card h2 {
+      font-size: 1.18rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .policy-card p,
+    .policy-card li {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .policy-card p + p {
+      margin-top: 10px;
+    }
+
+    .policy-card ul {
+      margin: 10px 0 0 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .policy-card strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .inline-link {
+      color: var(--amber);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .inline-link:hover {
+      color: #ffd588;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      color: var(--dim);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 680px) {
+      .summary-strip { grid-template-columns: 1fr; }
+      .policy-card { padding: 24px 20px; }
+      main { padding: 40px 0 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 18V6h3.2L12 12.6 16.8 6H20v12h-3v-7.2L12 17.2 7 10.8V18H4z" fill="#f5a623"/>
+          </svg>
+        </span>
+        <span>MusikHa</span>
+      </a>
+
+      <a href="index.html" class="btn-ghost">← Back to MusikHa</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-head">
+        <div class="kicker">Privacy Policy</div>
+        <h1>Your music stays on your device.</h1>
+        <p class="meta">Effective Date: December 2026 · Applies to MusikHa for iOS and iPadOS</p>
+      </div>
+
+      <div class="summary-strip" aria-label="Privacy Summary">
+        <div class="summary-pill">
+          <strong>Zero Data Collected</strong>
+          <span>No accounts, no analytics, and no listening history telemetry.</span>
+        </div>
+        <div class="summary-pill">
+          <strong>100% On-Device</strong>
+          <span>Audio files, tags, EQ curves, and DAC profiles never leave your device.</span>
+        </div>
+        <div class="summary-pill">
+          <strong>No Tracking SDKs</strong>
+          <span>Declares <code>NSPrivacyTracking = false</code> with zero ad networks.</span>
+        </div>
+      </div>
+
+      <article class="policy-card">
+        <section>
+          <h2>1. Information We Do Not Collect</h2>
+          <p>
+            MusikHa is built as a local-first, privacy-respecting hi-res audio player. We do not collect, store on external servers, sell, rent, or transmit your personal information, audio library, metadata, listening habits, location, or device identifiers.
+          </p>
+          <p>
+            MusikHa does not require user registration or sign-in to use the application.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Local Files &amp; On-Device Storage</h2>
+          <p>All music playback, library indexing, metadata editing, and DSP processing occur strictly on your device:</p>
+          <ul>
+            <li><strong>Audio Library &amp; Folder Bookmarks:</strong> Files imported into MusikHa or linked via Apple's document picker (On My iPhone, Files, iCloud Drive, Finder File Sharing, or external USB storage) are accessed locally using iOS security-scoped bookmarks. MusikHa never uploads your audio files, album artwork, <code>.cue</code> sheets, or <code>.lrc</code> lyrics to any server.</li>
+            <li><strong>Tag &amp; Metadata Editing:</strong> Edits made to MP3 (ID3v2.4) or FLAC Vorbis tags modify only the local files you explicitly choose to edit on your device.</li>
+            <li><strong>Preferences &amp; Hardware Profiles:</strong> EQ presets, Now Playing skin settings, loudness preferences, and per-DAC audio output profiles are stored locally in iOS <code>UserDefaults</code> and SwiftData. Uninstalling MusikHa removes this app-scoped local data.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. Audio Permissions &amp; Hardware Access</h2>
+          <ul>
+            <li><strong>Zero Microphone Access:</strong> MusikHa configures a playback-only audio session (<code>.playback</code>) and never requests microphone permissions or records audio.</li>
+            <li><strong>Output Route Telemetry:</strong> Information about connected USB-C DACs, wired headphones, Bluetooth A2DP devices, AirPlay, or CarPlay routes is inspected strictly in memory on-device to optimize sample-rate matching, crossfeed, and true-peak limiting.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. User-Initiated Diagnostic Logs</h2>
+          <p>
+            If you choose to use <strong>Settings → Export Audio Diagnostic Log</strong> to troubleshoot a playback or DAC issue, MusikHa generates a text summary containing technical audio route and engine configuration details (such as sample rate, buffer size, and active DSP stages).
+          </p>
+          <p>
+            Diagnostic logs are never sent automatically. They are only shared if you explicitly export and email them to our support address, and are used solely to help resolve your support request.
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Third-Party SDKs &amp; Tracking</h2>
+          <p>
+            MusikHa contains no third-party advertising networks, no behavioral analytics libraries, and no cross-app tracking code. In accordance with Apple's App Privacy requirements, MusikHa declares <code>NSPrivacyTracking = false</code> in its Privacy Manifest.
+          </p>
+          <p>
+            If you link files stored in Apple iCloud Drive, Apple's own iCloud terms and privacy policy govern how Apple syncs those files across your Apple devices.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. Children's Privacy</h2>
+          <p>
+            Because MusikHa does not collect personal information from any user, we do not knowingly collect personal information from children under the age of 13 (or the applicable age of digital consent in your jurisdiction).
+          </p>
+        </section>
+
+        <section>
+          <h2>7. Changes to This Policy</h2>
+          <p>
+            If MusikHa's privacy practices ever change in a future update, we will post the updated Privacy Policy on this page and revise the Effective Date above.
+          </p>
+        </section>
+
+        <section>
+          <h2>8. Contact Us</h2>
+          <p>
+            If you have any questions about this Privacy Policy or how MusikHa handles local data, contact us at <a href="mailto:support@musikha.app" class="inline-link">support@musikha.app</a>.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 MusikHa. Built natively with SwiftUI, Core Audio &amp; C++17.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#dsp">DSP Engine</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
